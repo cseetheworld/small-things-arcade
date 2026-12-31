@@ -1,0 +1,3120 @@
+:root{
+    color-scheme: light dark;
+    --bg:#f4ecdc;
+    --paper:#fffaf0;
+    --ink:#33424a;
+    --teal:#2c4257;
+    --teal-deep:#22364a;
+    --copper:#c0734a;
+    --copper-soft:#eac9a8;
+    --muted:#75807a;
+    --line:#e0d2b8;
+    --sky-1:#cfe3ee;
+    --sky-2:#f6ecd7;
+    --shadow:0 3px 0 rgba(51,66,74,.10);
+    --overlay:rgba(250,244,230,.93);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d2a33;
+      --paper:#2a3a44;
+      --ink:#f2e9d8;
+      --teal:#7fa8c4;
+      --teal-deep:#22364a;
+      --copper:#d99a6c;
+      --copper-soft:#eac9a8;
+      --muted:#b3beb4;
+      --line:#41545f;
+      --sky-1:#33566b;
+      --sky-2:#2a3a44;
+      --shadow:0 3px 0 rgba(0,0,0,.30);
+      --overlay:rgba(29,42,51,.95);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100svh;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight:300;
+    overflow:hidden;
+  }
+  button{font:inherit;cursor:pointer}
+  button:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+  .wrap{
+    max-width:min(620px, calc((100dvh - 286px) * .70 + 32px));
+    margin:0 auto;height:100dvh;
+    display:flex;flex-direction:column;
+    padding:12px 16px max(10px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-size:11.5px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .brand b{color:var(--copper);font-weight:500}
+  .chip{
+    flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;
+    font-size:11px;font-weight:300;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);white-space:nowrap;
+    border:1px solid var(--line);background:var(--paper);
+    padding:6px 11px;border-radius:999px;
+  }
+  @media (prefers-color-scheme: dark){.chip{color:var(--copper-soft)}}
+  a.chip{text-decoration:none;cursor:pointer}
+  a.chip:hover,a.chip:focus-visible{border-color:var(--copper);color:var(--copper)}
+  a.chip:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+  h1{
+    font-size:clamp(27px,min(7.2vw,4.5dvh),40px);
+    line-height:1.04;font-weight:100;letter-spacing:.015em;
+    margin:7px 0 5px;
+  }
+  h1 .accent{color:var(--copper);font-weight:200}
+  .sub{
+    margin:0;color:var(--ink);max-width:42em;
+    font-size:clamp(14.5px,2.5vw,17px);font-weight:200;line-height:1.38;letter-spacing:.01em;
+  }
+  .qrcard{
+    position:relative;
+    display:inline-flex;align-items:center;gap:7px;flex:none;width:fit-content;max-width:100%;
+    background:transparent;border:1px solid transparent;border-radius:8px;
+    padding:2px 4px 2px 2px;text-decoration:none;color:var(--ink);
+    transition:border-color .12s;
+  }
+  .qrcard::after{content:"";position:absolute;inset:-7px -9px}
+  .qrcard:hover{border-color:var(--line)}
+  .qrcard:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+  .qrcard[hidden]{display:none}
+  .qrcard.show{animation:qrpop .45s ease .35s both}
+  @keyframes qrpop{
+    from{opacity:0;transform:translateY(6px) scale(.92)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+  }
+  .qrcard img{
+    width:42px;height:auto;display:block;flex:none;
+    border-radius:4px;background:#fff;
+  }
+  .qrcard .qrtext{min-width:0}
+  .qrcard .qrtitle{font-weight:300;letter-spacing:.01em;font-size:12px;line-height:1.25}
+  .qrcard .qrsub{color:var(--muted);font-size:10.5px;font-weight:300;line-height:1.25;margin-top:1px}
+
+  .hud{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:7px 0 6px;flex:none}
+  .stat{
+    background:color-mix(in srgb, var(--paper) 68%, transparent);
+    border:1px solid color-mix(in srgb, var(--line) 70%, transparent);border-radius:10px;
+    padding:4px 9px 5px;min-width:0;
+  }
+  .stat .label{font-size:7.5px;font-weight:400;letter-spacing:0;overflow:visible;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .stat .value{font-size:18px;font-weight:200;line-height:1.12;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .stat .value small{font-size:11px;color:var(--muted);font-weight:300}
+  .pips{display:flex;gap:4px;align-items:center;height:20px}
+  .pip{
+    width:10px;height:10px;flex:none;
+    background:#5f8fb4;
+    border-radius:1px 50% 50% 50%;
+    transform:rotate(45deg);
+    transition:opacity .25s, background .25s, transform .25s;
+  }
+  .pip.lost{background:transparent;border:1.5px solid var(--line);opacity:.7;transform:rotate(45deg) scale(.82)}
+  .timebar{height:3px;border-radius:99px;background:color-mix(in srgb, var(--line) 75%, transparent);overflow:hidden;margin-top:3px}
+  .timebar i{display:block;height:100%;width:100%;background:var(--copper);border-radius:99px;transform-origin:0 50%;will-change:transform}
+
+  .stage{
+    position:relative;
+    flex:1 1 auto;min-height:0;align-self:center;
+    width:min(100%, max(260px, calc((100dvh - 286px) * .70)));
+    border-radius:24px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    background:#a9cde2;
+    touch-action:none;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  /* Layered street drawn on one canvas from the Reel/reference: attached
+     houses, trees, pavement and road all advance from the same walk
+     distance as the character's stride. No video, no live blur. */
+  .scene{
+    position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;
+    pointer-events:none;
+  }
+  .player{
+    position:absolute;bottom:5.5%;left:42%;height:29.5%;aspect-ratio:168/408;
+    z-index:4;pointer-events:none;will-change:transform;
+    transform:translateX(-50%);
+  }
+  /* The shadow is the character's own silhouette, projected onto
+     the ground: the same walk-sprite alpha, filled flat blue-grey,
+     sheared and flattened from an origin at the shoes so the head,
+     torso, tote, umbrella and legs stretch diagonally up-left
+     across the pavement, attached to the feet with no gap. No oval
+     or blob anywhere — the projected figure is the whole shadow.
+     Two layers crossfade with the stride exactly like the character
+     frames, and JS eases the shear with stride and lane changes,
+     softens the edge and fades it as rain builds. */
+  .player .shadow{
+    position:absolute;inset:0;pointer-events:none;
+  }
+  .player .shadow .sil{
+    position:absolute;inset:0;display:block;
+    background:rgb(64,79,108);
+    -webkit-mask-image:url("./assets/walk.webp");
+    mask-image:url("./assets/walk.webp");
+    -webkit-mask-size:600% 100%;
+    mask-size:600% 100%;
+    -webkit-mask-repeat:no-repeat;
+    mask-repeat:no-repeat;
+    -webkit-mask-position:20% 0;
+    mask-position:20% 0;
+    transform-origin:50% 99%;
+    transform:matrix(1, 0, 0.62, 0.30, 0, 0);
+    filter:blur(var(--shadow-blur,2px));
+    opacity:calc(0.46 * var(--cast-o,1));
+  }
+  .player .shadow .sil-b{
+    opacity:calc(0.46 * var(--cast-o,1) * var(--sil-b-o,0));
+  }
+  .player .char{
+    position:absolute;inset:0;display:block;
+    background:url("./assets/walk.webp") 20% 0 / 600% 100% no-repeat;
+  }
+  .stage::after{
+    content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+    background:none;
+  }
+  .stage.shake{animation:shake .32s ease}
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    25%{transform:translateX(-5px)}
+    55%{transform:translateX(5px)}
+    80%{transform:translateX(-2px)}
+  }
+  .ripple{
+    position:absolute;bottom:16px;width:52px;height:15px;margin-left:-26px;z-index:6;
+    border:2px solid rgba(95,143,180,.75);border-radius:50%;pointer-events:none;
+    animation:rippleout .7s ease-out forwards;
+  }
+  .ripple::after{
+    content:"";position:absolute;inset:3px 8px;border:1.5px solid rgba(220,236,245,.8);
+    border-radius:50%;
+  }
+  @keyframes rippleout{0%{transform:scale(.35);opacity:.95}100%{transform:scale(1.5);opacity:0}}
+
+  .item{
+    position:absolute;top:0;width:48px;height:48px;margin-left:-24px;
+    pointer-events:none;will-change:transform;z-index:6;
+  }
+  .item svg{display:block;width:100%;height:100%}
+  .item.splash{transition:opacity .22s, scale .22s;opacity:0;scale:1.3 .5}
+  .item .boltglow{opacity:.96}
+
+  /* Open umbrella shown over the Reel character after a catch; JS tracks
+     it to the character's head/shoulders through the camera zoom. */
+  .shield{
+    position:absolute;z-index:7;pointer-events:none;overflow:visible;
+    opacity:0;transform:translate(-50%,-88%) rotate(-3deg) scale(.55);
+    transform-origin:62% 94%;
+    transition:opacity .22s, transform .42s cubic-bezier(.22,1,.36,1);
+  }
+  .shield.on{opacity:1;transform:translate(-50%,-88%) rotate(-3deg) scale(1)}
+
+  .pop{
+    position:absolute;z-index:9;pointer-events:none;
+    font-weight:400;font-size:17px;letter-spacing:.03em;white-space:nowrap;font-variant-numeric:tabular-nums;
+    transform:translate(-50%,0);
+    animation:popfloat .85s ease-out forwards;
+    text-shadow:0 1px 0 var(--paper);
+  }
+  .pop.good{color:#3f7a52}
+  .pop.bad{color:#b3402e}
+  @keyframes popfloat{
+    0%{opacity:0;transform:translate(-50%,8px) scale(.85)}
+    18%{opacity:1;transform:translate(-50%,0) scale(1.08)}
+    100%{opacity:0;transform:translate(-50%,-42px) scale(1)}
+  }
+  .flash{position:absolute;inset:0;background:#ffe9a8;opacity:0;pointer-events:none;z-index:8}
+  .flash.go{animation:flashgo .28s ease}
+  @keyframes flashgo{0%{opacity:.55}100%{opacity:0}}
+
+  .overlay{
+    position:absolute;inset:0;z-index:10;
+    display:flex;align-items:flex-start;justify-content:center;
+    padding:8px;background:transparent;pointer-events:none;
+  }
+  .overlay[hidden]{display:none}
+  .panel{
+    text-align:left;max-width:392px;width:100%;pointer-events:auto;
+    max-height:100%;overflow-y:auto;overflow-wrap:break-word;
+    background:var(--overlay);border:1px solid rgba(224,210,184,.45);
+    border-radius:20px;padding:10px 13px 11px;
+    box-shadow:0 3px 0 rgba(51,66,74,.10);
+  }
+  .panel>*{min-width:0}
+  /* QR card and button share a row only while both truly fit; on a
+     narrow stage the button wraps to its own full-width row instead
+     of squeezing "Play again" out of its box. */
+  .panel-actions{display:flex;align-items:center;gap:10px;margin-top:9px;flex-wrap:wrap}
+  .panel .qrcard{flex:0 1 auto;min-width:0}
+  .panel .bigbtn{flex:1 1 140px;min-width:min(140px,100%);padding:10px 8px;white-space:normal;line-height:1.2;font-size:15px;min-height:44px}
+  .panel h2{
+    font-weight:200;letter-spacing:.01em;
+    font-size:clamp(19px,4.6vw,22px);line-height:1.14;margin:0 0 2px;
+  }
+  .panel p{margin:0 0 7px;color:var(--muted);font-size:12.5px;line-height:1.38;max-width:100%}
+  .legend{display:flex;justify-content:flex-start;gap:4px;flex-wrap:wrap;margin:0}
+  .legend[hidden]{display:none}
+  .legend span{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--paper);border:1px solid var(--line);border-radius:999px;
+    padding:3px 8px 3px 4px;font-size:11.5px;white-space:nowrap;font-weight:400;letter-spacing:.02em;
+  }
+  .legend svg{width:16px;height:16px;display:block}
+  .legend b{font-weight:500}
+  .legend .plus{color:#3f7a52}
+  .legend .minus{color:#b3402e}
+  .bigbtn{
+    border:0;border-radius:15px;min-height:50px;padding:12px 28px;
+    background:#2c4257;color:#fff8ea;
+    font-size:16.5px;font-weight:400;letter-spacing:.08em;
+    box-shadow:0 3px 0 rgba(34,54,74,.55);
+    transition:transform .12s, background .12s;
+  }
+  .bigbtn:hover{background:#22364a}
+  .bigbtn:active{transform:scale(.97)}
+  .endscore{font-size:15px;color:var(--muted);margin:0 0 2px}
+  .endscore b{font-size:40px;font-weight:100;color:var(--ink);font-variant-numeric:tabular-nums}
+  .lesson{margin-left:0;margin-right:0;
+    font-weight:300;font-style:italic;letter-spacing:.01em;
+    font-size:16.5px;color:var(--copper);margin:4px 0 2px;max-width:38ch;line-height:1.35;
+  }
+  .newbest{margin-bottom:6px;
+    display:inline-block;font-size:11.5px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--copper);border:1px solid var(--copper);border-radius:999px;padding:3px 10px;
+  }
+  .newbest[hidden]{display:none}
+
+  .controls{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-top:9px;flex:none}
+  .movebtn,.primarybtn{
+    border-radius:16px;min-height:52px;border:1px solid var(--line);
+    font-weight:400;letter-spacing:.06em;transition:transform .1s, background .12s, opacity .12s;
+  }
+  .movebtn{
+    background:var(--paper);color:var(--ink);font-size:24px;line-height:1;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .movebtn small{font-size:13px;color:var(--muted);font-weight:400;letter-spacing:.08em}
+  .movebtn:active{transform:scale(.96);background:var(--sky-1)}
+  .primarybtn{
+    border:0;background:#b96f45;color:#fff8ea;font-size:16px;padding:0 26px;
+    box-shadow:0 3px 0 rgba(138,75,42,.5);min-width:128px;
+  }
+  .primarybtn:active{transform:scale(.97)}
+  .hint{text-align:center;color:var(--muted);font-size:12.5px;margin:7px 0 0;line-height:1.4;flex:none}
+  .foot{
+    text-align:center;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);flex:none;
+    color:var(--muted);font-size:13px;line-height:1.6;
+  }
+  .foot .line{font-weight:300;font-style:italic;letter-spacing:.02em;font-size:15px;color:var(--ink)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  @media (max-width:560px){
+    .overlay{padding:10px}
+    .panel{max-width:420px;padding:12px 14px 14px}
+    .panel h2{font-size:23px}
+    .legend{gap:5px}
+    .legend span{padding:3px 7px 3px 4px;font-size:11px;gap:4px}
+    .legend svg{width:15px;height:15px}
+    .panel .bigbtn{min-height:48px}
+    .panel-actions{margin-top:10px;gap:8px}
+  }
+  @media (max-width:420px){
+    .qrcard img{width:42px}
+    .wrap{padding:10px 12px max(8px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+    .stat{padding:4px 6px 5px}
+    .stat .label{font-size:8.5px;letter-spacing:.08em}
+    .stat .value{font-size:17px}
+    .sub{font-size:13.5px}
+    .primarybtn{min-width:112px;padding:0 16px}
+    .movebtn small{display:none}
+    .hint{font-size:12.5px}
+  }
+  @media (min-width:700px){
+    .qrcard img{width:54px}
+    .qrcard .qrtitle{font-size:13.5px}
+    .qrcard .qrsub{font-size:12px}
+  }
+  @media (max-height:980px){
+    .foot{display:none}
+  }
+  @media (max-height:720px){
+    h1{font-size:clamp(25px,6.2dvh,38px);margin:4px 0 2px}
+    .sub{font-size:13.5px;line-height:1.3}
+    .qrcard img{width:40px}
+    .hud{margin:6px 0}
+    .hint{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ripple{animation:none}
+    .qrcard.show{animation:none}
+    .stage.shake{animation:none}
+    .shield{transition:opacity .1s}
+  }
+
+  /* ===== Small Things Arcade: screens, menu, Level 21 ===== */
+  .wrap[data-screen="menu"]{max-width:min(680px,100%)}
+  .screen{display:none;flex:1 1 auto;min-height:0;flex-direction:column}
+  .screen.active{display:flex}
+  .menubtn{
+    flex:none;font-size:11.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--teal);white-space:nowrap;border:1px solid var(--line);background:var(--paper);
+    padding:7px 13px;border-radius:999px;min-height:34px;
+    transition:border-color .12s, transform .1s;
+  }
+  .menubtn:hover{border-color:var(--copper)}
+  .menubtn:active{transform:scale(.96)}
+  @media (prefers-color-scheme: dark){.menubtn{color:var(--copper-soft)}}
+  .unlockbanner{
+    margin:0 0 8px;padding:8px 12px;border-radius:12px;
+    border:1px solid var(--copper);color:var(--copper);
+    font-size:14px;font-weight:400;letter-spacing:.02em;line-height:1.35;
+    background:color-mix(in srgb, var(--copper) 10%, transparent);
+    animation:qrpop .45s ease .15s both;
+  }
+  .unlockbanner[hidden]{display:none}
+  .panel-secondary{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .panel-secondary[hidden]{display:none}
+  .secbtn{
+    flex:1 1 120px;min-height:44px;border-radius:13px;padding:9px 10px;
+    border:1px solid var(--line);background:var(--paper);color:var(--ink);
+    font-size:14.5px;font-weight:400;letter-spacing:.04em;
+    transition:transform .1s, border-color .12s;
+  }
+  .secbtn:hover{border-color:var(--copper)}
+  .secbtn:active{transform:scale(.97)}
+  .secbtn.next{background:#b96f45;border:0;color:#fff8ea;box-shadow:0 3px 0 rgba(138,75,42,.5)}
+  .secbtn[hidden]{display:none}
+
+  /* Level-select menu: each chapter's flat illustration is the card
+     artwork, cropped (never distorted) above a light cream label. */
+  .wrap[data-screen="menu"]{max-width:min(720px,100%)}
+  .menu-title{font-size:clamp(32px,min(8.4vw,5.4dvh),48px)}
+  .cards{
+    display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+    gap:12px;flex:1 1 auto;min-height:0;margin-top:14px;
+  }
+  .levelcard{
+    overflow:hidden;
+    display:flex;flex-direction:column;align-items:stretch;width:100%;text-align:left;
+    min-height:0;padding:0;border-radius:20px;
+    background:#fffaf0;
+    border:1px solid #e0d2b8;color:#33424a;
+    box-shadow:0 3px 0 rgba(51,66,74,.08);
+    transition:border-color .14s, transform .12s;
+    font:inherit;
+  }
+  button.levelcard:hover{border-color:var(--copper)}
+  button.levelcard:hover .thumb img{transform:scale(1.025)}
+  button.levelcard:active{transform:scale(.99)}
+  /* Every card image is exactly the same size, whatever the text
+     below it does: one fixed height for all four thumbs. The
+     thumb is also the only part allowed to shrink on a short
+     window, so the text under it is never clipped. */
+  .thumb{
+    position:relative;flex:0 1 auto;min-height:28px;height:min(13dvh,185px);
+    overflow:hidden;background:#e9dfc9;
+  }
+  .thumb img{
+    position:absolute;inset:0;display:block;width:100%;height:100%;
+    object-fit:cover;transition:transform .35s ease, filter .2s;
+  }
+  .thumb::after{
+    content:"";position:absolute;inset:0;pointer-events:none;background:none;
+  }
+  .levelcard.locked .thumb img,
+  .levelcard.soon .thumb img{filter:saturate(.68) contrast(.94) brightness(1.04)}
+  .levelcard.locked .thumb::after,
+  .levelcard.soon .thumb::after{
+    background:rgba(246,236,215,.30);
+  }
+  /* The text block never shrinks: chapter, title and note always
+     show in full. On a short window the thumb above gives up
+     height instead (see .thumb), so the first card's note can
+     no longer be cut in half while its neighbours look fine. */
+  .card-main{flex:none;min-width:0;overflow:visible;padding:10px 13px 0}
+  .card-chapter{
+    display:block;font-size:10px;font-weight:500;letter-spacing:.18em;
+    text-transform:uppercase;color:#b96f45;margin-bottom:2px;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  .card-chapter.long{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+  .card-title{display:block;font-size:clamp(18px,3.2vw,23px);font-weight:200;line-height:1.12;letter-spacing:.01em}
+  .card-note{display:block;margin-top:3px;font-size:13px;font-weight:300;line-height:1.35;color:#6f7a72}
+  /* The lock note's space is reserved even when it is hidden
+     (unlocked cards, Chapter 1), so every card's text block is
+     the same height and every thumb stays the same size. */
+  .card-locknote{display:block;margin-top:4px;font-size:12.5px;font-weight:400;color:#b96f45;min-height:1.35em}
+  .card-locknote[hidden]{display:block;visibility:hidden}
+  .card-side{
+    flex:none;display:flex;flex-direction:row;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:5px 8px;padding:8px 13px 12px;margin-top:auto;
+  }
+  .card-state{
+    font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+    padding:5px 10px;border-radius:999px;border:1px solid #e0d2b8;color:#75807a;
+    white-space:nowrap;background:rgba(255,250,240,.82);
+  }
+  .card-state.play{background:#2c4257;border-color:#2c4257;color:#fff8ea}
+  .card-state.done{border-color:#b96f45;color:#b96f45}
+  /* Best scores are kept internally and on finish screens only —
+     never shown on menu cards. */
+  .card-best{display:none}
+  .card-best:empty{display:none}
+  .menu-foot{
+    flex:none;text-align:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:12.5px;letter-spacing:.06em;
+  }
+  .menu-foot .line{display:block;font-style:italic;font-size:14px;color:var(--ink);letter-spacing:.02em;margin-bottom:2px}
+
+  /* Level 21 kitchen — flat illustration after the Chapter 21 Reel:
+     warm beige wall, left shelf and lower worktop, tall window and
+     potted plant at right, pale wooden counter in perspective. */
+  .stage21{
+    position:relative;flex:1 1 auto;min-height:0;align-self:center;
+    width:min(100%, max(260px, calc((100dvh - 286px) * .70)));
+    border-radius:24px;overflow:hidden;border:1px solid #d8c8a8;
+    box-shadow:var(--shadow);background:#e7dfcf;
+    touch-action:none;user-select:none;-webkit-user-select:none;
+  }
+  /* The supplied Chapter 21 illustration itself is the scene; the
+     traced bowl below is sized a touch larger than the illustration's
+     own bowl so it fully covers it (static fruit included) — exactly
+     one bowl reads on screen, never a background bowl plus an overlay
+     bowl — keeping shelves, window, plant and counter exact. */
+  .k-photo{
+    position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;
+    object-fit:cover;object-position:50% 34%;pointer-events:none;
+  }
+  .bowl-back,.bowl-front,.bowl-shade{position:absolute;left:5.6%;top:54.4%;width:88.8%;pointer-events:none}
+  .bowl-back{z-index:3}
+  /* Soft shadow the front wall casts over the fruit's lower edges,
+     so each piece reads as nestled down inside the bowl. */
+  .bowl-shade{z-index:14}
+  /* covers the static banana's stem tip peeking above the rim */
+  .bowl-patch{
+    position:absolute;left:23.5%;top:53.6%;width:7%;height:3.4%;z-index:4;
+    background:#f1e8d6;border-radius:50%;pointer-events:none;
+  }
+  .bowl-front{z-index:20}
+  /* Destination plate sits on the lower wooden cabinet top at the
+     left of the reference scene, not in the foreground. It is a
+     generous shallow plate — wide enough for all eight bananas to
+     pile on without spilling over the rim — while staying inside
+     the cabinet top's right edge. Its ellipse and contact shadow
+     follow that surface's perspective. */
+  .plate-zone{
+    position:absolute;left:.5%;top:38%;width:45%;z-index:22;pointer-events:none;
+    transition:transform .18s;
+  }
+  /* The chapter title is lettered on the bowl itself, centred on
+     its front wall like hand-painted ceramic — clear of the fruit
+     above the rim and of every drag path. */
+  .bowl-title{
+    position:absolute;left:50%;top:80.5%;z-index:26;pointer-events:none;
+    transform:translate(-50%,-50%);text-indent:.22em;
+    font-size:clamp(15px,4.4vw,19px);font-style:italic;font-weight:300;
+    letter-spacing:.22em;color:#8a6a4e;white-space:nowrap;
+    text-shadow:0 1px 0 rgba(255,250,240,.85);
+  }
+  .bowl-title::before,.bowl-title::after{
+    content:"";display:inline-block;width:24px;height:1px;vertical-align:middle;
+    background:currentColor;opacity:.4;
+  }
+  .bowl-title::before{margin-right:12px}
+  .bowl-title::after{margin-left:12px}
+  .plate-zone.hot{transform:scale(1.05)}
+  .plate-zone.hot .plate-rim{stroke:#b9774e;stroke-width:3}
+  /* Fruit is layered inside the bowl: behind the front wall, which
+     occludes its lower edges. Dragged/plated bananas lift above. */
+  .fruit-layer{position:absolute;inset:0;z-index:12}
+  .stage21 .overlay{z-index:80}
+  .stage21 .pop{z-index:90}
+  .fruit{
+    position:absolute;transform:translate(-50%,-50%);
+    pointer-events:none;will-change:left,top;
+  }
+  .fruit svg{display:block;width:100%;height:auto;overflow:visible;filter:none}
+  .fruit.apple{width:22%}
+  .fruit.banana{width:33.5%;pointer-events:auto;cursor:grab;touch-action:none}
+  .fruit.banana:active{cursor:grabbing}
+  .fruit.banana.dragging{
+    z-index:60;cursor:grabbing;
+    filter:none;
+  }
+  .fruit.banana.settled{width:17.5%;pointer-events:none}
+  .fruit .brown,.fruit .darken,.fruit .speckles,.fruit .patches,.fruit .blacken,.fruit .shine{transition:opacity .3s linear}
+  .pip.fresh{background:#c94f45;border-radius:52% 52% 48% 48%}
+  .pip.fresh.lost{background:transparent;border:1.5px solid var(--line)}
+  .pop.at{transform:translate(-50%,-50%)}
+  .readyhint{
+    position:absolute;left:50%;top:7.5%;z-index:15;transform:translateX(-50%);
+    width:max-content;max-width:92%;text-align:center;pointer-events:none;
+    padding:6px 13px;border-radius:999px;
+    background:rgba(248,242,228,.74);border:1px solid rgba(168,144,112,.35);
+    font-size:14px;font-weight:300;letter-spacing:.08em;color:#7d6a55;
+  }
+  .readyhint[hidden]{display:none}
+  /* Spoilage flies: each is just a tiny pair of slim black wings
+     (a flattened heart, about 13px wide and 6px tall on a phone),
+     with a thin black dashed trail
+     curving behind it along its flight path (drawn in the trails
+     SVG). Subtle, readable, and pointer-events:none so they never
+     block the fruit or a drag. */
+  .fly-layer{position:absolute;inset:0;z-index:45;pointer-events:none}
+  .fly-trails{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .fly-trails path{
+    fill:none;stroke:#2e2620;stroke-width:1.1;stroke-linecap:round;
+    stroke-dasharray:2.6 3.2;vector-effect:non-scaling-stroke;opacity:0;
+    transition:opacity .45s ease;
+  }
+  .fly{
+    position:absolute;width:13px;
+    transform:translate(-50%,-50%);opacity:0;transition:opacity .45s ease;
+    pointer-events:none;will-change:left,top,transform;
+  }
+  .fly.on{opacity:.92}
+  .fly svg{display:block;width:100%;height:auto;overflow:visible}
+  /* Spoiled game-over panel stays compact so the black bananas
+     and winged flies below it remain visible. */
+  .panel.compact{padding:9px 13px 10px}
+  .panel.compact h2{font-size:20px}
+  .panel.compact .endscore b{font-size:30px}
+  .panel.compact p{margin-bottom:4px}
+  .panel.compact .panel-actions{margin-top:6px}
+  .panel.compact .panel-secondary{margin-top:6px}
+
+  /* Level 22 calendar — the supplied flat illustration is the room:
+     tall window at left, warm beige wall, wooden desk with mug,
+     notebook and glasses below. The illustration's own printed
+     calendar and the sunlight diagonal across it are cleaned out
+     of the scene image, leaving plain wall, so the playable sheet
+     below is the only calendar: its border and grid lines sit on
+     clean wall with a clear margin from the window frame, the
+     wall corner and the desk edge — hung high enough that its
+     bottom edge and shadow clear the mug of tea on the desk
+     below, which stays fully visible. No background line
+     doubles, crosses or crowds the calendar's lines. Muted
+     colour blocks
+     with cream gaps, one white ad hoc task block to slide out
+     at the right. */
+  .stage22{
+    position:relative;flex:1 1 auto;min-height:0;align-self:center;
+    width:min(100%, max(260px, calc((100dvh - 286px) * .70)));
+    border-radius:24px;overflow:hidden;border:1px solid #d8c8a8;
+    box-shadow:var(--shadow);background:#e7dfcf;
+    touch-action:none;user-select:none;-webkit-user-select:none;
+  }
+  .cal-photo{
+    position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;
+    object-fit:cover;object-position:50% 62%;pointer-events:none;
+  }
+  .cal-sheet{
+    position:absolute;left:26%;top:6.5%;width:68.5%;aspect-ratio:.94;z-index:5;
+    background:#fbf7ec;
+    border:1px solid #b9a888;border-radius:3px;
+    box-shadow:5px 5px 0 rgba(93,70,45,.16);
+    padding:4.5% 4% 4%;
+    display:flex;flex-direction:column;
+  }
+  .cal-head{
+    flex:none;display:grid;grid-template-columns:repeat(6,1fr);
+    font-size:8.5px;font-weight:400;letter-spacing:.14em;color:#8a7a63;
+    text-align:center;padding-bottom:4px;text-transform:uppercase;
+  }
+  .cal-head .out{color:#b96f45}
+  .cal-grid{
+    position:relative;flex:1 1 auto;min-height:0;
+    background:
+      repeating-linear-gradient(90deg, rgba(168,144,112,.16) 0 1px, transparent 1px calc(100%/6)),
+      repeating-linear-gradient(0deg, rgba(168,144,112,.16) 0 1px, transparent 1px calc(100%/6)),
+      #f3ecdb;
+  }
+  /* Opening in the sheet's right edge, level with the exit row. */
+  .cal-exit{
+    position:absolute;right:-4.2%;top:calc(100%/6*2);width:4.2%;height:calc(100%/6);
+    background:#f5eedd;
+    border-top:1px solid #b9a888;border-bottom:1px solid #b9a888;
+    pointer-events:none;
+  }
+  .cal-block{
+    position:absolute;padding:2.5px;cursor:grab;touch-action:none;
+    transition:left .16s ease, top .16s ease;
+  }
+  .cal-block:active{cursor:grabbing}
+  .cal-block.dragging{transition:none;z-index:30}
+  .cal-block .inner{
+    width:100%;height:100%;border-radius:3px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-size:9px;font-weight:400;letter-spacing:.04em;line-height:1.15;
+    color:rgba(255,250,240,.92);padding:1px;overflow:hidden;
+    box-shadow:none;
+  }
+  .cal-block.vert .inner{writing-mode:vertical-rl}
+  .cal-block.c0 .inner{background:#7d97ad}
+  .cal-block.c1 .inner{background:#d29a84}
+  .cal-block.c2 .inner{background:#8db3aa}
+  .cal-block.c3 .inner{background:#b3bb9a}
+  .cal-block.c4 .inner{background:#dec08a;color:#6d5836}
+  .cal-block.c5 .inner{background:#cbb0a8}
+  /* The ad hoc task: the only white block, ringed in copper so it
+     reads at a glance among the muted meeting blocks. */
+  .cal-block.target{z-index:20}
+  .cal-block.target .inner{
+    background:#fffdf6;color:#8a4b2a;border:2px solid #b96f45;
+    font-style:italic;font-weight:500;font-size:11.5px;letter-spacing:.03em;
+    line-height:1.2;padding:1px 3px;white-space:nowrap;
+    box-shadow:0 2px 0 rgba(185,111,69,.45);
+  }
+  .cal-block.hinted .inner{outline:2.5px solid #b96f45;outline-offset:1px}
+  .cal-block:focus-visible{outline:2.5px solid #b96f45;outline-offset:-1px;border-radius:4px}
+  .stage22 .overlay{z-index:80}
+  .controls22{grid-template-columns:repeat(4,1fr);gap:7px}
+  .controls22 .movebtn small{display:inline;font-size:13px}
+  .controls22 .primarybtn{min-width:0;padding:0 8px}
+  @media (prefers-reduced-motion: reduce){
+    .cal-block{transition:none}
+  }
+
+  /* Level 49 cliff — painterly raster illustration layers in the
+     Chapter 49 Reel style: generated backdrop, far-cliff,
+     trampoline and jump-platform sprites, and a tall slim
+     back-view figure in painted poses. No vector-drawn scenery. */
+  .stage49{
+    position:relative;flex:1 1 auto;min-height:0;align-self:center;
+    width:min(100%, max(260px, calc((100dvh - 286px) * .70)));
+    border-radius:24px;overflow:hidden;border:1px solid #cfd4c2;
+    box-shadow:var(--shadow);background:#dfe9e4;
+    touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
+  }
+  .stage49:active{cursor:grabbing}
+  .cliff-scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .stage49 .overlay{z-index:80}
+  .stage49 .pop{z-index:90}
+  .powerwrap{
+    position:absolute;left:14px;bottom:14px;z-index:20;pointer-events:none;
+    width:104px;padding:6px 9px 8px;border-radius:10px;
+    background:rgba(250,244,230,.78);border:1px solid rgba(168,144,112,.4);
+    font-size:9.5px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:#7d6a55;
+  }
+  .powerbar{height:5px;border-radius:99px;background:rgba(168,144,112,.35);overflow:hidden;margin-top:4px}
+  .powerbar i{display:block;height:100%;width:0;background:#b96f45;border-radius:99px}
+  .roundnote{
+    position:absolute;left:50%;top:4.5%;z-index:15;transform:translateX(-50%);
+    width:max-content;max-width:92%;text-align:center;pointer-events:none;
+    padding:6px 13px;border-radius:999px;
+    background:rgba(248,242,228,.78);border:1px solid rgba(168,144,112,.35);
+    font-size:13.5px;font-weight:300;letter-spacing:.05em;color:#5d6a5e;
+  }
+  .roundnote[hidden]{display:none}
+
+
+  /* Level 31 shelf — the Chapter 31 flat illustration itself, mugs
+     removed: cream wall, window and plant at left, wooden shelf.
+     Six soft flat mugs (no outline, colour-block shading like the
+     illustration) sit on the shelf and swap places. */
+  .levelcard[hidden]{display:none}
+  .menupager{
+    flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:11px;
+  }
+  .pagebtn{
+    min-height:42px;padding:8px 18px;border-radius:999px;
+    border:1px solid var(--line);background:var(--paper);color:var(--ink);
+    font-size:14px;font-weight:400;letter-spacing:.05em;
+    transition:border-color .12s, transform .1s, opacity .12s;
+  }
+  .pagebtn:hover:not(:disabled){border-color:var(--copper)}
+  .pagebtn:active:not(:disabled){transform:scale(.96)}
+  .pagebtn:disabled{opacity:.38;cursor:default}
+  .pageind{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px;letter-spacing:.1em}
+  .pagedots{display:flex;gap:6px}
+  .pagedot{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .15s, transform .15s}
+  .pagedot.on{background:var(--copper);transform:scale(1.25)}
+  .stage31{
+    position:relative;flex:1 1 auto;min-height:0;align-self:center;
+    width:min(100%, max(260px, calc((100dvh - 286px) * .70)));
+    border-radius:24px;overflow:hidden;border:1px solid #d8c8a8;
+    box-shadow:var(--shadow);background:#efe6d4;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .shelf-photo{
+    position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;
+    object-fit:cover;object-position:50% 38%;pointer-events:none;
+  }
+  .sun31{
+    position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(112deg, rgba(255,238,200,.34) 0%, rgba(255,238,200,.10) 34%, rgba(255,238,200,0) 58%);
+  }
+  .mug{
+    position:absolute;z-index:10;padding:0;border:0;background:transparent;
+    cursor:pointer;will-change:transform,left,top;
+    /* Scale from the base, so a mug never lifts off the shelf. */
+    transform-origin:50% 91.5%;
+    --m:#93aeb8;--s:#7d9aa6;--i:#5f7f8c;--h:#bcd0d7;
+  }
+  .mug.red{--m:#cf7a52;--s:#b8643f;--i:#8f4a2e;--h:#e8a37c}
+  .mug svg{display:block;width:100%;height:auto;overflow:visible}
+  .mug .fill-m{fill:var(--m);transition:fill .45s ease}
+  .mug .fill-s{fill:var(--s);transition:fill .45s ease}
+  .mug .fill-i{fill:var(--i);transition:fill .45s ease}
+  .mug .fill-h{fill:var(--h);transition:fill .45s ease}
+  .mug .stroke-s{stroke:var(--s);transition:stroke .45s ease}
+  /* Steam: three curling wisps per mug, rising, swaying side to
+     side and dissolving, staggered within the mug so it never
+     pulses as one blob. Warm taupe, not white — white vanished
+     against the cream wall. Every mug runs the identical steam,
+     so the wisps can never give away which mug is the red one. */
+  .mug .steam path{
+    fill:none;stroke:#a89a80;stroke-width:3.2;stroke-linecap:round;
+    transform-box:fill-box;transform-origin:50% 100%;
+    animation:steam31 3s ease-in-out infinite;
+  }
+  .mug .steam path:nth-child(1){animation-duration:2.7s}
+  .mug .steam path:nth-child(2){animation-duration:3.3s;animation-delay:-1.1s}
+  .mug .steam path:nth-child(3){animation-duration:3s;animation-delay:-2s}
+  @keyframes steam31{
+    0%{transform:translate(0,4px) scaleY(.92);opacity:0}
+    18%{opacity:.8}
+    35%{transform:translate(-2.5px,-2px) scaleY(1);opacity:.85}
+    55%{transform:translate(2.5px,-6px) scaleY(1.03);opacity:.68}
+    78%{transform:translate(-2px,-10px) scaleY(1.06);opacity:.34}
+    100%{transform:translate(1px,-14px) scaleY(1.08);opacity:0}
+  }
+  .mug.guessable:hover{filter:brightness(1.05)}
+  .mug:focus-visible{outline:3px solid #b96f45;outline-offset:2px;border-radius:14px}
+  .mug.wrongpick{filter:saturate(.55) brightness(.94)}
+  .stage31 .overlay{z-index:80}
+  .stage31 .pop{z-index:90}
+  .pip.life{background:#c96f4a;border-radius:50%}
+  .pip.life.lost{background:transparent;border:1.5px solid var(--line)}
+  @media (prefers-reduced-motion: reduce){
+    .mug .steam{opacity:.55}
+    .mug .steam path{animation:none}
+    .mug .fill-m,.mug .fill-s,.mug .fill-i,.mug .fill-h,.mug .stroke-s{transition:none}
+  }
+
+
+  /* Level 2 queue — the Chapter 2 flat illustration itself: autumn
+     trees, a patient queue and the blank wooden signpost at lower
+     right. The stage is the same box as every other level — full
+     width, filling the height between the HUD and the controls —
+     so the illustration is cover-cropped (anchored low, keeping
+     the queue, sign and ground) rather than shrunk into a narrow
+     9:16 box with gaps at the sides. --imgw/--imgh are the
+     cover-fitted illustration's real size inside the box, so the
+     playable sign below tracks the illustration's blank sign
+     exactly at any screen shape. The whole scene inches forward
+     almost imperceptibly and leaves drift, so the queue feels alive
+     without ever distracting from the number. */
+  .stage2{
+    position:relative;flex:1 1 auto;min-height:0;align-self:center;
+    width:min(100%, max(260px, calc((100dvh - 286px) * .70)));
+    border-radius:24px;overflow:hidden;border:1px solid #d8c8a8;
+    box-shadow:var(--shadow);background:#e8d9bd;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+    container-type:size;cursor:pointer;
+    --imgw:max(100cqw, 56.25cqh);
+    --imgh:max(177.78cqw, 100cqh);
+  }
+  .queue-photo{
+    position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;
+    object-fit:cover;object-position:100% 70%;pointer-events:none;
+    animation:queueInch 9s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+  @keyframes queueInch{
+    from{transform:scale(1.03) translate(.35%,.1%)}
+    to{transform:scale(1.03) translate(-.45%,-.15%)}
+  }
+  .leaf2{
+    position:absolute;z-index:2;width:2.6cqw;height:1.7cqw;pointer-events:none;
+    background:#b98a4e;border-radius:80% 0 80% 0;opacity:0;
+    animation:leafFall2 11s linear infinite;
+  }
+  .leaf2:nth-child(2){left:18%;top:-3%;animation-delay:-2s;background:#a8a06a}
+  .leaf2:nth-child(3){left:38%;top:-3%;animation-delay:-6.5s}
+  .leaf2:nth-child(4){left:63%;top:-3%;animation-delay:-4s;background:#c49a5e}
+  .leaf2:nth-child(5){left:82%;top:-3%;animation-delay:-8.5s;background:#96985f}
+  .leaf2:nth-child(6){left:50%;top:-3%;animation-delay:-9.8s}
+  @keyframes leafFall2{
+    0%{transform:translate(0,0) rotate(0deg);opacity:0}
+    8%{opacity:.55}
+    50%{transform:translate(-6cqw,68cqw) rotate(200deg);opacity:.5}
+    92%{opacity:.35}
+    100%{transform:translate(2cqw,142cqw) rotate(380deg);opacity:0}
+  }
+  /* The playable wooden sign, lettered over the blank one. Its
+     place is measured in the cover-fitted illustration's own
+     coordinates (55% across, 68.2% down, 41.5% × 14.6% of the
+     illustration), converted through the crop offset — anchored
+     right horizontally (so even a tall, narrow box crops the
+     queue's left side, never the sign) and 70% down vertically,
+     matching object-position above — so the whole sign sits on
+     the blank sign, fully inside the box, at any screen shape. */
+  .sign2{
+    position:absolute;z-index:6;
+    left:calc(100cqw - var(--imgw) + var(--imgw) * .55);
+    top:calc((100cqh - var(--imgh)) * .70 + var(--imgh) * .682);
+    width:calc(var(--imgw) * .415);
+    height:calc(var(--imgh) * .146);
+    pointer-events:none;transform:rotate(-.6deg);transform-origin:50% 92%;
+    animation:signSway2 6s ease-in-out infinite alternate;
+  }
+  @keyframes signSway2{from{transform:rotate(-.9deg)}to{transform:rotate(-.25deg)}}
+  .sign2-post{
+    position:absolute;left:46.5%;top:58%;width:7%;height:46%;z-index:0;
+    background:linear-gradient(90deg,#8a5f38,#a97647 45%,#7d5530);
+    border-radius:2px;
+  }
+  .sign2-plank{
+    position:absolute;inset:0 0 24% 0;z-index:1;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:
+      repeating-linear-gradient(0deg, rgba(122,82,44,.16) 0 1px, transparent 1px 22%),
+      linear-gradient(168deg,#d3a873,#c2925c 55%,#b98550);
+    border:2px solid #96683a;border-radius:5px 11px 6px 9px;
+    box-shadow:0 3px 0 rgba(93,64,34,.35), inset 0 1px 0 rgba(255,240,210,.5);
+    color:#7c4f27;text-align:center;
+  }
+  .sign2-plank::before,.sign2-plank::after{
+    content:"";position:absolute;top:9%;width:calc(var(--imgw)*.018);height:calc(var(--imgw)*.018);border-radius:50%;
+    background:#7d5530;box-shadow:inset 0 1px 1px rgba(255,240,210,.6);
+  }
+  .sign2-plank::before{left:5%}
+  .sign2-plank::after{right:5%}
+  .sign2-label{
+    font-size:calc(var(--imgw)*.031);font-weight:500;letter-spacing:.24em;text-indent:.24em;
+    text-transform:uppercase;color:#8a5a30;line-height:1;
+  }
+  .sign2-numrow{display:flex;align-items:baseline;gap:calc(var(--imgw)*.016);line-height:1;margin-top:calc(var(--imgw)*.006)}
+  .sign2-num{
+    font-size:calc(var(--imgw)*.145);font-weight:400;letter-spacing:.01em;line-height:.95;
+    font-variant-numeric:tabular-nums;color:#7c4f27;
+  }
+  .sign2-unit{font-size:calc(var(--imgw)*.046);font-weight:400;font-style:italic;color:#8a5a30}
+  .sign2.jump .sign2-plank{animation:signJump2 .28s ease}
+  @keyframes signJump2{
+    0%{transform:scale(1)}
+    35%{transform:scale(1.045) rotate(.7deg)}
+    100%{transform:scale(1)}
+  }
+  .sign2.exact .sign2-plank{
+    border-color:#3f7a52;
+    box-shadow:0 0 0 3px rgba(63,122,82,.55),0 3px 0 rgba(93,64,34,.35);
+  }
+  .sign2.exact .sign2-num{color:#2e5c3d}
+  .sign2.near .sign2-plank{
+    border-color:#b96f45;
+    box-shadow:0 0 0 3px rgba(185,111,69,.5),0 3px 0 rgba(93,64,34,.35);
+  }
+  .stage2 .overlay{z-index:80;cursor:default}
+  .stage2 .pop{z-index:90}
+  .controls2 .primarybtn{font-size:19px;letter-spacing:.14em}
+  #panel2{padding:9px 13px 10px}
+  #panel2 h2{font-size:20px}
+  #panel2 .endscore b{font-size:32px}
+  #panel2 .lesson{font-size:14.5px}
+  #panel2 .panel-actions{margin-top:6px}
+  #panel2 .panel-secondary{margin-top:6px}
+  #panel2 .unlockbanner{margin:6px 0 0}
+  @media (prefers-reduced-motion: reduce){
+    .queue-photo,.leaf2,.sign2{animation:none}
+    .leaf2{display:none}
+    .sign2.jump .sign2-plank{animation:none}
+  }
+
+  /* Level 5 mountain road — flat illustration after the Chapter 5
+     Reel: pale sky and low sun over layered green hills, a beige
+     road winding toward the viewer, small trees at the roadside.
+     Drawn on one canvas in the same stage box as every other level;
+     the little car steers across it and can leave the road. */
+  .stage5{
+    position:relative;flex:1 1 auto;min-height:0;align-self:center;
+    width:min(100%, max(260px, calc((100dvh - 286px) * .70)));
+    border-radius:24px;overflow:hidden;border:1px solid #c9d2b8;
+    box-shadow:var(--shadow);background:#dfe8dc;
+    touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
+  }
+  .stage5:active{cursor:grabbing}
+  .road5{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+  .stage5 .overlay{z-index:80;cursor:default}
+  .stage5 .pop{z-index:90}
+  #panel5{padding:9px 13px 10px}
+  #panel5 h2{font-size:20px}
+  #panel5 .endscore b{font-size:32px}
+  #panel5 .lesson{font-size:14.5px}
+  #panel5 .panel-actions{margin-top:6px}
+  #panel5 .panel-secondary{margin-top:6px}
+  #panel5 .unlockbanner{margin:6px 0 0}
+  .controls5 .movebtn{font-size:26px}
+  .controls5 .movebtn small{display:inline}
+
+  @media (max-height:820px){
+    .menu-title{font-size:clamp(28px,7.4vw,38px)}
+    #screenMenu .sub{font-size:13px;line-height:1.32}
+    .thumb{height:min(7dvh,185px)}
+    .cards{gap:9px;margin-top:10px}
+    .card-main{padding:8px 11px 0}
+    .card-title{font-size:clamp(15.5px,2.3dvh,19px)}
+    .card-note{font-size:11px;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .card-side{padding:5px 11px 8px}
+    .card-locknote{font-size:11px;margin-top:2px}
+    .card-side{padding:6px 11px 9px}
+    .menu-foot{margin-top:8px;padding-top:7px}
+  }
+  @media (max-height:720px){
+    .cards{gap:8px;margin-top:10px}
+    .levelcard{border-radius:16px}
+    .card-main{padding:8px 11px 0}
+    .card-side{padding:6px 11px 9px}
+    .card-note{font-size:12px}
+    .menu-foot{margin-top:8px;padding-top:7px}
+  }
+  @media (max-height:540px){
+    #screenMenu{overflow-y:auto}
+    .cards{flex:none;grid-template-rows:220px 220px}
+  }
+
+
+  /* Level 30 mobile — flat illustration after the Chapter 30 Reel:
+     warm beige wall, tall window at right with soft foliage beyond
+     the glass, sunlight falling in pale diagonals, a potted plant
+     at lower left, and the hanging mobile — terracotta circle,
+     sage leaf, mustard moon and a small bead — on fine dark rods.
+     Drawn as one SVG in the same stage box as every other level,
+     so it fits phone and tablet on one screen with no scrolling. */
+  .stage30{
+    position:relative;flex:1 1 auto;min-height:0;align-self:center;
+    width:min(100%, max(260px, calc((100dvh - 286px) * .70)));
+    border-radius:24px;overflow:hidden;border:1px solid #d8c8a8;
+    box-shadow:var(--shadow);background:#e9dfcd;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .mobile30{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .stage30 .overlay{z-index:80}
+  .stage30 .pop{z-index:90}
+  #panel30{padding:9px 13px 10px}
+  #panel30 h2{font-size:20px}
+  #panel30 .endscore b{font-size:32px}
+  #panel30 .lesson{font-size:14.5px}
+  #panel30 .panel-actions{margin-top:6px}
+  #panel30 .panel-secondary{margin-top:6px}
+  #panel30 .unlockbanner{margin:6px 0 0}
+  .shape30{cursor:pointer;outline:none}
+  .shape30:focus-visible .halo30{opacity:.85}
+  .halo30{opacity:0;transition:opacity .15s}
+  .shape30:hover .halo30{opacity:.45}
+  .balancewrap30{
+    position:absolute;left:50%;bottom:12px;transform:translateX(-50%);
+    z-index:20;pointer-events:none;width:min(72%,300px);
+    padding:6px 12px 8px;border-radius:12px;text-align:center;
+    background:rgba(250,244,230,.82);border:1px solid rgba(168,144,112,.4);
+    font-size:9.5px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:#7d6a55;
+  }
+  .balancetrack30{position:relative;height:6px;border-radius:99px;background:rgba(168,144,112,.32);margin-top:5px}
+  .balancezone30{position:absolute;top:0;height:100%;border-radius:99px;background:rgba(95,143,110,.55)}
+  .balanceneedle30{
+    position:absolute;top:50%;width:14px;height:14px;border-radius:50%;
+    background:#b96f45;border:2px solid #fffaf0;transform:translate(-50%,-50%);
+    box-shadow:0 1px 3px rgba(93,70,45,.4);will-change:left;
+  }
+  .controls30 .movebtn small{display:inline}
+  .controls30 .movebtn.on{background:var(--sky-1);border-color:var(--copper)}
+
+
+  /* Level 1 memory pairs — the supplied Chapter 1 flat illustration
+     is the room: tall window at left, wall calendar, wooden desk
+     with plant, coffee and notebook. Twelve cards lie on the desk;
+     each matched pair turns the calendar page and shifts the
+     season's light across the room. */
+  .stage1{
+    position:relative;flex:1 1 auto;min-height:0;align-self:center;
+    width:min(100%, max(260px, calc((100dvh - 286px) * .70)));
+    border-radius:24px;overflow:hidden;border:1px solid #d8c8a8;
+    box-shadow:var(--shadow);background:#e9dfcd;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .mem-photo{
+    position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;
+    object-fit:cover;object-position:50% 32%;pointer-events:none;
+  }
+  .season1{
+    position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:rgba(150,175,200,.14);transition:background 1.1s ease;
+  }
+  .stage1[data-season="1"] .season1{background:rgba(140,180,130,.13)}
+  .stage1[data-season="2"] .season1{background:rgba(165,195,120,.10)}
+  .stage1[data-season="3"] .season1{background:rgba(240,200,110,.16)}
+  .stage1[data-season="4"] .season1{background:rgba(225,165,95,.15)}
+  .stage1[data-season="5"] .season1{background:rgba(200,130,85,.17)}
+  .stage1[data-season="6"] .season1{background:rgba(150,175,205,.18)}
+  .cal1{
+    position:absolute;right:4%;top:3.2%;width:28%;max-width:122px;z-index:6;
+    background:#fffaf0;border:1px solid #c9b48c;border-radius:4px;
+    box-shadow:4px 4px 0 rgba(93,70,45,.18);
+    padding:12px 8px 8px;text-align:center;pointer-events:none;
+    transform-origin:50% 0;
+  }
+  .cal1::before{
+    content:"";position:absolute;left:8px;right:8px;top:3px;height:7px;
+    background:radial-gradient(circle at 3.5px 3.5px, #a98f66 2.2px, transparent 2.7px);
+    background-size:11px 7px;background-repeat:repeat-x;
+  }
+  .cal1-month{display:block;font-size:clamp(16px,4.6vw,21px);font-weight:200;letter-spacing:.02em;color:#33424a;line-height:1.1}
+  .cal1-season{display:block;margin-top:1px;font-size:9.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#b96f45}
+  .cal1-grid{
+    display:block;height:32px;margin-top:6px;border:1px solid rgba(168,144,112,.45);
+    background:
+      repeating-linear-gradient(90deg, rgba(168,144,112,.35) 0 1px, transparent 1px calc(100%/7)),
+      repeating-linear-gradient(0deg, rgba(168,144,112,.35) 0 1px, transparent 1px calc(100%/4)),
+      #f7efdc;
+  }
+  .cal1.flip{animation:calFlip1 .7s ease}
+  @keyframes calFlip1{
+    0%{transform:rotateX(0)}
+    45%{transform:rotateX(-72deg)}
+    100%{transform:rotateX(0)}
+  }
+  .cal1.fly{animation:calFly1 .55s ease}
+  @keyframes calFly1{
+    0%,100%{transform:translateY(0);filter:none}
+    35%{transform:translateY(-4px) rotate(-1.6deg);filter:blur(1px)}
+    70%{transform:translateY(2px) rotate(1.2deg);filter:blur(.6px)}
+  }
+  .note1{
+    position:absolute;left:4%;top:3.2%;z-index:6;max-width:60%;
+    padding:7px 12px;border-radius:999px;pointer-events:none;
+    background:rgba(250,244,230,.88);border:1px solid rgba(168,144,112,.45);
+    font-size:13px;font-weight:300;letter-spacing:.02em;color:#6d5836;line-height:1.3;
+  }
+  .memgrid{
+    position:absolute;left:4%;right:4%;top:29%;bottom:3.2%;z-index:5;
+    display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);
+    gap:7px;
+  }
+  .memcard{
+    position:relative;border:0;background:transparent;padding:0;min-height:0;
+    perspective:640px;border-radius:14px;
+  }
+  .memcard:focus-visible{outline:3px solid #b96f45;outline-offset:2px}
+  .meminner{
+    position:absolute;inset:0;display:block;
+    transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1);
+  }
+  .memcard.up .meminner{transform:rotateY(180deg)}
+  .memface{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:2px;
+    border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    box-shadow:0 3px 0 rgba(93,70,45,.28);
+  }
+  .mem-back{
+    border:1px solid #c4a273;overflow:hidden;
+    background:
+      url("./assets/memcard-sprout.svg")
+        center / 30px 30px no-repeat,
+      linear-gradient(160deg, #f4e4c4 0%, #eed8b6 55%, #e7d0aa 100%);
+    box-shadow:inset 0 1px 0 rgba(255,250,238,.6), 0 3px 0 rgba(146,106,66,.32);
+  }
+  .mem-back::before{
+    content:"";position:absolute;inset:5px;border-radius:10px;
+    border:1px solid rgba(146,106,66,.5);
+  }
+  .mem-back::after{
+    content:"";position:absolute;inset:9px;border-radius:7px;
+    border:1px solid rgba(146,106,66,.32);
+  }
+  .mem-front{
+    transform:rotateY(180deg);
+    background:#fffaf0;border:1px solid #d8c8a8;color:#6d5836;
+  }
+  .mem-front svg{width:56%;max-height:68%;display:block}
+  .mem-label{font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#8a7a63}
+  .memcard.matched{cursor:default}
+  .memcard.matched .mem-front{background:#f7ecd4;border-color:#b96f45}
+  .memcard.matched .meminner{animation:memSettle1 .5s ease}
+  @keyframes memSettle1{
+    0%{transform:rotateY(180deg) scale(1)}
+    45%{transform:rotateY(180deg) scale(1.06)}
+    100%{transform:rotateY(180deg) scale(1)}
+  }
+  .memcard.matched::after{
+    content:"✓";position:absolute;right:5px;top:5px;z-index:3;
+    width:18px;height:18px;border-radius:50%;display:flex;
+    align-items:center;justify-content:center;
+    background:#b96f45;color:#fff8ea;font-size:11px;font-weight:500;
+  }
+  .memcard.wrong{animation:memWrong1 .4s ease}
+  @keyframes memWrong1{
+    0%,100%{transform:translateX(0)}
+    30%{transform:translateX(-4px)}
+    65%{transform:translateX(4px)}
+  }
+  .stage1 .overlay{z-index:80}
+  #panel1{padding:9px 13px 10px}
+  #panel1 h2{font-size:20px}
+  #panel1 .endscore b{font-size:32px}
+  #panel1 .lesson{font-size:14.5px}
+  #panel1 .panel-actions{margin-top:6px}
+  #panel1 .panel-secondary{margin-top:6px}
+  #panel1 .unlockbanner{margin:6px 0 0}
+  #panel1 .qrcard{flex:none}
+  #panel1 .bigbtn{flex:1 1 150px}
+  .controls1 .movebtn small{display:inline}
+  @media (prefers-reduced-motion: reduce){
+    .meminner{transition:none}
+    .season1{transition:none}
+    .cal1.flip,.cal1.fly,.memcard.matched .meminner,.memcard.wrong{animation:none}
+  }
+
+
+  /* Level 9 shoe cabinet — the Chapter 9 illustration itself:
+     entry door at left, diagonal morning sunlight, wooden
+     five-tier rack at right with the burgundy statement loafers
+     alone on top and twelve muted budget pairs below. The stage
+     keeps the scene crop's exact aspect so every pair stays
+     planted on its shelf at any size. */
+  .stage9{
+    position:relative;flex:none;align-self:center;margin-block:auto;
+    width:min(100%, max(200px, calc((100dvh - 366px - var(--bottom-padding,0px)) * .70)));
+    aspect-ratio:1136/1622;
+    border-radius:24px;overflow:hidden;border:1px solid #d8c8a8;
+    box-shadow:var(--shadow);background:#e9dfcd;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .room9{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+  .note9{
+    position:absolute;left:3.5%;top:2.4%;z-index:30;max-width:92%;
+    padding:6px 11px;border-radius:999px;pointer-events:none;
+    background:rgba(250,244,230,.88);border:1px solid rgba(168,144,112,.45);
+    font-size:12.5px;font-weight:300;letter-spacing:.02em;color:#6d5836;line-height:1.3;white-space:nowrap;
+  }
+  .slot9{
+    position:absolute;z-index:10;transform:translateX(-50%);
+    border:0;background:transparent;padding:0;min-height:0;border-radius:16px;
+  }
+  .slot9:focus-visible{outline:3px solid #b96f45;outline-offset:1px}
+  .slot9::after{content:"";position:absolute;inset:-9px -5px}
+  .slot9 .pair9{display:block;position:relative;transition:filter .3s}
+  .slot9 .shoe9{display:block;width:100%;height:auto;pointer-events:none;
+    filter:drop-shadow(0 2px 2px rgba(93,61,39,.28))}
+  /* Wet damage is clipped to the shoe silhouette itself (mask set
+     per slot from the sprite): dark soaked patches at toe and
+     heel and a damp tide-line rising from the sole. */
+  .slot9 .wet9{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none;
+    mix-blend-mode:multiply;
+    background:
+      radial-gradient(42% 50% at 22% 82%, rgba(43,56,66,.85), rgba(43,56,66,0) 70%),
+      radial-gradient(36% 46% at 80% 72%, rgba(43,56,66,.8), rgba(43,56,66,0) 70%),
+      linear-gradient(to top, rgba(38,50,60,.88) 0%, rgba(38,50,60,.42) 24%, rgba(38,50,60,0) 48%);
+    -webkit-mask-size:100% 100%;mask-size:100% 100%;
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+  .slot9.worn .wet9{opacity:.34}
+  .slot9.damaged .wet9{opacity:.82}
+  .slot9.worn .pair9{filter:saturate(.85) brightness(.98)}
+  .slot9.damaged .pair9{filter:saturate(.68) brightness(.93);animation:soak9 1s ease-in-out infinite}
+  @keyframes soak9{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(1.5px)}
+  }
+  .badge9{
+    position:absolute;right:0;top:-7px;z-index:3;width:18px;height:18px;border-radius:50%;
+    display:none;align-items:center;justify-content:center;
+    background:#a8543f;color:#fff8ea;font-size:12px;font-weight:500;line-height:1;
+    box-shadow:0 2px 0 rgba(93,40,30,.35);
+  }
+  .slot9.damaged .badge9{display:flex}
+  .wear9{
+    position:absolute;left:24%;right:24%;bottom:-6px;height:3.5px;border-radius:99px;z-index:3;
+    background:rgba(250,244,230,.55);overflow:hidden;pointer-events:none;
+  }
+  .wear9 i{display:block;height:100%;width:0;border-radius:99px;background:#7fa383}
+  .slot9.worn .wear9 i{background:#d9a94f}
+  .slot9.damaged .wear9 i{background:#b3402e}
+  .slot9.swap .pair9{animation:swap9 .45s cubic-bezier(.3,.8,.35,1)}
+  @keyframes swap9{
+    0%{transform:translateY(-16px) scale(.94);opacity:.25}
+    60%{transform:translateY(2px) scale(1.02);opacity:1}
+    100%{transform:translateY(0) scale(1)}
+  }
+  .slot9.nope .pair9{animation:nope9 .35s ease}
+  @keyframes nope9{
+    0%,100%{transform:translateX(0)}
+    30%{transform:translateX(-3px)}
+    65%{transform:translateX(3px)}
+  }
+  .stage9.shake{animation:shake .32s ease}
+  .stage9.danger{box-shadow:inset 0 0 0 3px rgba(179,64,46,.65), var(--shadow)}
+  .lives9 .pip{background:#b96f45}
+  .lives9 .pip.lost{background:transparent}
+  .stage9 .overlay{z-index:80}
+  .stage9 .pop{z-index:90}
+  #panel9{padding:9px 13px 10px}
+  #panel9 h2{font-size:20px}
+  #panel9 .endscore b{font-size:32px}
+  #panel9 .lesson{font-size:14.5px}
+  #panel9 .panel-actions{margin-top:6px}
+  #panel9 .panel-secondary{margin-top:6px}
+  #panel9 .unlockbanner{margin:6px 0 0}
+  #panel9 .qrcard{flex:none}
+  #panel9 .bigbtn{flex:1 1 150px}
+  .controls9 .movebtn small{display:inline}
+  @media (prefers-reduced-motion: reduce){
+    .slot9.damaged .pair9,.slot9.swap .pair9,.slot9.nope .pair9,.stage9.shake{animation:none}
+    .slot9 .wet9{transition:none}
+  }
+
+
+  /* Level 11 ramen at dusk — the Chapter 11 illustration itself:
+     a steaming bowl on a wooden table by a big window, pendant
+     lamp glowing, street fading blue outside. The stage keeps
+     the scene crop's exact aspect so the bowl stays planted on
+     the table at any size. */
+  .stage11{
+    position:relative;flex:none;align-self:center;margin-block:auto;
+    width:min(100%, max(200px, calc((100dvh - 366px - var(--bottom-padding,0px)) * .70)));
+    aspect-ratio:756/1080;
+    border-radius:24px;overflow:hidden;border:1px solid #c8a97e;
+    box-shadow:var(--shadow);background:#8a6a4a;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+    -webkit-touch-callout:none;
+  }
+  .room11{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+  .happy11{
+    position:absolute;left:4%;right:4%;top:2.6%;z-index:30;pointer-events:none;
+    padding:7px 12px 9px;border-radius:16px;
+    background:rgba(46,32,22,.52);border:1px solid rgba(250,232,200,.35);
+    color:#fdf3df;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  }
+  .happy11 .hrow{display:flex;justify-content:space-between;align-items:baseline;
+    font-size:11px;font-weight:400;letter-spacing:.16em;text-transform:uppercase}
+  .happy11 .hrow b{font-size:17px;font-weight:300;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  .happy11 .htrack{height:11px;margin-top:5px;border-radius:99px;overflow:hidden;
+    background:rgba(253,243,223,.22)}
+  .happy11 .hfill{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#eec27a,#e89a4b 55%,#d96f4e);
+    transition:width .12s ease-out}
+  .happy11.full .hfill{background:linear-gradient(90deg,#f4d488,#e89a4b,#c9542e)}
+  .note11{
+    position:absolute;left:4%;top:12.5%;z-index:30;max-width:92%;
+    padding:6px 11px;border-radius:999px;pointer-events:none;
+    background:rgba(250,244,230,.88);border:1px solid rgba(168,144,112,.45);
+    font-size:12.5px;font-weight:300;letter-spacing:.02em;color:#6d4a2a;line-height:1.3;white-space:nowrap;
+  }
+  .bowl11{
+    position:absolute;left:50%;top:67%;z-index:20;
+    width:68%;height:31%;transform:translate(-50%,-50%);
+    border:0;background:transparent;padding:0;min-height:0;border-radius:50%;
+    touch-action:manipulation;cursor:pointer;
+  }
+  .bowl11:focus-visible{outline:3px solid #e89a4b;outline-offset:-3px}
+  .bowl11::after{content:"";position:absolute;inset:6% 4%;border-radius:50%;
+    border:3px solid rgba(253,230,190,0);pointer-events:none}
+  .bowl11.tap::after{animation:ripple11 .45s ease-out}
+  @keyframes ripple11{
+    0%{transform:scale(.72);border-color:rgba(253,230,190,.85)}
+    100%{transform:scale(1.06);border-color:rgba(253,230,190,0)}
+  }
+  .steam11{position:absolute;left:50%;top:36%;width:46%;height:23%;z-index:15;
+    transform:translateX(-50%);pointer-events:none;overflow:visible}
+  .steam11 path{fill:none;stroke:rgba(255,250,240,.75);stroke-width:5;
+    stroke-linecap:round;filter:blur(2.5px);opacity:0;
+    animation:steam11 2.8s ease-in-out infinite}
+  .steam11 path:nth-child(2){animation-delay:.9s}
+  .steam11 path:nth-child(3){animation-delay:1.8s}
+  .stage11.eating .steam11 path{animation-duration:1.15s}
+  @keyframes steam11{
+    0%{opacity:0;transform:translateY(9px)}
+    35%{opacity:.8}
+    100%{opacity:0;transform:translateY(-13px)}
+  }
+  /* Each bite sends small hearts rising from the bowl. */
+  .heart11{position:absolute;z-index:16;pointer-events:none;
+    transform:translate(-50%,-50%);opacity:0;
+    animation:heart11 1.15s ease-out forwards;
+    filter:drop-shadow(0 2px 3px rgba(120,50,30,.35))}
+  .heart11 svg{display:block;width:100%;height:100%}
+  @keyframes heart11{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}
+    18%{opacity:.95}
+    100%{opacity:0;transform:translate(calc(-50% + var(--sway,0px)),-190%) scale(1.05)}
+  }
+  .stage11 .overlay{z-index:80}
+  .stage11 .pop{z-index:90;color:#a85a28;text-shadow:0 1px 0 rgba(253,243,223,.9)}
+  #panel11{padding:9px 13px 10px}
+  #panel11 h2{font-size:20px}
+  #panel11 .endscore b{font-size:32px}
+  #panel11 .lesson{font-size:14.5px}
+  #panel11 .panel-actions{margin-top:6px}
+  #panel11 .panel-secondary{margin-top:6px}
+  #panel11 .unlockbanner{margin:6px 0 0}
+  #panel11 .qrcard{flex:none}
+  #panel11 .bigbtn{flex:1 1 150px}
+  .controls11 .movebtn small{display:inline}
+  @media (prefers-reduced-motion: reduce){
+    .steam11 path,.bowl11.tap::after{animation:none}
+    .steam11 path{opacity:.45}
+    .heart11{animation:none;opacity:0}
+    .happy11 .hfill{transition:none}
+  }
+
+
+  /* Level 16 fruit stall — the Chapter 16 illustration with the
+     pans and crates emptied, so the fruit the player drags is
+     the fruit on show. Stage keeps the scene crop's aspect. */
+  .stage16{
+    position:relative;flex:none;align-self:center;margin-block:auto;
+    /* Sized from the height actually left after the title, sub,
+       HUD, controls, hint and the host's bottom tab-bar padding,
+       so the controls below always stay on screen. */
+    width:min(100%, max(200px, calc((100dvh - 366px - var(--bottom-padding,0px)) * .70)));
+    aspect-ratio:756/1080;container-type:inline-size;
+    border-radius:24px;overflow:hidden;border:1px solid #c8a97e;
+    box-shadow:var(--shadow);background:#e8ddc8;
+    touch-action:none;user-select:none;-webkit-user-select:none;
+    -webkit-touch-callout:none;
+  }
+  .room16{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+  /* The whole rate line is sized in cqw (stage-width units), so
+     the words and fruit icons always sit fully inside the wooden
+     board, at any stage width — never spilling past its edges. */
+  .board16{
+    position:absolute;left:50%;top:34.5%;z-index:30;transform:translateX(-50%);
+    width:78%;padding:1.8cqw 2.4cqw 2cqw;text-align:center;pointer-events:none;
+    background:linear-gradient(180deg,#8a6242,#75502f);
+    border:2px solid #5d3f24;border-radius:12px;
+    box-shadow:0 4px 10px rgba(70,45,20,.35),inset 0 1px 0 rgba(255,235,200,.35);
+    color:#fdf3df;overflow:hidden;
+  }
+  .board16::before,.board16::after{content:"";position:absolute;top:-26px;width:2px;height:26px;
+    background:rgba(93,63,36,.75)}
+  .board16::before{left:12%}.board16::after{right:12%}
+  .board16 .bhead{font-size:2.7cqw;font-weight:400;letter-spacing:.18em;text-indent:.18em;
+    text-transform:uppercase;color:#f0d9ae;white-space:nowrap}
+  .board16 .brate{display:flex;align-items:center;justify-content:center;gap:1.3cqw;
+    width:100%;margin-top:.6cqw;font-size:5cqw;line-height:1.15;font-weight:300;letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .board16 .brate img{width:6.8cqw;height:6.8cqw;flex:none;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(50,30,10,.4))}
+  .board16 .brate b{font-weight:500;flex:none}
+  .board16 .brate span{flex:none}
+  .board16.flip{animation:flip16 .45s ease-out}
+  @keyframes flip16{0%{transform:translateX(-50%) rotateX(72deg);opacity:.4}
+    100%{transform:translateX(-50%) rotateX(0);opacity:1}}
+  .note16{
+    position:absolute;left:50%;bottom:3.2%;z-index:30;transform:translateX(-50%);
+    max-width:94%;padding:6px 13px;border-radius:999px;pointer-events:none;text-align:center;
+    background:rgba(250,244,230,.92);border:1px solid rgba(168,144,112,.5);
+    font-size:12.5px;font-weight:300;letter-spacing:.02em;color:#6d4a2a;line-height:1.3;white-space:nowrap;
+  }
+  /* Crate fruit is sized to the crates themselves (see CRATE
+     below): the pile heaps above the crate rim, front row
+     resting on the front edge. */
+  .fruit16{
+    position:absolute;z-index:20;width:8.2%;aspect-ratio:1;padding:0;border:0;
+    background:transparent;min-height:0;cursor:grab;touch-action:none;
+    transform:translate(-50%,-50%);
+    transition:left .38s cubic-bezier(.3,1.4,.5,1),top .38s cubic-bezier(.3,1.4,.5,1),width .38s cubic-bezier(.3,1.4,.5,1);
+    filter:drop-shadow(0 2px 2px rgba(80,50,20,.30));
+  }
+  /* Invisible larger tap target around each small fruit. */
+  .fruit16::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+  .fruit16 img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+  /* Slight per-piece tilt so the crate pile reads natural, not gridded. */
+  #fruitLayer16 .fruit16:nth-child(3n+1) img{transform:rotate(-7deg)}
+  #fruitLayer16 .fruit16:nth-child(3n+2) img{transform:rotate(5deg)}
+  #fruitLayer16 .fruit16:nth-child(3n) img{transform:rotate(-3deg)}
+  .fruit16.onpan{width:11.5%}
+  .fruit16.dragging{z-index:60;cursor:grabbing;transition:none;
+    filter:drop-shadow(0 8px 8px rgba(80,50,20,.45))}
+  .fruit16:focus-visible{outline:3px solid #d96f4e;outline-offset:-2px;border-radius:50%}
+  .badge16{
+    position:absolute;z-index:25;transform:translate(-50%,0);pointer-events:none;
+    padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:400;
+    font-variant-numeric:tabular-nums;letter-spacing:.04em;
+    background:rgba(250,244,230,.92);border:1px solid rgba(168,144,112,.55);color:#6d4a2a;
+    transition:background .25s,color .25s;
+  }
+  .badge16.met{background:#7d9b6a;border-color:#5f7c4e;color:#fdfaf0}
+  .badge16.over{background:#c9542e;border-color:#a03e20;color:#fdf3df}
+  .stage16 .overlay{z-index:80}
+  .stage16 .pop{z-index:90;color:#a85a28;text-shadow:0 1px 0 rgba(253,243,223,.9)}
+  #panel16{padding:9px 13px 10px}
+  #panel16 h2{font-size:20px}
+  #panel16 .endscore b{font-size:32px}
+  #panel16 .lesson{font-size:14.5px}
+  #panel16 .panel-actions{margin-top:6px}
+  #panel16 .panel-secondary{margin-top:6px}
+  #panel16 .unlockbanner{margin:6px 0 0}
+  #panel16 .qrcard{flex:none}
+  #panel16 .bigbtn{flex:1 1 150px}
+  .controls16 .movebtn small{display:inline}
+  @media (prefers-reduced-motion: reduce){
+    .board16.flip{animation:none}
+    .fruit16{transition:none}
+  }
+
+
+  /* Level 28 dinner table — the Chapter 28 flat illustration:
+     dusk window, wall clock, stew pot steaming at the centre of
+     a table set for guests. Order tickets ride along the top,
+     the five burners along the bottom, so the whole evening
+     stays on one screen. Sizes are in cqw (stage-width units)
+     so every label stays inside its ticket at any stage width. */
+  .stage28{
+    position:relative;flex:none;align-self:center;margin-block:auto;
+    width:min(100%, max(200px, calc((100dvh - 366px - var(--bottom-padding,0px)) * .70)));
+    aspect-ratio:756/1080;container-type:inline-size;
+    border-radius:24px;overflow:hidden;border:1px solid #c8a97e;
+    box-shadow:var(--shadow);background:#e8ddc8;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+    -webkit-touch-callout:none;
+  }
+  .room28{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+  .tickets28{
+    position:absolute;top:2.2%;left:2.5%;right:2.5%;z-index:30;
+    display:flex;flex-wrap:wrap;justify-content:center;gap:2cqw;pointer-events:none;
+  }
+  /* An order is just the food, display only — never tapped.
+     A coloured top edge ties it to its burner dot; the bar and a
+     single symbol badge (▶ cook now, ✓ done, ! hungry) carry timing.
+     The tap target is the matching large food button below. */
+  .ticket28{
+    position:relative;flex:0 1 23%;min-width:0;pointer-events:none;text-align:center;
+    background:rgba(255,250,240,.95);border:1px solid #d8c8a8;
+    border-top:1.6cqw solid var(--g,#b96f45);border-radius:16px;
+    padding:1.6cqw 1.6cqw 2.4cqw;color:#33424a;font:inherit;
+    box-shadow:0 3px 8px rgba(70,45,20,.22);
+    transition:border-color .15s, background .15s, opacity .3s;
+  }
+  .ticket28[hidden]{display:none}
+  .ticket28 .t-food{display:block}
+  .ticket28 .t-food svg{width:13.5cqw;height:13.5cqw;display:block;margin:0 auto}
+  .ticket28 .t-badge{
+    position:absolute;top:-2.2cqw;right:-2.2cqw;width:7cqw;height:7cqw;
+    border-radius:50%;display:grid;place-items:center;
+    font-size:4.2cqw;font-weight:600;line-height:1;color:#fff8ea;
+    background:#b96f45;border:2px solid #fffaf0;
+    box-shadow:0 2px 6px rgba(70,45,20,.3);
+  }
+  .ticket28 .t-badge:empty{display:none}
+  .ticket28 .t-bar{display:block;height:1.6cqw;margin-top:1.2cqw;border-radius:99px;background:#e7dbc2;overflow:hidden}
+  .ticket28 .t-bar i{display:block;height:100%;width:0;background:#b96f45;border-radius:99px}
+  .ticket28.soon{border-color:#d8a878}
+  .ticket28.startnow{background:#fff1de;box-shadow:0 0 0 3px rgba(185,111,69,.55),0 3px 8px rgba(70,45,20,.22)}
+  .ticket28.waiting{border-color:#c9542e;background:#fdf0e9}
+  .ticket28.waiting .t-badge{background:#c9542e}
+  .ticket28.waiting .t-bar i{background:#c9542e}
+  .ticket28.ready{border-color:#7d9b6a;background:rgba(244,247,232,.96)}
+  .ticket28.ready .t-badge{background:#5f8a48}
+  .ticket28.ready .t-bar i{background:#7d9b6a}
+  .ticket28.cold{border-color:#7d94a8;background:rgba(238,242,244,.96)}
+  .ticket28.cold .t-badge{background:#7d94a8}
+  .ticket28.cold .t-bar i{background:#7d94a8}
+  .ticket28.done{opacity:.55}
+  @keyframes pulse28{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+  /* Feedback is symbols, colour and bars now — no sentence pill. */
+  .note28{display:none}
+  /* Bottom cook bar: five burner icons (display only — empty a
+     ring, cooking that food itself with its guest-colour dot)
+     above three LARGE food buttons, the only tap targets in the
+     stage. Tap a food to cook it; when cooked it serves any
+     open order for that food at once — ticket order never
+     gates serving or scoring. */
+  .cookbar28{
+    position:absolute;left:2.5%;right:2.5%;bottom:2.2%;z-index:30;
+    display:flex;flex-direction:column;gap:1.8cqw;
+  }
+  .burners28{display:flex;gap:1.8cqw;pointer-events:none}
+  .burner28{
+    position:relative;flex:1 1 0;min-width:0;aspect-ratio:1/.8;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1cqw;
+    background:rgba(44,55,66,.9);border:1px solid rgba(234,201,168,.4);border-radius:14px;
+    padding:1.3cqw;color:#fdf3df;
+    box-shadow:0 3px 8px rgba(40,25,10,.3);
+    transition:border-color .15s, background .15s;
+  }
+  .burner28 .b-ring,.burner28 .b-food{display:block;line-height:0}
+  .burner28 .b-ring svg{width:10.5cqw;height:10.5cqw;display:block}
+  .burner28 .b-food svg{width:11.5cqw;height:11.5cqw;display:block}
+  .foods28{display:flex;gap:2.2cqw}
+  .foodbtn28{
+    position:relative;flex:1 1 0;min-width:0;min-height:25cqw;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4cqw;
+    background:rgba(255,250,240,.97);border:1.5px solid #d8c8a8;border-radius:18px;
+    padding:1.6cqw;color:#6d5836;font:inherit;
+    box-shadow:0 4px 10px rgba(70,45,20,.28);
+    transition:border-color .15s, background .15s, opacity .15s, transform .1s;
+    touch-action:manipulation;
+  }
+  .foodbtn28:active{transform:scale(.96)}
+  .foodbtn28 .f-food{display:block;line-height:0}
+  .foodbtn28 .f-food svg{width:16cqw;height:16cqw;display:block}
+  .foodbtn28 .f-sec{font-size:3.8cqw;font-weight:500;line-height:1;color:#8a7a63;font-variant-numeric:tabular-nums}
+  .foodbtn28 .f-count{
+    position:absolute;top:1.4cqw;right:1.4cqw;min-width:6.6cqw;height:6.6cqw;
+    border-radius:99px;display:grid;place-items:center;padding:0 1.4cqw;
+    font-size:4cqw;font-weight:600;line-height:1;color:#fff8ea;
+    background:#b96f45;border:2px solid #fffaf0;
+    box-shadow:0 2px 6px rgba(70,45,20,.3);
+  }
+  .foodbtn28 .f-count[hidden]{display:none}
+  .foodbtn28 .f-go{
+    position:absolute;top:1.4cqw;left:1.4cqw;width:6.6cqw;height:6.6cqw;
+    border-radius:50%;display:none;place-items:center;
+    font-size:3.6cqw;font-weight:600;line-height:1;color:#fff8ea;
+    background:#5f8a48;border:2px solid #fffaf0;
+    box-shadow:0 2px 6px rgba(70,45,20,.3);
+  }
+  .foodbtn28.startnow .f-go{display:grid}
+  .foodbtn28.startnow{border-color:#b96f45;background:#fff1de;box-shadow:0 0 0 3px rgba(185,111,69,.55),0 4px 10px rgba(70,45,20,.28);animation:pulse28 1s ease-in-out infinite}
+  .foodbtn28.waiting{border-color:#c9542e}
+  .foodbtn28.none{opacity:.48;filter:saturate(.55)}
+  .foodbtn28.shake{animation:foodShake28 .32s ease}
+  @keyframes foodShake28{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}55%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+  .burner28 .b-dot{
+    position:absolute;top:1.4cqw;left:1.4cqw;width:3.4cqw;height:3.4cqw;
+    border-radius:50%;border:2px solid rgba(255,250,240,.9);
+  }
+  .burner28 .b-badge{
+    position:absolute;top:-2cqw;right:-1.6cqw;width:6.6cqw;height:6.6cqw;
+    border-radius:50%;display:grid;place-items:center;
+    font-size:4cqw;font-weight:600;line-height:1;color:#fff8ea;
+    background:#5f8a48;border:2px solid #fffaf0;
+    box-shadow:0 2px 6px rgba(40,25,10,.35);
+  }
+  .burner28 .b-badge:empty{display:none}
+  .burner28 .b-bar{display:block;width:100%;height:1.6cqw;border-radius:99px;background:rgba(253,243,223,.22);overflow:hidden}
+  .burner28 .b-bar i{display:block;height:100%;width:0;background:#e0a458;border-radius:99px}
+  .burner28.cooking{border-color:rgba(224,164,88,.75)}
+  .burner28.ready{border-color:#9dbb86;background:rgba(58,74,52,.92)}
+  .burner28.ready .b-bar i{background:#b9d69a}
+  .burner28.serve{animation:pulse28 1s ease-in-out infinite}
+  .burner28.cold{border-color:#8fa8bc;background:rgba(52,68,84,.92)}
+  .burner28.cold .b-badge{background:#7d94a8}
+  .burner28.cold .b-bar i{background:#a8c2d4}
+  /* Cooked but nobody ordered it: a big red cross over the food
+     on that burner (never the green ✓), held until it clears. */
+  .burner28.wasted{border-color:#e07a63;background:rgba(92,42,34,.94)}
+  .burner28.wasted .b-badge{background:#c9542e}
+  .burner28.wasted .b-bar i{background:#e07a63}
+  .burner28.wasted .b-food{filter:grayscale(.75);opacity:.5}
+  .burner28 .b-cross{
+    position:absolute;inset:0;z-index:2;display:grid;place-items:center;
+    font-size:15cqw;font-weight:600;line-height:1;color:#ff8a6b;
+    text-shadow:0 2px 0 rgba(60,18,10,.65);pointer-events:none;
+  }
+  /* Intro key: the three foods as pictures, seconds only. */
+  .dishkey28{display:flex;justify-content:center;gap:26px;margin:2px 0 4px}
+  .dishkey28[hidden]{display:none}
+  .dishkey28 span{display:flex;flex-direction:column;align-items:center;
+    font-size:13px;font-weight:400;color:#5f6d63;font-variant-numeric:tabular-nums}
+  .dishkey28 svg{width:44px;height:44px;display:block}
+  .stage28 .overlay{z-index:80}
+  .stage28 .pop{z-index:90;color:#a85a28;text-shadow:0 1px 0 rgba(253,243,223,.9)}
+  .stage28 .pop.bad{color:#b3402e;font-size:20px}
+  #panel28{padding:9px 13px 10px}
+  #panel28 h2{font-size:20px}
+  #panel28 .endscore b{font-size:32px}
+  #panel28 .lesson{font-size:14.5px}
+  #panel28 .panel-actions{margin-top:6px}
+  #panel28 .panel-secondary{margin-top:6px}
+  #panel28 .unlockbanner{margin:6px 0 0}
+  #panel28 .qrcard{flex:none}
+  #panel28 .bigbtn{flex:1 1 150px}
+  .controls28 .movebtn small{display:inline}
+  /* Last ten seconds: the countdown and stage edge turn red.
+     A score below zero ends the game at once, shown red. */
+  #time28.low{color:#c9542e;font-weight:400}
+  #timeFill28.low{background:#c9542e}
+  #score28.neg{color:#c9542e;font-weight:400}
+  .stage28.time-low28{border-color:#c9542e}
+  @media (prefers-reduced-motion: reduce){
+    .foodbtn28.startnow,.burner28.serve,.foodbtn28.shake{animation:none}
+    .ticket28{transition:none}
+  }
+
+
+
+  /* Level 3 windowsill seedling — the supplied Chapter 3
+     illustration itself (menu card and scene): terracotta pot
+     and cream jug on a sunny sill. Growth, bloom and wilt are
+     matching illustrated versions of that same scene, cross-
+     faded in place so pot, jug and window never move; the
+     moisture meter rides along the top and one large Water
+     button along the bottom. */
+  .stage3{
+    position:relative;flex:none;align-self:center;margin-block:auto;
+    width:min(100%, max(200px, calc((100dvh - 366px - var(--bottom-padding,0px)) * .70)));
+    aspect-ratio:756/1080;container-type:inline-size;
+    border-radius:24px;overflow:hidden;border:1px solid #d8c8a8;
+    box-shadow:var(--shadow);background:#e9dfc9;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+    -webkit-touch-callout:none;
+  }
+  .room3{position:absolute;inset:0;width:100%;height:100%;display:block;
+    object-fit:cover;object-position:50% 78%;pointer-events:none}
+  .layer3{opacity:0;will-change:opacity}
+  .stage3 .overlay{z-index:80}
+  .stage3 .pop{z-index:90;color:#3f7a52;text-shadow:0 1px 0 rgba(253,243,223,.95)}
+  .stage3 .pop.bad{color:#b3402e}
+  /* Moisture meter: dry at the left, drowned at the right, the
+     green band is where the seedling grows. */
+  .meter3{
+    position:absolute;left:4%;right:4%;top:2.4%;z-index:30;pointer-events:none;
+    background:rgba(255,250,240,.94);border:1px solid #d8c8a8;border-radius:16px;
+    padding:2.2cqw 3.5cqw 2.6cqw;box-shadow:0 3px 8px rgba(70,45,20,.2);
+  }
+  .meter3 .m-head{display:flex;justify-content:space-between;align-items:center;
+    font-size:3.8cqw;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#8a6a4e}
+  .meter3 .m-head svg{width:5cqw;height:5cqw;display:block}
+  .meter3 .m-track{position:relative;height:3.6cqw;margin-top:1.6cqw;border-radius:99px;
+    background:linear-gradient(90deg,#e3c493 0 20%,#b9d69a 35% 70%,#7cabcc 88% 100%);
+    border:1px solid rgba(138,106,78,.35);overflow:visible}
+  .meter3 .m-needle{position:absolute;top:50%;left:50%;width:5.4cqw;height:5.4cqw;
+    transform:translate(-50%,-50%);border-radius:50%;background:#fffaf0;
+    border:2px solid #8a6a4e;box-shadow:0 2px 5px rgba(70,45,20,.35);
+    display:grid;place-items:center}
+  .meter3 .m-needle svg{width:3.4cqw;height:3.4cqw;display:block}
+  .meter3.dry{border-color:#d8a878}
+  .meter3.wet{border-color:#7cabcc}
+  /* A soft, feathered tint over the illustrated soil only:
+     pale and dusty when dry, dark and wet when soaked. JS sets
+     its colour and opacity from the moisture level. */
+  .moisture3{position:absolute;left:48.5%;top:60.9%;z-index:19;width:21cqw;height:3.8cqw;
+    transform:translateX(-50%);border-radius:50%;pointer-events:none;opacity:0;
+    mix-blend-mode:multiply;filter:blur(.5cqw)}
+  /* Pouring drops from above the leaves while Water is held. */
+  .drops3{position:absolute;left:48.5%;top:38%;z-index:25;width:24cqw;height:34cqw;
+    transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity .15s}
+  .drops3.on{opacity:1}
+  .drops3 svg{display:block;width:100%;height:100%}
+  .drops3.on .drop3{animation:dropFall3 .55s linear infinite}
+  @keyframes dropFall3{0%{transform:translateY(-6cqw);opacity:0}
+    25%{opacity:1}100%{transform:translateY(16cqw);opacity:0}}
+  .note3{
+    position:absolute;left:50%;top:13.5%;z-index:35;transform:translateX(-50%);
+    width:max-content;max-width:92%;text-align:center;pointer-events:none;
+    padding:1.6cqw 4.5cqw;border-radius:999px;
+    background:rgba(255,250,240,.94);border:1px solid #d8c8a8;
+    font-size:4.4cqw;font-weight:400;letter-spacing:.03em;color:#6d5836;
+    box-shadow:0 3px 8px rgba(70,45,20,.2);
+  }
+  .note3[hidden]{display:none}
+  .note3.bad{color:#b3402e;border-color:#e0a894}
+  /* One large Water button: press and hold to pour. */
+  .waterbar3{position:absolute;left:14%;right:14%;bottom:2.4%;z-index:30}
+  .waterbtn3{
+    width:100%;min-height:21cqw;display:flex;align-items:center;justify-content:center;gap:3cqw;
+    background:rgba(255,250,240,.97);border:1.5px solid #7cabcc;border-radius:20px;
+    padding:2cqw;color:#2c4a63;font:inherit;
+    box-shadow:0 4px 10px rgba(70,45,20,.28);
+    transition:background .15s, transform .1s;touch-action:none;
+  }
+  .waterbtn3 .w-icon{display:block;line-height:0}
+  .waterbtn3 .w-icon img{width:13cqw;height:13cqw;display:block;object-fit:cover;
+    border-radius:26%;border:1px solid #d8c8a8}
+  .waterbtn3 .w-label{font-size:5.4cqw;font-weight:500;letter-spacing:.08em}
+  .waterbtn3.pouring{background:#e3f0f8;transform:scale(.97)}
+  .waterbtn3:disabled{opacity:.55}
+  #panel3{padding:9px 13px 10px}
+  #panel3 h2{font-size:20px}
+  #panel3 .endscore b{font-size:32px}
+  #panel3 .lesson{font-size:14.5px}
+  #panel3 .panel-actions{margin-top:6px}
+  #panel3 .panel-secondary{margin-top:6px}
+  #panel3 .unlockbanner{margin:6px 0 0}
+  #panel3 .qrcard{flex:none}
+  #panel3 .bigbtn{flex:1 1 150px}
+  .controls3 .movebtn small{display:inline}
+  #health3.low{color:#c9542e;font-weight:400}
+  @media (prefers-reduced-motion: reduce){
+    .drops3.on .drop3{animation:none}
+  }
+
+  /* Level 37 cat in a box — the supplied Chapter 37
+     illustration itself (menu card and scene): tabby curled in
+     a cardboard box, gift beside it, sofa and sunny window
+     behind. The thought bubble and the three large buttons
+     carry matching illustrated vignettes (blissful cat, fish
+     bowl, gift); a soft warm glow on the scene is the cue. */
+  .stage37{
+    position:relative;flex:none;align-self:center;margin-block:auto;
+    width:min(100%, max(200px, calc((100dvh - 366px - var(--bottom-padding,0px)) * .70)));
+    aspect-ratio:756/1080;container-type:inline-size;
+    border-radius:24px;overflow:hidden;border:1px solid #d8c8a8;
+    box-shadow:var(--shadow);background:#e9dfc9;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+    -webkit-touch-callout:none;
+  }
+  .room37{position:absolute;inset:0;width:100%;height:100%;display:block;
+    object-fit:cover;object-position:50% 68%;pointer-events:none;
+    transform-origin:55% 55%;transition:transform .6s ease, filter .6s ease}
+  .stage37.react .room37{transform:scale(1.035)}
+  .stage37.miss .room37{filter:saturate(.8) brightness(1.02)}
+  .stage37 .overlay{z-index:80}
+  .stage37 .pop{z-index:90;color:#b3402e;text-shadow:0 1px 0 rgba(253,243,223,.95)}
+  .stage37 .pop.good{color:#c94f6d}
+  /* Thought bubble: cloud over the cat, two small dots trailing
+     down to her head. Inside is the illustrated vignette of
+     what she is dreaming of, edges feathered into the cloud. */
+  .bubble37{
+    position:absolute;left:56%;top:30%;z-index:30;transform:translate(-50%,-50%);
+    width:30cqw;height:24cqw;pointer-events:none;
+    background:rgba(255,250,240,.96);border:1.5px solid #d8c8a8;
+    border-radius:50% 46% 52% 48% / 58% 62% 44% 48%;
+    display:grid;place-items:center;
+    box-shadow:0 4px 10px rgba(70,45,20,.22);
+    transition:opacity .25s, transform .25s;
+  }
+  .bubble37[hidden]{display:none}
+  .bubble37 img{width:21cqw;height:21cqw;display:block;object-fit:cover;
+    -webkit-mask-image:radial-gradient(circle at center, #000 58%, transparent 72%);
+    mask-image:radial-gradient(circle at center, #000 58%, transparent 72%)}
+  .bubble37::before,.bubble37::after{
+    content:"";position:absolute;background:rgba(255,250,240,.96);
+    border:1.5px solid #d8c8a8;border-radius:50%;
+  }
+  .bubble37::before{width:5.5cqw;height:5.5cqw;left:38%;bottom:-7.5cqw}
+  .bubble37::after{width:3.2cqw;height:3.2cqw;left:44%;bottom:-12.5cqw}
+  .bubble37.in{animation:bubbleIn37 .4s cubic-bezier(.22,1.4,.36,1)}
+  @keyframes bubbleIn37{from{opacity:0;transform:translate(-50%,-42%) scale(.7)}
+    to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+  /* Mood cue: a soft warm glow breathing over the part of the
+     illustration she is thinking about — her head, the box
+     front where a bowl would go, or the gift. */
+  .cue37{position:absolute;z-index:29;pointer-events:none;opacity:0;
+    border-radius:50%;mix-blend-mode:screen;filter:blur(1.2cqw);
+    background:radial-gradient(ellipse at center, rgba(255,214,150,.75), rgba(255,214,150,0) 68%);
+    transition:opacity .35s}
+  .cue37.on{opacity:1;animation:cueGlow37 1.8s ease-in-out infinite}
+  #cuePet37{left:40%;top:41%;width:30cqw;height:20cqw}
+  #cueFeed37{left:36%;top:52%;width:28cqw;height:18cqw}
+  #cueGift37{left:4%;top:60%;width:38cqw;height:26cqw}
+  @keyframes cueGlow37{0%,100%{opacity:.55}50%{opacity:1}}
+  /* Hearts burst from the cat's head on a right guess. */
+  .hearts37{position:absolute;left:57%;top:53%;z-index:40;pointer-events:none}
+  .heart37{position:absolute;left:0;top:0;width:7cqw;transform:translate(-50%,-50%);
+    animation:heartFly37 1.15s ease-out forwards}
+  .heart37 svg{display:block;width:100%;height:auto}
+  @keyframes heartFly37{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+    18%{opacity:1}
+    100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% - 26cqw)) scale(1.05) rotate(var(--rot))}
+  }
+  .note37{
+    position:absolute;left:50%;top:3%;z-index:35;transform:translateX(-50%);
+    width:max-content;max-width:92%;text-align:center;pointer-events:none;
+    padding:1.6cqw 4.5cqw;border-radius:999px;
+    background:rgba(255,250,240,.94);border:1px solid #d8c8a8;
+    font-size:4.4cqw;font-weight:400;letter-spacing:.03em;color:#6d5836;
+    box-shadow:0 3px 8px rgba(70,45,20,.2);
+  }
+  .note37[hidden]{display:none}
+  .note37.bad{color:#b3402e;border-color:#e0a894}
+  /* Three large guess buttons along the bottom. */
+  .actions37{position:absolute;left:2.5%;right:2.5%;bottom:2.2%;z-index:30;
+    display:flex;gap:2.2cqw}
+  .actbtn37{
+    position:relative;flex:1 1 0;min-width:0;min-height:26cqw;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8cqw;
+    background:rgba(255,250,240,.97);border:1.5px solid #d8c8a8;border-radius:18px;
+    padding:1.6cqw;color:#6d5836;font:inherit;
+    box-shadow:0 4px 10px rgba(70,45,20,.28);
+    transition:border-color .15s, background .15s, opacity .15s, transform .1s;
+    touch-action:manipulation;
+  }
+  .actbtn37:active{transform:scale(.96)}
+  .actbtn37 .a-icon{display:block;line-height:0}
+  .actbtn37 .a-icon img{width:16.5cqw;height:16.5cqw;display:block;object-fit:cover;
+    -webkit-mask-image:radial-gradient(ellipse at center, #000 62%, transparent 76%);
+    mask-image:radial-gradient(ellipse at center, #000 62%, transparent 76%)}
+  .actbtn37 .a-label{font-size:4.2cqw;font-weight:500;letter-spacing:.06em;line-height:1}
+  .actbtn37:disabled{opacity:.55}
+  .actbtn37.right{border-color:#c94f6d;background:#fdf0f2;opacity:1;
+    box-shadow:0 0 0 3px rgba(201,79,109,.5),0 4px 10px rgba(70,45,20,.28)}
+  .actbtn37.wrong{border-color:#c9542e;background:#fdf0e9;opacity:1;animation:foodShake28 .32s ease}
+  .actbtn37.reveal{border-color:#c94f6d;opacity:1;animation:pulse28 .7s ease-in-out 2}
+  #panel37{padding:9px 13px 10px}
+  #panel37 h2{font-size:20px}
+  #panel37 .endscore b{font-size:32px}
+  #panel37 .lesson{font-size:14.5px}
+  #panel37 .panel-actions{margin-top:6px}
+  #panel37 .panel-secondary{margin-top:6px}
+  #panel37 .unlockbanner{margin:6px 0 0}
+  #panel37 .qrcard{flex:none}
+  #panel37 .bigbtn{flex:1 1 150px}
+  .controls37 .movebtn small{display:inline}
+  #score37.neg{color:#c9542e;font-weight:400}
+  @media (prefers-reduced-motion: reduce){
+    .bubble37.in,.cue37.on,.actbtn37.wrong,.actbtn37.reveal{animation:none}
+    .room37{transition:none}
+    .heart37{animation-duration:.01s}
+  }
+
+
+  /* Level 46 river delta — the supplied Chapter 46 illustration
+     itself, whole 9:16 (menu card and scene): a wide river
+     splitting into branching channels between soft green islands
+     toward a calm sea. A small wooden boat sails up the
+     channels, bow following each bend; three exit markers sit on the sea where the
+     channels arrive. No arrows anywhere — the channels are the
+     only guide. */
+  /* The stage is sized exactly like the other flexible levels
+     (1, 2, 5, 21, 22, 30, 31, 49): it takes the height the
+     usual header, HUD and controls leave, at the usual width
+     with the usual margins — one screen, nothing cut off.
+     Inside it, the illustration lives in .world46 anchored to
+     the bottom and cropped full-bleed to the stage edges — no
+     blurred wash at the sides — so the boat's start, the whole
+     winding route and the three exits stay in frame and every
+     route coordinate still lands in the water. */
+  .stage46{
+    position:relative;flex:1 1 auto;min-height:0;align-self:center;
+    width:min(100%, max(260px, calc((100dvh - 286px) * .70)));
+    container-type:size;
+    border-radius:24px;overflow:hidden;border:1px solid #c3cec0;
+    box-shadow:var(--shadow);background:#b9cfd6;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+    -webkit-touch-callout:none;
+  }
+  .world46{
+    position:absolute;left:0;bottom:0;
+    /* Full-bleed to the stage edges, cropped only at the top:
+       the world is exactly as wide as the stage and tall
+       enough that its top 15% — sky and the top of the sea —
+       is the only crop. The start, every branch and all three
+       exits stay in frame, and because the boat, exits and
+       route are all positioned in world percentages, they
+       remap onto the cropped river automatically. Height is
+       a plain percentage of the stage, never cqh: the desktop
+       layout makes the stage an inline-size container, where
+       cqh falls back to the viewport height and stretched
+       the world until the exit pills were pushed half off
+       the top of the stage. */
+    width:100cqw;height:117.65%;
+    container-type:inline-size;
+  }
+  .delta46{position:absolute;inset:0;width:100%;height:100%;display:block;
+    object-fit:fill;pointer-events:none}
+  .stage46 .overlay{z-index:80}
+  .stage46 .pop{z-index:90}
+  .note46{
+    position:absolute;left:50%;top:27.5%;z-index:35;transform:translateX(-50%);
+    width:max-content;max-width:94%;text-align:center;pointer-events:none;
+    padding:1.8cqw 5cqw;border-radius:999px;
+    background:rgba(255,250,240,.94);border:1px solid #c3cec0;
+    font-size:4.6cqw;font-weight:400;letter-spacing:.03em;color:#4d5f57;
+    box-shadow:0 3px 8px rgba(51,66,74,.18);
+  }
+  .note46[hidden]{display:none}
+  .note46.bad{color:#b3402e;border-color:#e0a894}
+  /* Exit markers on the sea, one over each channel mouth. The
+     tally badge counts how many boats have arrived there, so
+     the distribution builds up round by round. */
+  .exit46{
+    position:absolute;z-index:30;transform:translate(-50%,-50%);
+    width:21.5cqw;min-height:13.2cqw;padding:1.4cqw 1cqw;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4cqw;
+    background:rgba(255,250,240,.92);border:1.5px solid #a9bda9;border-radius:999px;
+    color:#4d5f57;font:inherit;cursor:pointer;
+    box-shadow:0 3px 8px rgba(51,66,74,.22);
+    transition:border-color .15s, background .15s, opacity .15s, transform .12s;
+    touch-action:manipulation;
+  }
+  .exit46:active{transform:translate(-50%,-50%) scale(.95)}
+  .exit46 .e-label{font-size:4.6cqw;font-weight:500;letter-spacing:.08em;line-height:1;text-transform:uppercase}
+  .exit46 .e-tally{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+    gap:.5cqw;min-height:5.4cqw;max-width:18.5cqw}
+  .exit46 .e-tally svg{width:2.7cqw;height:auto;display:block}
+  .exit46 .e-tally .e-count{font-size:3.9cqw;font-weight:400;line-height:1;
+    color:#7d8b7a;font-variant-numeric:tabular-nums;margin-left:.6cqw}
+  .exit46:disabled{cursor:default}
+  .exit46.picked{border-color:#b96f45;background:#fdf3e7;opacity:1;
+    box-shadow:0 0 0 3px rgba(185,111,69,.55),0 3px 8px rgba(51,66,74,.22)}
+  .exit46.dim{opacity:.45}
+  .exit46.arrived{border-color:#3f7a52;background:#eef6ee;opacity:1;
+    box-shadow:0 0 0 3px rgba(63,122,82,.55),0 3px 8px rgba(51,66,74,.22)}
+  .exit46:focus-visible{outline:3px solid #b96f45;outline-offset:2px}
+  /* The boat: a small wooden river boat seen from above —
+     terracotta hull, cream rim, planked interior, two benches,
+     a woven basket and a stern lantern. JS sets left/top, the
+     width (it shrinks with perspective and with each channel's
+     width, so the hull always fits the water) and rotates it
+     bow-first along the channel. */
+  .boat46{
+    position:absolute;z-index:40;transform:translate(-50%,-50%);
+    pointer-events:none;will-change:left,top,width,transform;
+  }
+  .boat46[hidden]{display:none}
+  .boat46 svg{display:block;width:100%;height:auto;overflow:visible;
+    animation:boatbob46 2.6s ease-in-out infinite alternate}
+  @keyframes boatbob46{from{transform:translateY(-1.2%)}to{transform:translateY(1.2%)}}
+  .wake46{
+    position:absolute;z-index:20;transform:translate(-50%,-50%);
+    border:1.5px solid rgba(255,250,240,.85);border-radius:50%;
+    pointer-events:none;animation:wake46 1.1s ease-out forwards;
+  }
+  @keyframes wake46{
+    0%{opacity:.85;scale:.45}
+    100%{opacity:0;scale:1.5}
+  }
+  #panel46{padding:9px 13px 10px}
+  #panel46 h2{font-size:20px}
+  #panel46 .endscore b{font-size:32px}
+  #panel46 .lesson{font-size:14.5px}
+  #panel46 .panel-actions{margin-top:6px}
+  #panel46 .panel-secondary{margin-top:6px}
+  #panel46 .unlockbanner{margin:6px 0 0}
+  #panel46 .qrcard{flex:none}
+  #panel46 .bigbtn{flex:1 1 150px}
+  .controls46 .movebtn small{display:inline}
+  #score46.neg{color:#c9542e;font-weight:400}
+  @media (prefers-reduced-motion: reduce){
+    .wake46{animation:none;opacity:0}
+    .boat46 svg{animation:none}
+    .exit46{transition:none}
+  }
+
+
+  /* Level 38 driving — the supplied Chapter 38 illustration
+     itself, full-bleed (menu card and scene): dusk road through
+     the windscreen, speedometer and one amber light below.
+     A slim dark instrument strip sits over the dashboard with
+     the fuel and condition gauges and their warning lamps;
+     three cream buttons along the bottom pull in for petrol,
+     hold to drive faster, or pull in for repairs. */
+  .stage38{
+    position:relative;flex:1 1 auto;min-height:0;align-self:center;
+    width:min(100%, max(260px, calc((100dvh - 286px) * .70)));
+    container-type:size;
+    border-radius:24px;overflow:hidden;border:1px solid #4a4238;
+    box-shadow:var(--shadow);background:#39424e;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+    -webkit-touch-callout:none;
+  }
+  .scene38{position:absolute;inset:0;width:100%;height:100%;display:block;
+    object-fit:cover;object-position:50% 58%;pointer-events:none;
+    transform:scale(1.03);transform-origin:50% 62%;will-change:transform;
+    transition:filter .8s ease}
+  /* The moving road: a canvas laid exactly over the
+     illustration, clipped in script to the windscreen, where
+     the centre dashes, edge lines, reflector posts, grass
+     bands and roadside trees stream toward the viewer at a
+     rate tied to the car's speed. It shares the scene's
+     transform every frame, so the dashboard vibration and
+     steering sway move road and car together. The script
+     also redraws the speedometer dial on it, needle live. */
+  .road38{position:absolute;inset:0;width:100%;height:100%;display:block;
+    z-index:5;pointer-events:none;
+    transform:scale(1.03);transform-origin:50% 62%;will-change:transform;
+    transition:filter .8s ease}
+  .stage38.stopped .scene38,.stage38.stopped .road38{
+    filter:saturate(.78) brightness(.94)}
+  .stage38.broken .scene38,.stage38.broken .road38{
+    filter:grayscale(.55) brightness(.82)}
+  .stage38.shake .scene38,.stage38.shake .road38{
+    animation:shake38 .5s ease}
+  @keyframes shake38{
+    0%,100%{margin-left:0}20%{margin-left:-1.2cqw}
+    45%{margin-left:1cqw}70%{margin-left:-.6cqw}}
+  .stage38 .overlay{z-index:80}
+  .stage38 .pop{z-index:90;color:#f2b25c;
+    text-shadow:0 1px 0 rgba(28,36,44,.9)}
+  .note38{
+    position:absolute;left:50%;top:3.2%;z-index:35;transform:translateX(-50%);
+    width:max-content;max-width:94%;text-align:center;pointer-events:none;
+    padding:1.6cqw 4.5cqw;border-radius:999px;
+    background:rgba(255,250,240,.94);border:1px solid #d8c8a8;
+    font-size:4.4cqw;font-weight:400;letter-spacing:.03em;color:#6d5836;
+    box-shadow:0 3px 8px rgba(28,36,44,.3);
+  }
+  .note38[hidden]{display:none}
+  .note38.bad{color:#b3402e;border-color:#e0a894}
+  /* Instrument strip: fuel gauge, speed, condition gauge,
+     each gauge with its warning lamp beside the label. */
+  .cluster38{
+    position:absolute;left:2.5%;right:2.5%;z-index:30;
+    bottom:calc(2.2% + 20.5cqw);
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+    gap:3.5cqw;padding:2.2cqw 3.5cqw;border-radius:18px;
+    background:rgba(28,36,44,.88);border:1px solid rgba(234,201,168,.38);
+    color:#f4ecdc;box-shadow:0 4px 12px rgba(28,36,44,.4);
+    backdrop-filter:blur(3px);
+  }
+  .gauge38{min-width:0}
+  .gauge38 .g-head{display:flex;align-items:center;gap:1.4cqw;
+    font-size:2.7cqw;letter-spacing:.14em;text-transform:uppercase;
+    color:#cdbfa5;line-height:1;margin-bottom:1.4cqw;white-space:nowrap}
+  .gauge38.cond .g-head{flex-direction:row-reverse}
+  .lamp38{display:inline-flex;line-height:0;color:#8b93a0;opacity:.45;
+    transition:color .2s, opacity .2s}
+  .lamp38 svg{width:5cqw;height:5cqw;display:block}
+  .lamp38.on{opacity:1;animation:lamp38 .8s steps(2,start) infinite}
+  .lamp38.fuel.on{color:#f2a541;
+    filter:drop-shadow(0 0 1.6cqw rgba(242,165,65,.95))}
+  .lamp38.cond.on{color:#e4573d;
+    filter:drop-shadow(0 0 1.6cqw rgba(228,87,61,.95))}
+  @keyframes lamp38{50%{opacity:.25}}
+  .g-track{height:1.9cqw;border-radius:999px;overflow:hidden;
+    background:rgba(244,236,220,.18)}
+  .g-fill{height:100%;width:100%;border-radius:999px;
+    transition:width .25s linear, background .3s}
+  #fuelFill38{background:#e8b84b}
+  #condFill38{background:#9db98a}
+  .g-fill.low{background:#e4573d !important}
+  .speed38{text-align:center;line-height:1;min-width:16cqw}
+  .speed38 b{font-size:7cqw;font-weight:300;
+    font-variant-numeric:tabular-nums}
+  .speed38 span{display:block;font-size:2.5cqw;letter-spacing:.16em;
+    text-transform:uppercase;color:#cdbfa5;margin-top:.8cqw}
+  /* Petrol / Drive / Repair along the bottom. */
+  .actions38{position:absolute;left:2.5%;right:2.5%;bottom:2.2%;z-index:30;
+    display:flex;gap:2.2cqw}
+  .actbtn38{
+    position:relative;flex:1 1 0;min-width:0;min-height:19cqw;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:1cqw;background:rgba(255,250,240,.97);
+    border:1.5px solid #d8c8a8;border-radius:18px;
+    padding:1.6cqw 1cqw;color:#5c4a33;font:inherit;
+    box-shadow:0 4px 10px rgba(28,36,44,.35);
+    transition:border-color .15s, background .15s, opacity .15s, transform .1s;
+    touch-action:none;
+  }
+  .actbtn38 .a-icon{display:block;line-height:0;color:#8a6a45}
+  .actbtn38 .a-icon svg{width:8.5cqw;height:8.5cqw;display:block}
+  .actbtn38 .a-label{font-size:4.2cqw;font-weight:500;
+    letter-spacing:.05em;line-height:1.1;text-align:center}
+  .actbtn38:active{transform:scale(.96)}
+  .actbtn38:disabled{opacity:.55}
+  .actbtn38.urgent{border-color:#e4573d;background:#fdf0e9;opacity:1;
+    box-shadow:0 0 0 3px rgba(228,87,61,.45),0 4px 10px rgba(28,36,44,.35)}
+  #driveBtn38{border-color:#c0734a;color:#7c4a2d}
+  #driveBtn38 .a-icon{color:#b96f45}
+  #driveBtn38.held{background:#f7e3d3;transform:scale(.97)}
+  #driveBtn38 .a-icon{transition:transform .25s ease}
+  #driveBtn38.held .a-icon{transform:rotate(-14deg)}
+  #panel38{padding:9px 13px 10px}
+  #panel38 h2{font-size:20px}
+  #panel38 .endscore b{font-size:32px}
+  #panel38 .lesson{font-size:14.5px}
+  #panel38 .panel-actions{margin-top:6px}
+  #panel38 .panel-secondary{margin-top:6px}
+  #panel38 .unlockbanner{margin:6px 0 0}
+  #panel38 .qrcard{flex:none}
+  #panel38 .bigbtn{flex:1 1 150px}
+  .controls38 .movebtn small{display:inline}
+  @media (prefers-reduced-motion: reduce){
+    .stage38.shake .scene38,.stage38.shake .road38{animation:none}
+    .lamp38.on{animation:none}
+    .scene38,.road38{transition:none}
+  }
+
+  /* Phone menu: 2x2 artwork grid so every card fits one screen.
+     The art is capped and the text tightened so even the longest
+     titles (Chapters 5, 11, 16) sit fully inside their card with
+     the Play/Locked pill below them in normal flow — the pill
+     never overlaps the artwork or the title. */
+  @media (max-width:560px){
+    .menu-title{font-size:clamp(30px,9vw,38px)}
+    .cards{gap:9px;margin-top:11px}
+    .levelcard{border-radius:17px}
+    .thumb{height:min(7.5dvh,60px)}
+    .card-main{padding:8px 11px 0}
+    .card-chapter{font-size:9px;letter-spacing:.1em;line-height:1.25;margin-bottom:1px}
+    .card-title{font-size:clamp(15px,2.2dvh,18px);line-height:1.1}
+    .card-note{font-size:11.5px;line-height:1.3;margin-top:2px;
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .card-locknote{font-size:11px;line-height:1.25;margin-top:2px}
+    .card-side{padding:6px 11px 10px}
+    .card-state{font-size:10px;padding:4px 9px}
+    .card-best{font-size:11.5px}
+    .menu-foot{margin-top:9px;padding-top:8px}
+    .menu-foot .line{font-size:13px}
+  }
+  /* Every level on a phone fits one screen, no scrolling: the
+     wrap goes full width, the header pill shrinks instead of
+     spilling off the right edge, title/sub/HUD are compact, the
+     keyboard hint line goes, flexible stages take the height
+     left over, and the aspect-locked stages (9, 11, 16) are
+     sized from that same leftover height after the host's
+     bottom tab-bar padding — so the bottom controls always sit
+     fully on screen, above the tab bar. */
+  @media (max-width:560px){
+    .wrap{max-width:min(620px,100%)}
+    .brandrow{min-width:0;gap:8px}
+    .brand{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+    .chip{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+    .menubtn{font-size:11px;letter-spacing:.1em;padding:7px 11px}
+    h1{font-size:clamp(23px,6.4vw,27px);margin:5px 0 3px}
+    .menu-title{font-size:clamp(30px,9vw,38px);margin:7px 0 5px}
+    .sub{font-size:12.5px;line-height:1.32}
+    .hud{margin:6px 0 5px}
+    .stat{padding:3px 7px 4px}
+    .stat .label{font-size:8px}
+    .stat .value{font-size:16px}
+    .hint{display:none}
+    .controls{margin-top:8px}
+    .movebtn,.primarybtn{min-height:48px}
+    .stage,.stage1,.stage2,.stage5,.stage21,.stage22,.stage30,.stage31,.stage32,.stage38,.stage43,.stage46,.stage49{width:100%}
+    .stage3,.stage9,.stage11,.stage16,.stage28,.stage37{
+      width:min(100%, max(190px, calc((100dvh - 272px - var(--bottom-padding,0px)) * .70)));
+    }
+    .panel{padding:10px 12px 11px}
+    .panel h2{font-size:20px}
+    .panel p{font-size:12.5px}
+  }
+  /* Short screens: give the cards the footer's height instead, so
+     titles and state pills stay fully visible. */
+  @media (max-height:760px){
+    .menu-foot{display:none}
+    .menupager{margin-top:8px}
+  }
+  @media (max-width:560px) and (max-height:760px){
+    .menu-title{font-size:clamp(26px,8vw,34px)}
+    #screenMenu .sub{font-size:12.5px;line-height:1.3}
+    .cards{margin-top:9px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .unlockbanner{animation:none}
+    .fly-trails path{transition:none}
+    .fly{transition:none}
+    .plate-zone{transition:none}
+    .thumb img{transition:none}
+    button.levelcard:hover .thumb img{transform:none}
+  }
+
+  /* ===== One screen size for every game: Ch18's =====
+     Catch the Umbrella is the reference. Every level now uses
+     the same stage box — full width on a phone, the usual
+     width on larger screens, taking exactly the height the
+     header, HUD and controls leave — and the chrome around
+     it is the same height on every level: a one-line title
+     (long titles set smaller, never wrapped or cut), a
+     two-line sub, one HUD row, one controls row. So all
+     sixteen stages land on the identical box, controls
+     always on screen, nothing scrolling or cut off. The
+     aspect-locked scenes (3, 9, 11, 16, 28, 37) fill that
+     box like the flexible levels do; their artwork and
+     every tap target keep their percentage places. */
+  .screen:not(#screenMenu){container-type:inline-size}
+  .screen:not(#screenMenu) .brandrow{height:34px;flex:none}
+  .screen:not(#screenMenu) h1{
+    height:min(46px,7.6cqw);line-height:min(46px,7.6cqw);flex:none;
+    white-space:nowrap;overflow:hidden;
+    font-size:min(40px,6.6cqw);
+  }
+  .screen:not(#screenMenu) h1.h1-mid{font-size:min(34px,5.7cqw)}
+  .screen:not(#screenMenu) h1.h1-long{font-size:min(30px,5.1cqw)}
+  .screen:not(#screenMenu) .sub{
+    height:2.76em;flex:none;overflow:hidden;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  }
+  .screen:not(#screenMenu) .hud{height:46px}
+  .screen:not(#screenMenu) .stat{height:100%;overflow:hidden}
+  .screen:not(#screenMenu) .controls{height:52px}
+  .screen:not(#screenMenu) .controls .movebtn,
+  .screen:not(#screenMenu) .controls .primarybtn{height:100%;min-height:0}
+  .screen:not(#screenMenu) .hint{
+    height:1.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .foot{display:none}
+  .stage,.stage1,.stage2,.stage3,.stage5,.stage9,.stage11,.stage16,
+  .stage21,.stage22,.stage28,.stage30,.stage31,.stage32,.stage37,.stage38,.stage43,.stage46,.stage49{
+    flex:1 1 auto;min-height:0;align-self:center;margin-block:0;
+    aspect-ratio:auto;
+    width:min(100%, max(260px, calc((100dvh - 286px) * .70)));
+  }
+  @media (max-width:560px){
+    .stage,.stage1,.stage2,.stage3,.stage5,.stage9,.stage11,.stage16,
+    .stage21,.stage22,.stage28,.stage30,.stage31,.stage32,.stage37,.stage38,.stage43,.stage46,.stage49{
+      width:100%;
+    }
+    .screen:not(#screenMenu) .hud{height:44px}
+    .screen:not(#screenMenu) .controls{height:48px}
+  }
+  /* Ch46 river crop: full-bleed to the stage edges at every
+     size — the world spans the whole stage width and is
+     exactly tall enough that its top 15% — sky and the top
+     of the sea — is the only crop. No blurred side bars:
+     the sharp river itself reaches both edges, and the
+     boat's route, the start and all three exits, all in
+     world percentages, remap onto it and stay in frame. */
+  .world46{
+    width:100cqw;height:117.65%;aspect-ratio:auto;
+  }
+  .delta46{object-fit:fill}
+
+  /* Ch46 only: smaller, more refined text throughout this level.
+     Every box that sets the stage size keeps its exact height
+     (brand row, title line, sub block, HUD, controls), and the
+     exit pills and buttons keep their tap targets — only the
+     lettering inside them shrinks. No other level is touched. */
+  #screen46 .menubtn{font-size:10px;letter-spacing:.12em}
+  #screen46 .chip{font-size:10px;letter-spacing:.1em}
+  #screen46 h1{font-size:min(32px,5.3cqw)}
+  #screen46 .sub{
+    font-size:clamp(12px,2vw,14px);line-height:1.35;
+    /* Height stays at the old size's 2.76em so the stage below
+       does not move or grow when the type shrinks. */
+    height:calc(clamp(14.5px,2.5vw,17px) * 2.76);
+  }
+  #screen46 .stat .value{font-size:15px}
+  #screen46 .stat .value small{font-size:9.5px}
+  #screen46 .note46{font-size:3.7cqw;padding:1.4cqw 4cqw}
+  #screen46 .exit46 .e-label{font-size:3.7cqw;letter-spacing:.07em}
+  #screen46 .exit46 .e-tally{min-height:4.6cqw}
+  #screen46 .exit46 .e-tally svg{width:2.3cqw}
+  #screen46 .exit46 .e-tally .e-count{font-size:3.2cqw}
+  #screen46 .stage46 .pop{font-size:14.5px}
+  #screen46 #panel46 h2{font-size:17px}
+  #screen46 #panel46 p{font-size:11.5px;line-height:1.35}
+  #screen46 #panel46 .endscore{font-size:13px}
+  #screen46 #panel46 .endscore b{font-size:27px}
+  #screen46 #panel46 .lesson{font-size:13px}
+  #screen46 #panel46 .bigbtn{font-size:13.5px}
+  #screen46 #panel46 .secbtn{font-size:13px}
+  #screen46 #panel46 .unlockbanner{font-size:12.5px}
+  #screen46 #panel46 .qrtitle{font-size:11px}
+  #screen46 #panel46 .qrsub{font-size:9.5px}
+  #screen46 #panel46 .legend span{font-size:10.5px}
+  #screen46 .controls46 .movebtn small{font-size:11.5px}
+  #screen46 .controls46 .primarybtn{font-size:14px}
+  #screen46 .hint{font-size:11px}
+  @media (max-width:560px){
+    #screen46 .menubtn{font-size:9.5px}
+    #screen46 .chip{font-size:9px}
+    #screen46 .sub{font-size:11.5px;height:calc(12.5px * 2.76)}
+    #screen46 .stat .value{font-size:14px}
+    #screen46 #panel46 h2{font-size:17px}
+    #screen46 #panel46 p{font-size:11.5px}
+  }
+
+  /* Ch37 cat only: the same smaller, more refined text as Ch46,
+     at the same sizes. Every box that sets the stage size keeps
+     its exact height (brand row, title line, sub block, HUD,
+     controls), and the Pet / Feed / Gift buttons keep their
+     size, icons and tap targets — only the lettering inside
+     them shrinks. No other level is touched. */
+  #screen37 .menubtn{font-size:10px;letter-spacing:.12em}
+  #screen37 .chip{font-size:10px;letter-spacing:.1em}
+  #screen37 h1{font-size:min(32px,5.3cqw)}
+  #screen37 .sub{
+    font-size:clamp(12px,2vw,14px);line-height:1.35;
+    /* Height stays at the old size's 2.76em so the stage below
+       does not move or grow when the type shrinks. */
+    height:calc(clamp(14.5px,2.5vw,17px) * 2.76);
+  }
+  #screen37 .stat .value{font-size:15px}
+  #screen37 .stat .value small{font-size:9.5px}
+  #screen37 .note37{font-size:3.7cqw;padding:1.4cqw 4cqw}
+  #screen37 .actbtn37 .a-label{font-size:3.4cqw;letter-spacing:.05em}
+  #screen37 .stage37 .pop{font-size:14.5px}
+  #screen37 #panel37 .newbest{font-size:10.5px}
+  #screen37 #panel37 h2{font-size:17px}
+  #screen37 #panel37 p{font-size:11.5px;line-height:1.35}
+  #screen37 #panel37 .endscore{font-size:13px}
+  #screen37 #panel37 .endscore b{font-size:27px}
+  #screen37 #panel37 .lesson{font-size:13px}
+  #screen37 #panel37 .bigbtn{font-size:13.5px}
+  #screen37 #panel37 .secbtn{font-size:13px}
+  #screen37 #panel37 .unlockbanner{font-size:12.5px}
+  #screen37 #panel37 .qrtitle{font-size:11px}
+  #screen37 #panel37 .qrsub{font-size:9.5px}
+  #screen37 #panel37 .legend span{font-size:10.5px}
+  #screen37 .controls37 .movebtn small{font-size:11.5px}
+  #screen37 .controls37 .primarybtn{font-size:14px}
+  #screen37 .hint{font-size:11px}
+  @media (max-width:560px){
+    #screen37 .menubtn{font-size:9.5px}
+    #screen37 .chip{font-size:9px}
+    #screen37 .sub{font-size:11.5px;height:calc(12.5px * 2.76)}
+    #screen37 .stat .value{font-size:14px}
+    #screen37 #panel37 h2{font-size:17px}
+    #screen37 #panel37 p{font-size:11.5px}
+  }
+
+  /* Ch38 driving only: the same smaller, more refined text as
+     Ch37 and Ch46, at the same sizes. Every box that sets the
+     stage size keeps its exact height, and the Petrol / Drive /
+     Repair buttons keep their size and tap targets — only the
+     lettering inside them shrinks. The long chapter title sets
+     a touch smaller again so it stays on the one title line. */
+  #screen38 .menubtn{font-size:10px;letter-spacing:.12em}
+  #screen38 .chip{font-size:10px;letter-spacing:.1em}
+  #screen38 h1{font-size:min(28px,4.7cqw)}
+  #screen38 .sub{
+    font-size:clamp(12px,2vw,14px);line-height:1.35;
+    height:calc(clamp(14.5px,2.5vw,17px) * 2.76);
+  }
+  #screen38 .stat .value{font-size:15px}
+  #screen38 .stat .value small{font-size:9.5px}
+  #screen38 .note38{font-size:3.7cqw;padding:1.4cqw 4cqw}
+  #screen38 .actbtn38 .a-label{font-size:3.4cqw;letter-spacing:.04em}
+  #screen38 .stage38 .pop{font-size:14.5px}
+  #screen38 #panel38 .newbest{font-size:10.5px}
+  #screen38 #panel38 h2{font-size:17px}
+  #screen38 #panel38 p{font-size:11.5px;line-height:1.35}
+  #screen38 #panel38 .endscore{font-size:13px}
+  #screen38 #panel38 .endscore b{font-size:27px}
+  #screen38 #panel38 .lesson{font-size:13px}
+  #screen38 #panel38 .bigbtn{font-size:13.5px}
+  #screen38 #panel38 .secbtn{font-size:13px}
+  #screen38 #panel38 .unlockbanner{font-size:12.5px}
+  #screen38 #panel38 .qrtitle{font-size:11px}
+  #screen38 #panel38 .qrsub{font-size:9.5px}
+  #screen38 #panel38 .legend span{font-size:10.5px}
+  #screen38 .controls38 .movebtn small{font-size:11.5px}
+  #screen38 .controls38 .primarybtn{font-size:14px}
+  #screen38 .hint{font-size:11px}
+  @media (max-width:560px){
+    #screen38 .menubtn{font-size:9.5px}
+    #screen38 .chip{font-size:9px}
+    #screen38 .sub{font-size:11.5px;height:calc(12.5px * 2.76)}
+    #screen38 .stat .value{font-size:14px}
+    #screen38 #panel38 h2{font-size:17px}
+    #screen38 #panel38 p{font-size:11.5px}
+  }
+
+  /* Level 32 candle — the supplied Chapter 32 illustration
+     itself, full-bleed (menu card and scene): a lit candle on
+     a windowsill, fireworks over the rooftops outside. A
+     canvas over the picture carries the living flame, wind
+     streaks, the player's cupped shield and the fireworks;
+     a slim flame gauge sits along the bottom. Drag or hold
+     on the windward side of the flame to shield it. */
+  .stage32{
+    position:relative;flex:1 1 auto;min-height:0;align-self:center;
+    width:min(100%, max(260px, calc((100dvh - 286px) * .70)));
+    container-type:size;
+    border-radius:24px;overflow:hidden;border:1px solid #33354a;
+    box-shadow:var(--shadow);background:#232741;
+    touch-action:none;user-select:none;-webkit-user-select:none;
+    -webkit-touch-callout:none;cursor:pointer;
+  }
+  .scene32{position:absolute;inset:0;width:100%;height:100%;display:block;
+    object-fit:cover;object-position:50% 56%;pointer-events:none;
+    transition:filter .9s ease}
+  .stage32.out .scene32{filter:brightness(.72) saturate(.8)}
+  .fx32{position:absolute;inset:0;width:100%;height:100%;display:block;
+    z-index:5;pointer-events:none}
+  .stage32 .overlay{z-index:80}
+  .stage32 .pop{z-index:90;color:#ffd9a0;
+    text-shadow:0 1px 0 rgba(24,26,44,.9)}
+  .note32{
+    position:absolute;left:50%;top:3.2%;z-index:35;transform:translateX(-50%);
+    width:max-content;max-width:94%;text-align:center;pointer-events:none;
+    padding:1.4cqw 4cqw;border-radius:999px;
+    background:rgba(255,250,240,.94);border:1px solid #d8c8a8;
+    font-size:3.7cqw;font-weight:400;letter-spacing:.03em;color:#6d5836;
+    box-shadow:0 3px 8px rgba(24,26,44,.35);
+  }
+  .note32[hidden]{display:none}
+  .note32.bad{color:#b3402e;border-color:#e0a894}
+  .flamebar32{
+    position:absolute;left:2.5%;right:2.5%;bottom:2.2%;z-index:30;
+    display:flex;align-items:center;gap:3cqw;
+    padding:2.2cqw 3.5cqw;border-radius:18px;
+    background:rgba(28,30,52,.88);border:1px solid rgba(234,201,168,.38);
+    color:#f4ecdc;box-shadow:0 4px 12px rgba(24,26,44,.4);
+    pointer-events:none;
+  }
+  .flamebar32 .f-label{display:flex;align-items:center;gap:1.4cqw;
+    font-size:2.7cqw;letter-spacing:.14em;text-transform:uppercase;
+    color:#cdbfa5;line-height:1;white-space:nowrap}
+  .flamebar32 .f-label svg{width:4.6cqw;height:4.6cqw;display:block;
+    color:#f2b25c}
+  .flamebar32 .f-track{flex:1 1 auto;height:1.9cqw;border-radius:999px;
+    overflow:hidden;background:rgba(244,236,220,.18)}
+  .flamebar32 .f-fill{height:100%;width:100%;border-radius:999px;
+    background:#f2b25c;transition:width .2s linear, background .3s}
+  .flamebar32 .f-fill.low{background:#e4573d}
+  .flamebar32 .f-val{font-size:3.6cqw;font-weight:300;min-width:11cqw;
+    text-align:right;font-variant-numeric:tabular-nums}
+  #panel32{padding:9px 13px 10px}
+  #panel32 .panel-actions{margin-top:6px}
+  #panel32 .panel-secondary{margin-top:6px}
+  #panel32 .unlockbanner{margin:6px 0 0}
+  #panel32 .qrcard{flex:none}
+  #panel32 .bigbtn{flex:1 1 150px}
+  .controls32 .movebtn small{display:inline}
+  @media (prefers-reduced-motion: reduce){
+    .scene32{transition:none}
+  }
+
+  /* Ch32 candle only: the same smaller, more refined text as
+     Ch37, Ch38 and Ch46, at the same sizes. Every box that
+     sets the stage size keeps its exact height. */
+  #screen32 .menubtn{font-size:10px;letter-spacing:.12em}
+  #screen32 .chip{font-size:10px;letter-spacing:.1em}
+  #screen32 h1{font-size:min(32px,5.3cqw)}
+  #screen32 .sub{
+    font-size:clamp(12px,2vw,14px);line-height:1.35;
+    height:calc(clamp(14.5px,2.5vw,17px) * 2.76);
+  }
+  #screen32 .stat .value{font-size:15px}
+  #screen32 .stat .value small{font-size:9.5px}
+  #screen32 .stage32 .pop{font-size:14.5px}
+  #screen32 #panel32 .newbest{font-size:10.5px}
+  #screen32 #panel32 h2{font-size:17px}
+  #screen32 #panel32 p{font-size:11.5px;line-height:1.35}
+  #screen32 #panel32 .endscore{font-size:13px}
+  #screen32 #panel32 .endscore b{font-size:27px}
+  #screen32 #panel32 .lesson{font-size:13px}
+  #screen32 #panel32 .bigbtn{font-size:13.5px}
+  #screen32 #panel32 .secbtn{font-size:13px}
+  #screen32 #panel32 .unlockbanner{font-size:12.5px}
+  #screen32 #panel32 .qrtitle{font-size:11px}
+  #screen32 #panel32 .qrsub{font-size:9.5px}
+  #screen32 #panel32 .legend span{font-size:10.5px}
+  #screen32 .controls32 .movebtn small{font-size:11.5px}
+  #screen32 .controls32 .primarybtn{font-size:14px}
+  #screen32 .hint{font-size:11px}
+  @media (max-width:560px){
+    #screen32 .menubtn{font-size:9.5px}
+    #screen32 .chip{font-size:9px}
+    #screen32 .sub{font-size:11.5px;height:calc(12.5px * 2.76)}
+    #screen32 .stat .value{font-size:14px}
+    #screen32 #panel32 h2{font-size:17px}
+    #screen32 #panel32 p{font-size:11.5px}
+  }
+
+  /* Level 43 bridge — the supplied Chapter 43 illustration
+     itself, full-bleed (menu card and scene): a wooden
+     bridge over a stream. A canvas over the picture
+     carries the cars queueing, crossing and parking on
+     the far bank, the cracks spreading across the planks,
+     and the snap when it finally breaks. Two cream buttons
+     along the bottom: send one across, or leave and bank
+     the score. */
+  .stage43{
+    position:relative;flex:1 1 auto;min-height:0;align-self:center;
+    width:min(100%, max(260px, calc((100dvh - 286px) * .70)));
+    container-type:size;
+    border-radius:24px;overflow:hidden;border:1px solid #b6a888;
+    box-shadow:var(--shadow);background:#dfe4d8;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+    -webkit-touch-callout:none;
+  }
+  .scene43{position:absolute;inset:0;width:100%;height:100%;display:block;
+    object-fit:cover;object-position:50% 56%;pointer-events:none;
+    transition:filter .9s ease}
+  .stage43.broken .scene43{filter:saturate(.85) brightness(.96)}
+  .stage43.shake .scene43,.stage43.shake .fx43{
+    animation:shake43 .45s ease}
+  @keyframes shake43{
+    0%,100%{margin-left:0}25%{margin-left:-.9cqw}
+    55%{margin-left:.8cqw}80%{margin-left:-.4cqw}}
+  .fx43{position:absolute;inset:0;width:100%;height:100%;display:block;
+    z-index:5;pointer-events:none}
+  .stage43 .overlay{z-index:80}
+  .stage43 .pop{z-index:90;color:#7c4a2d;
+    text-shadow:0 1px 0 rgba(255,250,240,.9)}
+  .note43{
+    position:absolute;left:50%;top:3.2%;z-index:35;transform:translateX(-50%);
+    width:max-content;max-width:94%;text-align:center;pointer-events:none;
+    padding:1.4cqw 4cqw;border-radius:999px;
+    background:rgba(255,250,240,.94);border:1px solid #d8c8a8;
+    font-size:3.7cqw;font-weight:400;letter-spacing:.03em;color:#6d5836;
+    box-shadow:0 3px 8px rgba(90,74,50,.28);
+  }
+  .note43[hidden]{display:none}
+  .note43.bad{color:#b3402e;border-color:#e0a894}
+  .rating43{
+    position:absolute;left:2.5%;top:3.2%;z-index:30;
+    padding:1.6cqw 3.4cqw;border-radius:16px;text-align:center;
+    background:rgba(255,250,240,.94);border:1px solid #d8c8a8;
+    color:#5c4a33;box-shadow:0 3px 8px rgba(90,74,50,.28);
+    pointer-events:none;line-height:1.15;
+  }
+  .rating43 .r-label{display:block;font-size:2.5cqw;letter-spacing:.14em;
+    text-transform:uppercase;color:#9a8563}
+  .rating43 .r-val{display:block;font-size:5.2cqw;font-weight:500;
+    letter-spacing:.06em}
+  .rating43.low{border-color:#e0a894;color:#b3402e}
+  .actions43{position:absolute;left:2.5%;right:2.5%;bottom:2.2%;z-index:30;
+    display:flex;gap:2.2cqw}
+  .actbtn43{
+    position:relative;flex:1 1 0;min-width:0;min-height:17cqw;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:.8cqw;background:rgba(255,250,240,.97);
+    border:1.5px solid #d8c8a8;border-radius:18px;
+    padding:1.6cqw 1cqw;color:#5c4a33;font:inherit;
+    box-shadow:0 4px 10px rgba(90,74,50,.3);
+    transition:border-color .15s, background .15s, opacity .15s, transform .1s;
+    touch-action:manipulation;
+  }
+  .actbtn43 .a-label{font-size:3.9cqw;font-weight:500;
+    letter-spacing:.04em;line-height:1.15;text-align:center}
+  .actbtn43 .a-sub{font-size:3cqw;color:#9a8563;line-height:1.15;
+    text-align:center}
+  .actbtn43:active{transform:scale(.96)}
+  .actbtn43:disabled{opacity:.55}
+  #sendBtn43{border-color:#c0734a;color:#7c4a2d}
+  #leaveBtn43.safe{border-color:#8fa876;background:#f4f7ec}
+  #panel43{padding:9px 13px 10px}
+  #panel43 .panel-actions{margin-top:6px}
+  #panel43 .panel-secondary{margin-top:6px}
+  #panel43 .unlockbanner{margin:6px 0 0}
+  #panel43 .qrcard{flex:none}
+  #panel43 .bigbtn{flex:1 1 150px}
+  .controls43 .movebtn small{display:inline}
+  @media (prefers-reduced-motion: reduce){
+    .stage43.shake .scene43,.stage43.shake .fx43{animation:none}
+    .scene43{transition:none}
+  }
+
+  /* Ch43 bridge only: the same smaller, more refined text as
+     Ch32, Ch37, Ch38 and Ch46, at the same sizes. */
+  #screen43 .menubtn{font-size:10px;letter-spacing:.12em}
+  #screen43 .chip{font-size:10px;letter-spacing:.1em}
+  #screen43 h1{font-size:min(30px,5cqw)}
+  #screen43 .sub{
+    font-size:clamp(12px,2vw,14px);line-height:1.35;
+    height:calc(clamp(14.5px,2.5vw,17px) * 2.76);
+  }
+  #screen43 .stat .value{font-size:15px}
+  #screen43 .stat .value small{font-size:9.5px}
+  #screen43 .actbtn43 .a-label{font-size:3.4cqw}
+  #screen43 .actbtn43 .a-sub{font-size:2.7cqw}
+  #screen43 .stage43 .pop{font-size:14.5px}
+  #screen43 #panel43 .newbest{font-size:10.5px}
+  #screen43 #panel43 h2{font-size:17px}
+  #screen43 #panel43 p{font-size:11.5px;line-height:1.35}
+  #screen43 #panel43 .endscore{font-size:13px}
+  #screen43 #panel43 .endscore b{font-size:27px}
+  #screen43 #panel43 .lesson{font-size:13px}
+  #screen43 #panel43 .bigbtn{font-size:13.5px}
+  #screen43 #panel43 .secbtn{font-size:13px}
+  #screen43 #panel43 .unlockbanner{font-size:12.5px}
+  #screen43 #panel43 .qrtitle{font-size:11px}
+  #screen43 #panel43 .qrsub{font-size:9.5px}
+  #screen43 #panel43 .legend span{font-size:10.5px}
+  #screen43 .controls43 .movebtn small{font-size:11.5px}
+  #screen43 .controls43 .primarybtn{font-size:14px}
+  #screen43 .hint{font-size:11px}
+  @media (max-width:560px){
+    #screen43 .menubtn{font-size:9.5px}
+    #screen43 .chip{font-size:9px}
+    #screen43 .sub{font-size:11.5px;height:calc(12.5px * 2.76)}
+    #screen43 .stat .value{font-size:14px}
+    #screen43 #panel43 h2{font-size:17px}
+    #screen43 #panel43 p{font-size:11.5px}
+  }
+  /* Level 25 snowman — the supplied Chapter 25 illustration
+     itself, full-bleed (menu card and scene): a snow-covered
+     cabin under a grey winter sky, pines either side. A canvas
+     over the picture carries the falling snow, chimney smoke
+     and the snowman waddling across the snowfield in front of
+     the cabin; tap to throw a snowball at him. A slim winter
+     gauge along the bottom deepens as the storm builds. */
+  .stage25{
+    position:relative;flex:1 1 auto;min-height:0;align-self:center;
+    width:min(100%, max(260px, calc((100dvh - 286px) * .70)));
+    container-type:size;
+    border-radius:24px;overflow:hidden;border:1px solid #8aa3b5;
+    box-shadow:var(--shadow);background:#aebfca;
+    touch-action:none;user-select:none;-webkit-user-select:none;
+    -webkit-touch-callout:none;cursor:crosshair;
+  }
+  /* Cropped low (72%) so the cabin sits higher and a strip of
+     foreground snow always shows below it: at 58% a shorter
+     stage (Galaxy S24 in Chrome) pushed the cabin base down
+     behind the winter bar and the snowman read as floating
+     in front of the cabin wall, with no ground under him. */
+  .scene25{position:absolute;inset:0;width:100%;height:100%;display:block;
+    object-fit:cover;object-position:50% 72%;pointer-events:none}
+  .fx25{position:absolute;inset:0;width:100%;height:100%;display:block;
+    z-index:5;pointer-events:none}
+  .stage25 .overlay{z-index:80}
+  .stage25 .pop{z-index:90;color:#2e4a5e;
+    text-shadow:0 1px 0 rgba(255,252,244,.95)}
+  .note25{
+    position:absolute;left:50%;top:3.2%;z-index:35;transform:translateX(-50%);
+    width:max-content;max-width:94%;text-align:center;pointer-events:none;
+    padding:1.4cqw 4cqw;border-radius:999px;
+    background:rgba(255,250,240,.94);border:1px solid #d8c8a8;
+    font-size:3.7cqw;font-weight:400;letter-spacing:.03em;color:#6d5836;
+    box-shadow:0 3px 8px rgba(62,80,96,.3);
+  }
+  .note25[hidden]{display:none}
+  .winterbar25{
+    position:absolute;left:2.5%;right:2.5%;bottom:2.2%;z-index:30;
+    display:flex;align-items:center;gap:3cqw;
+    padding:2.2cqw 3.5cqw;border-radius:18px;
+    background:rgba(38,52,66,.88);border:1px solid rgba(188,214,234,.4);
+    color:#eef4f8;box-shadow:0 4px 12px rgba(62,80,96,.35);
+    pointer-events:none;
+  }
+  .winterbar25 .w-label{display:flex;align-items:center;gap:1.4cqw;
+    font-size:2.7cqw;letter-spacing:.14em;text-transform:uppercase;
+    color:#bcd6ea;line-height:1;white-space:nowrap}
+  .winterbar25 .w-label svg{width:4.6cqw;height:4.6cqw;display:block;
+    color:#dcebf5}
+  .winterbar25 .w-track{flex:1 1 auto;height:1.9cqw;border-radius:999px;
+    overflow:hidden;background:rgba(238,244,248,.18)}
+  .winterbar25 .w-fill{height:100%;width:0%;border-radius:999px;
+    background:#bcd6ea;transition:width .25s linear}
+  .winterbar25 .w-val{font-size:3.4cqw;font-weight:300;min-width:24cqw;
+    text-align:right;white-space:nowrap}
+  #panel25{padding:9px 13px 10px}
+  #panel25 .panel-actions{margin-top:6px}
+  #panel25 .panel-secondary{margin-top:6px}
+  #panel25 .unlockbanner{margin:6px 0 0}
+  #panel25 .qrcard{flex:none}
+  #panel25 .bigbtn{flex:1 1 150px}
+  .controls25 .movebtn small{display:inline}
+
+  /* Ch25 snowman only: the same smaller, more refined text as
+     Ch32, Ch37, Ch38, Ch43 and Ch46, at the same sizes. */
+  #screen25 .menubtn{font-size:10px;letter-spacing:.12em}
+  #screen25 .chip{font-size:10px;letter-spacing:.1em}
+  #screen25 h1{font-size:min(32px,5.3cqw)}
+  #screen25 .sub{
+    font-size:clamp(12px,2vw,14px);line-height:1.35;
+    height:calc(clamp(14.5px,2.5vw,17px) * 2.76);
+  }
+  #screen25 .stat .value{font-size:15px}
+  #screen25 .stat .value small{font-size:9.5px}
+  #screen25 .stage25 .pop{font-size:14.5px}
+  #screen25 #panel25 .newbest{font-size:10.5px}
+  #screen25 #panel25 h2{font-size:17px}
+  #screen25 #panel25 p{font-size:11.5px;line-height:1.35}
+  #screen25 #panel25 .endscore{font-size:13px}
+  #screen25 #panel25 .endscore b{font-size:27px}
+  #screen25 #panel25 .lesson{font-size:13px}
+  #screen25 #panel25 .bigbtn{font-size:13.5px}
+  #screen25 #panel25 .secbtn{font-size:13px}
+  #screen25 #panel25 .unlockbanner{font-size:12.5px}
+  #screen25 #panel25 .qrtitle{font-size:11px}
+  #screen25 #panel25 .qrsub{font-size:9.5px}
+  #screen25 #panel25 .legend span{font-size:10.5px}
+  #screen25 .controls25 .movebtn small{font-size:11.5px}
+  #screen25 .controls25 .primarybtn{font-size:14px}
+  #screen25 .hint{font-size:11px}
+  @media (max-width:560px){
+    #screen25 .menubtn{font-size:9.5px}
+    #screen25 .chip{font-size:9px}
+    #screen25 .sub{font-size:11.5px;height:calc(12.5px * 2.76)}
+    #screen25 .stat .value{font-size:14px}
+    #screen25 #panel25 h2{font-size:17px}
+    #screen25 #panel25 p{font-size:11.5px}
+  }
+
+  /* ===== Fit screen: every stage full content width =====
+     Catch the Umbrella (.stage) is the reference: its stage
+     spans the whole content width, edge to edge with the HUD
+     and controls. The newer levels (25, 32, 43) were defined
+     after the earlier unified-width block, so their narrower
+     dvh-based width overrode it and left wide side margins on
+     a phone (1170x2532 screenshot = 390x844 CSS: their stage
+     sat ~320px wide inside the 366px content column, while
+     Ch38 filled all 366px). This final block comes after
+     every stage definition, so all twenty stages — Umbrella
+     included — take the full content width at every size;
+     the wrap's own max-width still caps the column on larger
+     screens, and each stage keeps flexing to the height the
+     header, HUD and controls leave, so nothing scrolls. */
+  .stage,.stage1,.stage2,.stage3,.stage5,.stage9,.stage11,.stage16,
+  .stage21,.stage22,.stage25,.stage28,.stage30,.stage31,.stage32,
+  .stage37,.stage38,.stage43,.stage46,.stage49{
+    width:100%;align-self:stretch;flex:1 1 auto;min-height:0;
+    aspect-ratio:auto;margin-block:0;
+  }
+  /* Controls fit the same full width: side buttons may shrink
+     instead of pushing the row past the screen edge, labels
+     stay on one line, and the centre button never claims more
+     than its share on a narrow phone. */
+  .controls{
+    width:100%;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  }
+  .controls .movebtn,.controls .primarybtn{
+    min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .controls .primarybtn{min-width:min(128px,36vw)}
+  @media (max-width:420px){
+    .controls .primarybtn{min-width:min(112px,36vw)}
+  }
+
+  /* ===== Bigger buttons, Ch22 grid, tablet fit =====
+     Ch22 has four controls; the generic three-column row above
+     overrode its four-column rule (same specificity, later in
+     the sheet), squeezing Undo/Hint/Reset into a thin strip and
+     wrapping Start onto a cut-off second row — the tiny/cut
+     buttons in the iPad screenshot. The doubled class wins.
+     Every game's controls row is taller with larger lettering,
+     and on tablet widths the whole column (Catch the Umbrella
+     included, so every stage stays the identical box) widens
+     toward the screen edges instead of sitting narrow in the
+     middle, with menu/panel buttons scaled up to match. */
+  .controls.controls22{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  /* Fixed hint height: a few levels set smaller hint type, which
+     would otherwise make their stage a few px taller than the
+     Catch the Umbrella stage. */
+  .screen:not(#screenMenu) .hint{height:18px;line-height:18px;margin-top:6px}
+  .screen:not(#screenMenu) .controls{height:58px}
+  .controls .movebtn small{font-size:15px}
+  .controls .primarybtn{font-size:17.5px}
+  .controls22 .movebtn small{font-size:15px}
+  @media (max-width:560px){
+    .screen:not(#screenMenu) .controls{height:56px}
+    .controls .movebtn small{font-size:14.5px}
+    .controls22 .movebtn small{font-size:14px}
+  }
+  @media (min-width:700px){
+    .wrap{max-width:min(700px, calc((100dvh - 300px) * .74 + 32px), 96vw)}
+    .wrap[data-screen="menu"]{max-width:min(760px,96vw)}
+    .screen:not(#screenMenu) .brandrow{height:44px}
+    .menubtn{min-height:44px;font-size:13px;padding:10px 18px}
+    .screen:not(#screenMenu) .hud{height:56px}
+    .stat .label{font-size:9.5px}
+    .stat .value{font-size:21px}
+    .screen:not(#screenMenu) .controls{height:68px;gap:12px}
+    .controls .movebtn small{font-size:17px}
+    .controls22 .movebtn small{font-size:16.5px}
+    .controls .primarybtn{font-size:20px;min-width:min(160px,36vw)}
+    .screen:not(#screenMenu) .hint{height:20px;line-height:20px;font-size:14px}
+    .panel{max-width:460px;padding:16px 20px 18px}
+    .panel h2{font-size:26px}
+    .panel p{font-size:14.5px}
+    .panel .bigbtn{min-height:60px;font-size:18px}
+    .secbtn{min-height:56px;font-size:16.5px}
+    .pagebtn{min-height:52px;font-size:16px;padding:10px 24px}
+  }
+
+  /* ===== Ch28 refined flat food + guests =====
+     The three dishes and eight guests are painted flat
+     illustrations (matching the scene's palette) instead of
+     the old line-icon SVGs. Each order ticket shows the
+     guest's portrait beside their dish. */
+  .ticket28 .t-row{display:flex;align-items:center;justify-content:center;gap:1.2cqw}
+  .ticket28 .t-guest{display:block;line-height:0}
+  .ticket28 .t-guest img{
+    width:11.5cqw;height:11.5cqw;display:block;object-fit:cover;
+    object-position:50% 16%;border-radius:50%;
+    border:.55cqw solid var(--g,#b96f45);background:#f7efe0;
+  }
+  .ticket28 .t-food img{width:14.5cqw;height:11.5cqw;display:block;object-fit:contain}
+  .burner28 .b-food img{width:13.5cqw;height:10.5cqw;display:block;object-fit:contain}
+  .foodbtn28 .f-food img{width:21cqw;height:15.5cqw;display:block;object-fit:contain}
+  .dishkey28 img{width:66px;height:50px;display:block;object-fit:contain}
+
+  /* ===== Bottom controls: one type size everywhere =====
+     Every game's bottom row — side buttons, their <small> labels
+     and the centre primary — sets the identical font size, so
+     Restart / Pause / Menu / Playing… never differ, including
+     labels JS swaps in as plain text (Ch25/32 Pause used to lose
+     its <small> and render at the 24px arrow size). Ch22's four
+     buttons share the row equally: the centre button's usual
+     min-width no longer pushes Pause off the right edge. */
+  .screen:not(#screenMenu) .controls .movebtn,
+  .screen:not(#screenMenu) .controls .primarybtn,
+  .screen:not(#screenMenu) .controls .movebtn small{
+    font-size:16px !important;letter-spacing:.03em;line-height:1.15;
+  }
+  .controls .movebtn{padding:0 6px}
+  .controls .primarybtn{padding:0 14px}
+  .controls.controls22 .primarybtn{min-width:0;padding:0 4px}
+  @media (max-width:560px){
+    .screen:not(#screenMenu) .controls .movebtn,
+    .screen:not(#screenMenu) .controls .primarybtn,
+    .screen:not(#screenMenu) .controls .movebtn small{
+      font-size:15.5px !important;
+    }
+  }
+  @media (min-width:700px){
+    .screen:not(#screenMenu) .controls .movebtn,
+    .screen:not(#screenMenu) .controls .primarybtn,
+    .screen:not(#screenMenu) .controls .movebtn small{
+      font-size:18px !important;
+    }
+  }
+  /* Ch22 calendar: the whole sheet — OUT column, sync block and
+     the exit tab on its right edge — sits inside the stage with
+     wall to spare on phone and tablet, never clipped. */
+  .cal-sheet{left:23.5%;top:6%;width:66%;max-height:88%}
+  .cal-head{font-size:9px}
+
+  /* ===== Portrait lock (phones only) =====
+     Every level is built for an upright screen; landscape on a
+     phone squeezed the column to a sliver (the wrap width
+     follows the viewport height). A web page cannot truly
+     lock rotation outside fullscreen / an installed app, so:
+     JS asks the Screen Orientation API for portrait on the
+     first tap, and on a phone held sideways this cover takes
+     over until it is turned upright again. A tablet turned
+     sideways is wide and tall enough for the desktop layout
+     below (900x600 and up), so it is never covered; neither
+     are desktop windows (fine pointer). */
+  .rotate-lock{display:none}
+  @media (orientation:landscape) and (pointer:coarse)
+         and (max-width:899px),
+         (orientation:landscape) and (pointer:coarse)
+         and (max-height:599px){
+    .rotate-lock{
+      display:flex;position:fixed;inset:0;z-index:9999;
+      flex-direction:column;align-items:center;justify-content:center;
+      gap:14px;text-align:center;
+      padding:24px max(24px, env(safe-area-inset-right,0px))
+              max(24px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))
+              max(24px, env(safe-area-inset-left,0px));
+      background:var(--bg);color:var(--ink);
+    }
+  }
+  .rotate-lock svg{width:74px;height:74px;color:var(--copper)}
+  .rotate-lock .rl-title{
+    font-size:30px;font-weight:100;line-height:1.1;letter-spacing:.015em;
+  }
+  .rotate-lock .rl-title b{color:var(--copper);font-weight:200}
+  .rotate-lock p{
+    margin:0;max-width:34em;font-size:15.5px;font-weight:200;
+    line-height:1.5;color:var(--ink);
+  }
+  .rotate-lock .rl-brand{
+    font-size:11px;font-weight:400;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  /* ===== Loading gate =====
+     Tapping a chapter does not start it. This cover holds the
+     player until every image that level uses — scene, sprites
+     and the end-panel QR — has downloaded and decoded; only
+     then does the level open. If any image fails, the game
+     still does not start: the cover offers a retry instead.
+     Sits just under the portrait-lock cover (9999), so turning
+     a phone sideways mid-load still shows "Turn upright". */
+  .load-lock[hidden]{display:none}
+  .load-lock{
+    display:flex;position:fixed;inset:0;z-index:9998;
+    flex-direction:column;align-items:center;justify-content:center;
+    gap:14px;text-align:center;
+    padding:24px max(24px, env(safe-area-inset-right,0px))
+            max(24px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))
+            max(24px, env(safe-area-inset-left,0px));
+    background:var(--bg);color:var(--ink);
+  }
+  .load-lock .ll-brand{
+    font-size:11px;font-weight:400;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .load-lock .ll-title{
+    font-size:30px;font-weight:100;line-height:1.1;letter-spacing:.015em;
+    outline:none;
+  }
+  .load-lock .ll-title b{color:var(--copper);font-weight:200}
+  .load-lock .ll-bar{
+    width:min(320px,78vw);height:6px;border-radius:99px;overflow:hidden;
+    background:color-mix(in srgb, var(--line) 75%, transparent);
+  }
+  .load-lock .ll-bar i{
+    display:block;height:100%;width:0;background:var(--copper);
+    border-radius:99px;transition:width .18s ease;
+  }
+  .load-lock .ll-count{
+    margin:0;font-size:14px;font-weight:300;color:var(--muted);
+    font-variant-numeric:tabular-nums;letter-spacing:.02em;
+  }
+  .load-lock .ll-note{
+    margin:0;max-width:34em;font-size:15.5px;font-weight:200;
+    line-height:1.5;color:var(--ink);
+  }
+  .load-lock .ll-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .load-lock .ll-btn{
+    min-height:46px;padding:10px 22px;border-radius:999px;
+    border:1px solid var(--line);background:var(--paper);color:var(--ink);
+    font-size:14.5px;font-weight:400;letter-spacing:.04em;
+    transition:border-color .12s, transform .1s;
+  }
+  .load-lock .ll-btn:hover{border-color:var(--copper)}
+  .load-lock .ll-btn.primary{
+    border-color:transparent;background:#2c4257;color:#fff8ea;
+    box-shadow:0 3px 0 rgba(34,54,74,.55);
+  }
+  @media (prefers-reduced-motion:reduce){
+    .load-lock .ll-bar i{transition:none}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .rotate-lock svg{animation:rl-turn 2.6s ease-in-out infinite;
+      transform-origin:50% 50%}
+    @keyframes rl-turn{
+      0%,30%{transform:rotate(90deg)}
+      60%,100%{transform:rotate(0deg)}
+    }
+  }
+  /* Short landscape window with a mouse: keep a sane column
+     width instead of the height-derived sliver. */
+  @media (orientation:landscape) and (max-height:520px){
+    .wrap,.wrap[data-screen="menu"]{max-width:min(620px,96vw)}
+  }
+
+  /* ===== Desktop + tablet landscape: smaller, refined type,
+     stage beside the text =====
+     A computer window is landscape with a mouse, so it should not
+     inherit the tablet-portrait scale-up above (68px controls,
+     18-20px button type, a narrow phone column adrift in the
+     middle of a wide screen, its bottom row crowding the taskbar).
+     An iPad turned sideways has the same shape, so it gets the
+     same layout instead of the portrait-lock cover. The chrome
+     moves into a slim left column — menu pill, title,
+     instructions, a 2x2 HUD, controls and hint, all set smaller
+     — and the stage takes the full height beside it at the same
+     portrait proportion the levels are built for. The stage
+     becomes its own container here, so every cqw-sized piece
+     inside it still measures against the stage width, exactly as
+     it does against the screen width on a phone. */
+  @media (min-width:900px) and (orientation:landscape)
+         and (hover:hover) and (pointer:fine),
+         (min-width:900px) and (min-height:600px)
+         and (orientation:landscape) and (pointer:coarse){
+    body{background:color-mix(in srgb, var(--bg) 84%, var(--ink) 7%)}
+    .wrap{
+      max-width:min(1120px, calc(366px + (100dvh - 44px) * .75), 97vw);
+      padding:22px 24px;
+      background:var(--bg);
+      box-shadow:0 0 0 1px var(--line), 0 18px 50px rgba(51,66,74,.14);
+    }
+    .wrap[data-screen="menu"]{max-width:min(940px,97vw)}
+
+    /* Menu: quieter type, a little more air in the cards. */
+    .brand{font-size:10.5px}
+    .menu-title{font-size:33px;font-weight:200;margin:12px 0 4px}
+    #screenMenu .sub{font-size:13.5px;line-height:1.45}
+    .cards{gap:14px;margin-top:16px}
+    .thumb{height:min(13dvh,175px)}
+    .card-main{padding:11px 15px 0}
+    .card-chapter{font-size:9.5px}
+    .card-title{font-size:19px}
+    .card-note{font-size:12.5px}
+    .card-locknote{font-size:12px}
+    .card-side{padding:8px 15px 13px}
+    .card-state{font-size:10.5px}
+    .pagebtn{min-height:38px;padding:7px 16px;font-size:13px}
+    .pageind{font-size:12px}
+    .menu-foot{font-size:12px}
+    .menu-foot .line{font-size:13.5px}
+
+    /* Level screens: text column left, stage right. */
+    .screen:not(#screenMenu).active{
+      display:grid;
+      grid-template-columns:288px minmax(0,1fr);
+      grid-template-rows:auto auto auto auto 1fr auto auto;
+      grid-template-areas:
+        "brand stage" "title stage" "sub stage" "hud stage"
+        ". stage" "controls stage" "hint stage";
+      column-gap:30px;
+    }
+    .screen:not(#screenMenu) .brandrow{
+      grid-area:brand;height:auto;gap:8px;align-self:start;
+    }
+    .menubtn{min-height:32px;font-size:11px;padding:6px 12px}
+    .screen:not(#screenMenu) h1{
+      grid-area:title;height:auto;white-space:normal;overflow:visible;
+      font-size:27px !important;line-height:1.14;font-weight:200;
+      margin:16px 0 6px;
+    }
+    .screen:not(#screenMenu) h1.h1-mid{font-size:25px !important}
+    .screen:not(#screenMenu) h1.h1-long{font-size:23px !important}
+    .screen:not(#screenMenu) .sub{
+      grid-area:sub;height:auto;display:block;
+      font-size:13.5px;line-height:1.5;font-weight:300;
+    }
+    .screen:not(#screenMenu) .hud{
+      grid-area:hud;height:auto;margin:16px 0 0;
+      grid-template-columns:1fr 1fr;gap:6px;
+    }
+    .screen:not(#screenMenu) .stat{height:auto;padding:7px 10px 8px}
+    .stat .label{font-size:8.5px;letter-spacing:.14em}
+    .stat .value{font-size:17px}
+    .screen:not(#screenMenu) .controls{
+      grid-area:controls;height:46px;gap:8px;margin-top:0;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+    .screen:not(#screenMenu) .controls.controls22{
+      grid-template-columns:repeat(4,minmax(0,1fr));
+    }
+    .screen:not(#screenMenu) .controls .movebtn,
+    .screen:not(#screenMenu) .controls .primarybtn,
+    .screen:not(#screenMenu) .controls .movebtn small{
+      font-size:14px !important;letter-spacing:.03em;
+    }
+    .controls .movebtn,.controls .primarybtn{border-radius:12px}
+    .controls .primarybtn{min-width:0;padding:0 10px}
+    .screen:not(#screenMenu) .hint{
+      grid-area:hint;height:auto;white-space:normal;overflow:visible;
+      text-align:left;font-size:11.5px;line-height:1.45;margin-top:9px;
+    }
+    .stage,.stage1,.stage2,.stage3,.stage5,.stage9,.stage11,.stage16,
+    .stage21,.stage22,.stage25,.stage28,.stage30,.stage31,.stage32,
+    .stage37,.stage38,.stage43,.stage46,.stage49{
+      grid-area:stage;container-type:inline-size;
+      width:min(100%, calc((100dvh - 44px) * .75));
+      aspect-ratio:3/4;height:auto;max-height:calc(100dvh - 44px);
+      justify-self:center;align-self:center;border-radius:20px;
+    }
+    /* Ch2 and Ch46 are size containers in their own rules and
+       measure against the stage height too (Ch2's sign through
+       cqh): the inline-size override above would send cqh to
+       the viewport height instead, pushing their top pieces
+       half off the stage — Ch46's exit pills sat clipped at
+       the top edge. Their box here is definite (width + 3/4
+       aspect), so size containment costs nothing. */
+    .stage2,.stage46{
+      container-type:size;
+    }
+
+    /* Panels and in-stage notes: same refinement. */
+    .panel{max-width:384px;padding:14px 16px 15px;border-radius:16px}
+    .panel h2{font-size:20px !important}
+    .panel p{font-size:13px !important;line-height:1.45}
+    .panel .bigbtn{min-height:46px;font-size:15px;padding:10px 18px}
+    .secbtn{min-height:44px;font-size:13.5px}
+    .legend span{font-size:11px}
+    .unlockbanner{font-size:12.5px !important}
+    .endscore{font-size:13.5px}
+    .endscore b{font-size:32px}
+    .lesson{font-size:14.5px}
+    .readyhint{font-size:12.5px}
+    .pop{font-size:15px}
+  }
+  /* Same wide layout on a tablet, but fingers need taller
+     targets than a mouse cursor does. */
+  @media (min-width:900px) and (min-height:600px)
+         and (orientation:landscape) and (pointer:coarse){
+    .menubtn{min-height:42px}
+    .pagebtn{min-height:44px}
+    .screen:not(#screenMenu) .controls{height:52px}
+  }
+
+  /* ===== Menu cards on a short window =====
+     A desktop browser with its own chrome (or a share page's
+     header) can leave well under 780px of height. The card
+     text is fixed-height now, so the menu chrome and the
+     thumbs step down together here: every thumb keeps the
+     same height as its neighbours, and no card's words are
+     clipped to make room. */
+  @media (min-width:900px) and (orientation:landscape)
+         and (max-height:780px){
+    .menu-title{font-size:29px;margin:8px 0 3px}
+    #screenMenu .sub{font-size:13px;line-height:1.4}
+    .cards{gap:10px;margin-top:10px}
+    .thumb{height:min(10.5dvh,115px)}
+    .card-main{padding:9px 13px 0}
+    .card-title{font-size:18px}
+    .card-note{font-size:12px}
+    .card-locknote{font-size:11.5px}
+    .card-side{padding:6px 13px 9px}
+    .menu-foot{display:none}
+    .menupager{margin-top:8px}
+  }
+  /* Phone cards: the lock note can wrap to two lines, so two
+     lines are reserved on every card, locked or not. */
+  @media (max-width:560px){
+    .card-locknote{min-height:2.5em}
+  }

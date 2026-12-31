@@ -1,0 +1,1982 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Small Things Arcade by C · @csee_theworld — small games, one chapter at a time. Finish a level to unlock the next." />
+<meta property="og:title" content="Small Things Arcade" />
+<meta property="og:description" content="Small Things Arcade by C · @csee_theworld — small games, one chapter at a time. Finish a level to unlock the next." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Small Things Arcade" />
+<meta name="twitter:description" content="Small Things Arcade by C · @csee_theworld — small games, one chapter at a time. Finish a level to unlock the next." />
+<meta name="application-name" content="Small Things Arcade" />
+<meta name="apple-mobile-web-app-title" content="Small Things Arcade" />
+<link rel="icon" href="./icon.webp" />
+<title>Small Things Arcade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<main class="wrap" id="wrap" data-screen="menu">
+  <section class="screen active" id="screenMenu" aria-label="Small Things Arcade level select">
+    <div class="brandrow">
+      <div class="brand">Small Things <b>Arcade</b></div>
+      <a class="chip" href="https://www.instagram.com/csee_theworld/" target="_blank" rel="noopener" aria-label="@csee_theworld on Instagram — tap to open">C · @csee_theworld</a>
+    </div>
+    <h1 class="menu-title">Choose a <span class="accent">chapter</span></h1>
+    <p class="sub">Finish a level to unlock the next. More chapters will open gradually, one small thing at a time.</p>
+    <div class="cards">
+      <button class="levelcard" type="button" data-open="1" data-card="1">
+        <span class="thumb" aria-hidden="true"><img loading="eager" fetchpriority="high" decoding="async" src="./assets/chapter1-card.jpg" alt="" style="object-position:50% 63%" /></span>
+        <span class="card-main">
+          <span class="card-chapter long">Chapter 1 · Time perception</span>
+          <span class="card-title">Why a Year Feels Shorter</span>
+          <span class="card-note">Match six small things — make the year feel longer.</span>
+          <span class="card-locknote" data-locknote hidden></span>
+        </span>
+        <span class="card-side">
+          <span class="card-state play" data-state>Play</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard" type="button" data-open="2" data-card="2">
+        <!-- Full-bleed cover crop like every other card, framed a
+             little higher than centre (40%) so the viewpoint
+             platform's roof shows. -->
+        <span class="thumb" aria-hidden="true"><img loading="eager" fetchpriority="high" decoding="async" src="./assets/chapter2-card.jpg" alt="" style="object-position:50% 40%" /></span>
+        <span class="card-main">
+          <span class="card-chapter">Chapter 2 · Expected value</span>
+          <span class="card-title">Stop at Twenty</span>
+          <span class="card-note">Sometimes ten, sometimes forty.</span>
+          <span class="card-locknote" data-locknote>Complete Level 1 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state play" data-state>Play</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="3" data-card="3" disabled>
+        <span class="thumb" aria-hidden="true"><img loading="eager" fetchpriority="high" decoding="async" src="./assets/chapter3-scene.jpg" alt="" style="object-position:50% 68%" /></span>
+        <span class="card-main">
+          <span class="card-chapter">Chapter 3 · Time value</span>
+          <span class="card-title">A Hundred Dollars Today</span>
+          <span class="card-note">Water a little, often — help it grow.</span>
+          <span class="card-locknote" data-locknote>Complete Level 2 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state" data-state>Locked</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="5" data-card="5" disabled>
+        <!-- Crop centred on the sun (43–48% down the illustration) so the
+             whole disc stays inside the same fixed-height thumb as
+             every other card, at phone and desktop sizes alike. -->
+        <span class="thumb" aria-hidden="true"><img loading="eager" fetchpriority="high" decoding="async" src="./assets/chapter5-card.jpg" alt="" style="object-position:50% 44.5%" /></span>
+        <span class="card-main">
+          <span class="card-chapter long">Chapter 5 · Regression to the mean</span>
+          <span class="card-title">Peaks, Valleys and the Way Back</span>
+          <span class="card-note">Peaks pass. Valleys pass.</span>
+          <span class="card-locknote" data-locknote>Complete Level 3 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state" data-state>Locked</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="9" data-card="9" disabled>
+        <span class="thumb" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/chapter9-card.jpg" alt="" style="object-position:50% 42%" /></span>
+        <span class="card-main">
+          <span class="card-chapter">Chapter 9 · Diversification</span>
+          <span class="card-title">The Shoe Cabinet</span>
+          <span class="card-note">One statement pair, twelve budget pairs.</span>
+          <span class="card-locknote" data-locknote>Complete Level 5 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state" data-state>Locked</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="11" data-card="11" disabled>
+        <span class="thumb" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/chapter11-card.jpg" alt="" style="object-position:50% 66%" /></span>
+        <span class="card-main">
+          <span class="card-chapter long">Chapter 11 · Diminishing marginal utility</span>
+          <span class="card-title">The First Bite, the Fifth Bite</span>
+          <span class="card-note">Tap the ramen — each bite delights a little less.</span>
+          <span class="card-locknote" data-locknote>Complete Level 9 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state" data-state>Locked</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="16" data-card="16" disabled>
+        <span class="thumb" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/chapter16-card.jpg" alt="" style="object-position:50% 55%" /></span>
+        <span class="card-main">
+          <span class="card-chapter">Chapter 16 · FX hedging</span>
+          <span class="card-title">Oranges, for Someone Who Eats Apples</span>
+          <span class="card-note">Drag fruit onto the scale — match today's rate.</span>
+          <span class="card-locknote" data-locknote>Complete Level 11 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state" data-state>Locked</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="18" data-card="18" disabled>
+        <span class="thumb" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/chapter18-card.jpg" alt="" style="object-position:50% 72%" /></span>
+        <span class="card-main">
+          <span class="card-chapter">Chapter 18 · Tail risk</span>
+          <span class="card-title">Catch the Umbrella</span>
+          <span class="card-note">A 10% Chance of Rain — dodge the tail.</span>
+          <span class="card-locknote" data-locknote>Complete Level 16 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state play" data-state>Play</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="21" data-card="21" disabled>
+        <span class="thumb" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/chapter21-card.jpg" alt="" style="object-position:50% 60%" /></span>
+        <span class="card-main">
+          <span class="card-chapter">Chapter 21 · Correlation</span>
+          <span class="card-title">Correlation Fruit Bowl</span>
+          <span class="card-note">Separate 8 bananas before they go black.</span>
+          <span class="card-locknote" data-locknote>Complete Level 18 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state" data-state>Locked</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="22" data-card="22" disabled>
+        <span class="thumb" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/chapter22-card.jpg" alt="" style="object-position:50% 43%" /></span>
+        <span class="card-main">
+          <span class="card-chapter">Chapter 22 · Liquidity</span>
+          <span class="card-title">Calendar Liquidity</span>
+          <span class="card-note">Slide the ad hoc task out of the packed calendar.</span>
+          <span class="card-locknote" data-locknote>Complete Level 21 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state" data-state>Locked</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="25" data-card="25" disabled>
+        <span class="thumb" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/chapter25-scene.jpg" alt="" style="object-position:50% 62%" /></span>
+        <span class="card-main">
+          <span class="card-chapter">Chapter 25 · Stress testing</span>
+          <span class="card-title">Winter Always Arrives</span>
+          <span class="card-note">Tap to throw snowballs — winter moves faster.</span>
+          <span class="card-locknote" data-locknote>Complete Level 22 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state" data-state>Locked</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="28" data-card="28" disabled>
+        <span class="thumb" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/chapter28-card.jpg" alt="" style="object-position:50% 55%" /></span>
+        <span class="card-main">
+          <span class="card-chapter">Chapter 28 · ALM</span>
+          <span class="card-title">Host Like a Bank</span>
+          <span class="card-note">60 seconds — cook to the arrival, not cold, not hungry.</span>
+          <span class="card-locknote" data-locknote>Complete Level 25 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state" data-state>Locked</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="30" data-card="30" disabled>
+        <span class="thumb" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/chapter30-card.jpg" alt="" style="object-position:50% 42%" /></span>
+        <span class="card-main">
+          <span class="card-chapter">Chapter 30 · Rebalancing</span>
+          <span class="card-title">Drifting from Balance</span>
+          <span class="card-note">Tap a shape to add weight — bring the mobile level.</span>
+          <span class="card-locknote" data-locknote>Complete Level 28 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state" data-state>Locked</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="31" data-card="31" disabled>
+        <span class="thumb" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/chapter31-card.jpg" alt="" style="object-position:50% 47%" /></span>
+        <span class="card-main">
+          <span class="card-chapter">Chapter 31 · Alpha / beta</span>
+          <span class="card-title">Find the Red Cup</span>
+          <span class="card-note">Track the terracotta mug through the shuffle.</span>
+          <span class="card-locknote" data-locknote>Complete Level 30 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state" data-state>Locked</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="32" data-card="32" disabled>
+        <span class="thumb" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/chapter32-scene.jpg" alt="" style="object-position:50% 66%" /></span>
+        <span class="card-main">
+          <span class="card-chapter">Chapter 32 · Sharpe ratio</span>
+          <span class="card-title">Not the Loudest Milestone</span>
+          <span class="card-note">Shield the candle flame from the wind.</span>
+          <span class="card-locknote" data-locknote>Complete Level 31 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state" data-state>Locked</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="37" data-card="37" disabled>
+        <span class="thumb" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/chapter37-scene.jpg" alt="" style="object-position:50% 56%" /></span>
+        <span class="card-main">
+          <span class="card-chapter">Chapter 37 · Basis risk</span>
+          <span class="card-title">Guessing What They Need</span>
+          <span class="card-note">Pet, feed, or open the gift — read the cat.</span>
+          <span class="card-locknote" data-locknote>Complete Level 32 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state" data-state>Locked</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="38" data-card="38" disabled>
+        <span class="thumb" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/chapter38-scene.jpg" alt="" style="object-position:50% 46%" /></span>
+        <span class="card-main">
+          <span class="card-chapter">Chapter 38 · KPIs / KRIs</span>
+          <span class="card-title">Speedometer and Dashboard Lights</span>
+          <span class="card-note">Watch the lights — petrol, repair, or breakdown.</span>
+          <span class="card-locknote" data-locknote>Complete Level 37 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state" data-state>Locked</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="43" data-card="43" disabled>
+        <span class="thumb" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/chapter43-scene.jpg" alt="" style="object-position:50% 60%" /></span>
+        <span class="card-main">
+          <span class="card-chapter long">Chapter 43 · Credit downgrade</span>
+          <span class="card-title">Before Ruin, a Quiet Downgrade</span>
+          <span class="card-note">One more car across the bridge — or leave in time?</span>
+          <span class="card-locknote" data-locknote>Complete Level 38 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state" data-state>Locked</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="46" data-card="46" disabled>
+        <span class="thumb" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/chapter46-scene.jpg" alt="" style="object-position:50% 52%" /></span>
+        <span class="card-main">
+          <span class="card-chapter">Chapter 46 · Monte Carlo</span>
+          <span class="card-title">Thousands of Possible Paths</span>
+          <span class="card-note">Guess where the boat ends up.</span>
+          <span class="card-locknote" data-locknote>Complete Level 43 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state" data-state>Locked</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+      <button class="levelcard locked" type="button" data-open="49" data-card="49" disabled>
+        <span class="thumb" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/chapter49-card-wide.jpg" alt="" style="object-position:50% 50%" /></span>
+        <span class="card-main">
+          <span class="card-chapter">Chapter 49 · Moral hazard</span>
+          <span class="card-title">Safety Net Bounce</span>
+          <span class="card-note">The thicker the net, the higher the jump.</span>
+          <span class="card-locknote" data-locknote>Complete Level 46 to unlock</span>
+        </span>
+        <span class="card-side">
+          <span class="card-state" data-state>Locked</span>
+          <span class="card-best" data-best></span>
+        </span>
+      </button>
+    </div>
+    <nav class="menupager" aria-label="Level pages">
+      <button class="pagebtn" id="menuPrev" type="button" aria-label="Previous page of levels">← Prev</button>
+      <span class="pageind"><span class="pagedots" id="menuDots" aria-hidden="true"></span><span id="menuPageLabel">Page 1 of 5</span></span>
+      <button class="pagebtn" id="menuNext" type="button" aria-label="Next page of levels">Next →</button>
+    </nav>
+    <footer class="menu-foot">
+      <span class="line">Small things, counted — one level at a time.</span>
+      Small Things Arcade · C · @csee_theworld
+    </footer>
+  </section>
+  <section class="screen" id="screen1" aria-label="Level 1, Why a Year Feels Shorter">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 1 · Time perception</div>
+    </div>
+    <h1>Why a Year Feels <span class="accent">Shorter</span></h1>
+    <p class="sub">Routine days blur together. Match six small things, and the year stretches out again.</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Pairs</div><div class="value"><span id="pairs1">0</span><small>/6</small></div></div>
+      <div class="stat"><div class="label">Moves</div><div class="value" id="moves1">0</div></div>
+      <div class="stat"><div class="label">Time</div><div class="value" id="time1">0:00</div></div>
+      <div class="stat"><div class="label">Best moves</div><div class="value" id="best1">—</div></div>
+    </section>
+    <section class="stage1" id="stage1" data-season="0" aria-label="A desk by a window with a wall calendar. Twelve cards lie on the desk; flip two at a time to find the six matching pairs.">
+      <img loading="lazy" decoding="async" class="mem-photo" src="./assets/chapter1-card.jpg" alt="" aria-hidden="true" />
+      <div class="season1" aria-hidden="true"></div>
+      <div class="note1" id="note1">January — the year begins.</div>
+      <div class="cal1" id="cal1" aria-hidden="true">
+        <span class="cal1-month" id="calMonth1">January</span>
+        <span class="cal1-season" id="calSeason1">Winter</span>
+        <span class="cal1-grid"></span>
+      </div>
+      <div class="memgrid" id="memGrid1" role="group" aria-label="Memory cards"></div>
+      <div class="overlay" id="overlay1">
+        <div class="panel" id="panel1">
+          <div class="newbest" id="newBest1" hidden>New best</div>
+          <h2 id="overlayTitle1">The year flies by.</h2>
+          <div class="endscore" id="endScore1" hidden><b id="endMoves1">0</b> moves · <span id="endTime1">0:00</span></div>
+          <p id="overlayText1">Twelve cards on the desk, six small things to remember: coffee, plant, notebook, umbrella, leaf and moon. Flip two at a time. Each pair you find turns the calendar page and changes the season; each miss, and the days blur past. Finish in as few moves as you can.</p>
+          <div class="lesson" id="lesson1" hidden>Time perception: new small things make a year feel longer; routine lets it slip by.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard1" hidden href="https://www.instagram.com/reel/Dg0D8tPzZ-d/" target="_blank" rel="noopener" aria-label="Chapter 1 animated Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter1-qr.jpg" alt="Instagram QR code for the Chapter 1 animated Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 1 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn1" type="button">Start</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner1" hidden>Level 2 unlocked — Stop at Twenty is open.</div>
+          <div class="panel-secondary">
+            <button class="secbtn next" id="nextBtn1" type="button" hidden>Next level · 2</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls controls1">
+      <button class="movebtn" id="restart1" type="button" aria-label="Restart Level 1"><small style="display:inline">Restart</small></button>
+      <button class="primarybtn" id="primary1" type="button">Start</button>
+      <button class="movebtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu"><small style="display:inline">Menu</small></button>
+    </div>
+    <p class="hint">Tap two cards to find a pair. Fewer moves, a longer-feeling year. P pauses.</p>
+    <p class="sr" aria-live="polite" id="live1"></p>
+  </section>
+  <section class="screen" id="screen2" aria-label="Level 2, Stop at Twenty">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 2 · Expected value</div>
+    </div>
+    <h1>The Sign Says <span class="accent">Twenty Minutes</span></h1>
+    <p class="sub">Sometimes ten, sometimes forty. The sign jumps every second — stop it exactly on twenty.</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Round</div><div class="value"><span id="round2">1</span><small>/10</small></div></div>
+      <div class="stat"><div class="label">Score</div><div class="value" id="score2">0</div></div>
+      <div class="stat"><div class="label">Exact 20s</div><div class="value" id="exact2">0</div></div>
+      <div class="stat"><div class="label">Last stop</div><div class="value" id="last2">—</div></div>
+    </section>
+    <section class="stage2" id="stage2" aria-label="Queue outside an entrance with a wooden sign. The sign shows a waiting time that jumps every second. Tap anywhere, or press Stop, when it shows exactly twenty minutes.">
+      <img loading="lazy" decoding="async" class="queue-photo" src="./assets/chapter2-scene.jpg" alt="" aria-hidden="true" />
+      <span class="leaf2" aria-hidden="true"></span><span class="leaf2" aria-hidden="true"></span><span class="leaf2" aria-hidden="true"></span><span class="leaf2" aria-hidden="true"></span><span class="leaf2" aria-hidden="true"></span>
+      <div class="roundnote" id="roundNote2" hidden></div>
+      <div class="sign2" id="sign2" aria-hidden="true">
+        <div class="sign2-post"></div>
+        <div class="sign2-plank">
+          <div class="sign2-label">Wait</div>
+          <div class="sign2-numrow"><span class="sign2-num" id="signNum2">20</span><span class="sign2-unit">min</span></div>
+        </div>
+      </div>
+      <div class="overlay" id="overlay2">
+        <div class="panel" id="panel2">
+          <div class="newbest" id="newBest2" hidden>New best score</div>
+          <h2 id="overlayTitle2">The sign says twenty.</h2>
+          <div class="endscore" id="endScore2" hidden>Score <b id="endScoreVal2">0</b><small> / 1000</small></div>
+          <p id="overlayText2">Ten rounds in the queue. Each round the wooden sign jumps to a new waiting time every second — sometimes ten, sometimes forty — and twenty appears just once. Tap STOP the moment it shows 20. The closer your stop, the more you score; every round, the sign jumps faster.</p>
+          <div class="lesson" id="lesson2" hidden>Expected value: sometimes ten, sometimes forty — twenty is the average, not a promise.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard2" hidden href="https://www.instagram.com/reel/Dg34bczTIJ5/" target="_blank" rel="noopener" aria-label="Chapter 2 animated Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter2-qr.jpg" alt="Instagram QR code for the Chapter 2 animated Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 2 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn2" type="button">Start · Round 1</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner2" hidden>Level 3 unlocked — A Hundred Dollars Today is open.</div>
+          <div class="panel-secondary">
+            <button class="secbtn next" id="nextBtn2" type="button" hidden>Next level · 3</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls controls2">
+      <button class="movebtn" id="restart2" type="button" aria-label="Restart Level 2"><small style="display:inline">Restart</small></button>
+      <button class="primarybtn" id="primary2" type="button">Start</button>
+      <button class="movebtn" id="pause2" type="button" aria-label="Pause Level 2"><small style="display:inline">Pause</small></button>
+    </div>
+    <p class="hint">Tap the scene or press STOP at exactly 20. Space stops, P pauses.</p>
+    <p class="sr" aria-live="polite" id="live2"></p>
+  </section>
+  <section class="screen" id="screen18" aria-label="Level 18, Catch the Umbrella">
+
+  <div class="brandrow">
+    <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+    <div class="chip">Level 18 · Tail risk</div>
+  </div>
+
+  <h1>A 10% Chance of <span class="accent">Rain</span></h1>
+  <p class="sub">Blue skies, zero clouds, and a forecast promising a 10% chance of rain.🌦️⚡️</p>
+
+  <section class="hud" aria-label="Game status">
+    <div class="stat"><div class="label">Score</div><div class="value" id="scoreVal">0</div></div>
+    <div class="stat"><div class="label">Dryness</div><div class="pips" id="dryPips" aria-label="3 of 3 dryness left"></div></div>
+    <div class="stat"><div class="label">Time</div><div class="value"><span id="timeVal">30</span><small>s</small></div><div class="timebar"><i id="timeFill"></i></div></div>
+    <div class="stat"><div class="label">Best</div><div class="value" id="bestVal">0</div></div>
+  </section>
+
+  <section class="stage" id="stage" data-dry="3" aria-label="Game area. Tap a lane, drag, or use the left and right buttons to move.">
+    <canvas class="scene" id="scene" aria-hidden="true"></canvas>
+    <div class="player" id="player" aria-hidden="true">
+      <div class="shadow"><span class="sil sil-a"></span><span class="sil sil-b"></span></div>
+      <div class="char" id="charA"></div>
+      <div class="char" id="charB"></div>
+    </div>
+    <svg class="shield" id="shield" viewBox="0 0 160 112" aria-hidden="true">
+      <path d="M88 2v9" stroke="#8a5632" stroke-width="3.4" stroke-linecap="round"/>
+      <circle class="shield-tip" cx="88" cy="3" r="3" fill="#c0734a"/>
+      <path class="shield-main" d="M6 44Q12 12 80 8q68 4 74 36-12-9-25 0-12-9-24 0-13-9-25 0-12-9-25 0-12-9-24 0-13-9-25 0Z" fill="#263c52"/>
+      <path class="shield-panel" d="M80 8Q46 14 31 44q12-9 24 0Q63 20 80 8Z" fill="#2f4a63"/>
+      <path class="shield-panel" d="M80 8q34 6 49 36-12-9-24 0Q97 20 80 8Z" fill="#2f4a63"/>
+      <path class="shield-ribs" d="M80 8v36M80 10 31 43M80 10l49 33M80 11 8 43M80 11l72 32" stroke="#46637f" stroke-width="2" fill="none"/>
+      <path class="shield-trim" d="M6 44q12-9 25 0 12-9 24 0 13-9 25 0 12-9 25 0 12-9 24 0 13-9 25 0" fill="none" stroke="#c0734a" stroke-width="2.4"/>
+      <path d="M88 42v56" stroke="#8a5632" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M88 98q0 10-9 9" fill="none" stroke="#8a5632" stroke-width="3.8" stroke-linecap="round"/>
+    </svg>
+
+    <div class="flash" id="flash"></div>
+
+    <div class="overlay" id="overlay">
+      <div class="panel">
+        <div class="newbest" id="newBest" hidden>New best</div>
+        <div class="unlockbanner" id="unlockBanner" hidden>Level 21 unlocked — Correlation Fruit Bowl is open.</div>
+        <h2 id="overlayTitle">Blue skies. Zero clouds.</h2>
+        <div class="endscore" id="endScore" hidden>Score <b id="endScoreVal">0</b></div>
+        <p id="overlayText">A 10% chance is still a chance. Catch umbrellas, dodge the tail risk, and guard three units of dryness.</p>
+        <div class="legend" id="legend">
+          <span><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 4v5" stroke="#8a5632" stroke-width="3" stroke-linecap="round"/><path d="M4 30Q7 10 28 8q21 2 24 22-6-5-12 0-6-5-12 0-6-5-12 0-6-5-12 0Z" fill="#263c52"/><path d="M28 8Q17 12 16 30q6-5 12 0Q25 15 28 8Z" fill="#2f4a63"/><path d="M28 8q11 4 12 22-6-5-12 0 3-15 0-22Z" fill="#2f4a63"/><path d="M28 9v21M28 10 16 29M28 10l12 19" stroke="#46637f" stroke-width="1.8"/><path d="M4 30q6-5 12 0 6-5 12 0 6-5 12 0 6-5 12 0" fill="none" stroke="#c0734a" stroke-width="2"/><path d="M28 29v14a6.5 6.5 0 0 0 13 0" fill="none" stroke="#8a5632" stroke-width="3.4" stroke-linecap="round"/></svg>Umbrella <b class="plus">+10</b></span>
+          <span><svg viewBox="0 0 56 56" aria-hidden="true"><g stroke="#5f8fb4" stroke-width="3" stroke-linecap="round"><path d="M18 6l-4 14" opacity=".55"/><path d="M30 4l-4 16"/><path d="M42 7l-4 13" opacity=".7"/><path d="M24 24l-3.5 12" opacity=".8"/><path d="M37 25l-3.5 11" opacity=".5"/></g><path d="M16 38c3.6 4.8 4.9 7.7 4.9 10a4.9 4.9 0 1 1-9.8 0c0-2.3 1.3-5.2 4.9-10Z" fill="#5f8fb4"/><path d="M42 40c3 4 4 6.4 4 8.3a4 4 0 1 1-8 0c0-1.9 1-4.3 4-8.3Z" fill="#7cabcc"/></svg>Rain <b class="minus">−1</b></span>
+          <span><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M33 3 14 31h12l-5 22L43 24H30Z" fill="#e3ac3c" stroke="#b9832f" stroke-width="1.8" stroke-linejoin="round"/><path d="M33 3 24 24h7l-4 15 9-13h-6Z" fill="#f4c95d"/></svg>Lightning <b class="minus">−2</b></span>
+        </div>
+        <div class="lesson" id="lesson" hidden>Tail risk: unlikely is not impossible.</div>
+        <div class="panel-actions">
+          <a class="qrcard" id="qrCard" hidden href="https://www.instagram.com/reel/Dg96gHkTgzu/" target="_blank" rel="noopener" aria-label="Chapter 18 flat illustration Reel on Instagram — scan the QR code or tap to watch">
+            <img loading="lazy" decoding="async" src="./assets/chapter18-qr.jpg" alt="Instagram QR code for the Chapter 18 flat illustration Reel by @csee_theworld" />
+            <span class="qrtext">
+              <span class="qrtitle">Chapter 18 Reel</span>
+              <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+            </span>
+          </a>
+          <button class="bigbtn" id="overlayBtn" type="button">Start · 30 seconds</button>
+        </div>
+        <div class="panel-secondary" id="panelSecondary" hidden>
+          <button class="secbtn next" id="nextBtn" type="button" hidden>Next level · 21</button>
+          <button class="secbtn" type="button" data-menu>Menu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <button class="movebtn" id="leftBtn" type="button" aria-label="Move left">←<small>Left</small></button>
+    <button class="primarybtn" id="primaryBtn" type="button">Start</button>
+    <button class="movebtn" id="rightBtn" type="button" aria-label="Move right"><small>Right</small>→</button>
+  </div>
+  <p class="hint">Tap a lane, drag across the pavement, or use ← → keys. Space pauses.</p>
+
+  <footer class="foot">
+    <div class="line">Blue skies, zero clouds, and a forecast promising a 10% chance of rain.🌦️⚡️</div>
+    <div>Level 18 · Chapter 18 · Tail risk · Small Things Arcade · C · @csee_theworld</div>
+  </footer>
+  <p class="sr" aria-live="polite" id="live"></p>
+
+  </section>
+  <section class="screen" id="screen21" aria-label="Level 21, Correlation Fruit Bowl">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 21 · Correlation</div>
+    </div>
+    <h1>Space to <span class="accent">Breathe</span></h1>
+    <p class="sub">If you want fruit to stay fresh, give each piece a little space to breathe.</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Time</div><div class="value" id="time21">0.00<small>s</small></div></div>
+      <div class="stat"><div class="label">Separated</div><div class="value"><span id="sep21">0</span><small>/8</small></div></div>
+      <div class="stat"><div class="label">Apples fresh</div><div class="pips" id="freshPips" aria-label="5 of 5 apples fresh"></div></div>
+      <div class="stat"><div class="label">Best time</div><div class="value" id="best21">—</div></div>
+    </section>
+    <section class="stage21" id="stage21" aria-label="Fruit bowl. Drag each banana up to the plate on the cabinet as fast as you can.">
+      <img loading="lazy" decoding="async" class="k-photo" src="./assets/chapter21-scene.jpg" alt="" aria-hidden="true" />
+      <!-- One elegant ceramic bowl: a single continuous rim opening
+           into a flat cel-shaded cavity. No inner ellipse or disc —
+           nothing inside reads as a plate. -->
+      <svg class="bowl-back" viewBox="0 0 380 215" aria-hidden="true">
+        <defs>
+          <clipPath id="bowlCavity"><path d="M4 54A186 42 0 0 1 376 54A186 42 0 0 1 4 54Z"/></clipPath>
+        </defs>
+        <path d="M4 54A186 42 0 0 1 376 54A186 42 0 0 1 4 54Z" fill="#f3ead6"/>
+        <g clip-path="url(#bowlCavity)">
+          <path d="M4 54A186 42 0 0 1 376 54L376 40Q190 6 4 40Z" fill="#dcc7a4"/>
+          <path d="M4 54A186 42 0 0 0 96 92Q40 88 12 66Z" fill="#e7d8bc"/>
+          <path d="M376 54A186 42 0 0 1 284 92q56-4 80-26Z" fill="#e0cdaa"/>
+        </g>
+        <path d="M4 54A186 42 0 0 1 376 54" fill="none" stroke="#8d7a68" stroke-width="2"/>
+      </svg>
+      <div class="bowl-patch" aria-hidden="true"></div>
+      <!-- Shallow flat plate on the cabinet top: low rim, flat
+           centre, no bowl wall. The one fruit bowl is on the main
+           counter below; this must never read as a second bowl. -->
+      <div class="plate-zone" id="plateZone" aria-hidden="true">
+        <svg viewBox="0 0 320 52" style="display:block;width:100%;height:auto">
+          <ellipse cx="160" cy="40" rx="148" ry="8" fill="#a97c50" opacity=".38"/>
+          <ellipse cx="160" cy="39" rx="130" ry="6.5" fill="#966f45" opacity=".28"/>
+          <ellipse class="plate-rim" cx="160" cy="26" rx="154" ry="19" fill="#f3ead9" stroke="#8d7a68" stroke-width="2"/>
+          <ellipse cx="160" cy="25.5" rx="140" ry="15.5" fill="#f8f2e6" stroke="#c4b096" stroke-width="1.3"/>
+          <ellipse cx="160" cy="26" rx="114" ry="11.5" fill="#fbf6ea"/>
+          <path d="M46 20q32-9 80-10-46 3-72 12-10 4-13 1 0-2 5-3Z" fill="#fffdf6" opacity=".55"/>
+          <path d="M278 20q10 8-14 15-30 8-78 9 50-3 72-11 13-5 20-13Z" fill="#e3d4ba" opacity=".65"/>
+        </svg>
+      </div>
+      <div class="fruit-layer" id="fruitLayer"></div>
+      <svg class="bowl-shade" viewBox="0 0 380 215" aria-hidden="true">
+        <path d="M8 56A182 40 0 0 0 372 56A182 27 0 0 1 8 56Z" fill="#8a6a45" opacity=".10"/>
+      </svg>
+      <!-- Front wall: one deep curved ceramic wall sweeping from the
+           rim in a single unbroken curve down to ONE flat bottom —
+           no foot ring, no base band, no second outline anywhere
+           near the bottom, so the bowl has exactly one bottom. Its
+           top edge is the rim's own front arc, shared with the
+           cavity behind. -->
+      <svg class="bowl-front" viewBox="0 0 380 215" aria-hidden="true">
+        <defs>
+          <clipPath id="bowlWallClip"><path d="M4 54C7 122 40 176 96 192c16 5 28 6 44 6h100c16 0 28-1 44-6 56-16 89-70 92-138A186 42 0 0 1 4 54Z"/></clipPath>
+        </defs>
+        <!-- One wide flat ground shadow only — far wider than the
+             flat bottom, so it can never read as a second base. -->
+        <ellipse cx="190" cy="207" rx="168" ry="6" fill="#9a764e" opacity=".12"/>
+        <path d="M4 54C7 122 40 176 96 192c16 5 28 6 44 6h100c16 0 28-1 44-6 56-16 89-70 92-138A186 42 0 0 1 4 54Z" fill="#f5edda"/>
+        <g clip-path="url(#bowlWallClip)">
+          <path d="M376 54c-4 66-40 114-96 134 44-30 70-76 78-132 2-14 10-16 18-2Z" fill="#e2d0ac"/>
+          <path d="M30 92q6 52 52 82-42-14-62-52-8-20 10-30Z" fill="#fffaf0"/>
+          <path d="M4 54A186 42 0 0 0 376 54l0 14A186 40 0 0 1 4 68Z" fill="#e9dbc0"/>
+        </g>
+        <path d="M4 54C7 122 40 176 96 192c16 5 28 6 44 6h100c16 0 28-1 44-6 56-16 89-70 92-138A186 42 0 0 1 4 54Z" fill="none" stroke="#8d7a68" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <div class="bowl-title" aria-hidden="true">space to breathe</div>
+      <div class="fly-layer" id="flyLayer" aria-hidden="true"></div>
+      <div class="readyhint" id="readyHint" hidden>Clock starts on your first grab</div>
+      <div class="overlay" id="overlay21">
+        <div class="panel" id="panel21">
+          <div class="newbest" id="newBest21" hidden>New best time</div>
+          <h2 id="overlayTitle21">Give them space to breathe.</h2>
+          <div class="endscore" id="endScore21" hidden>Time <b id="endTime21">0.00s</b></div>
+          <p id="overlayText21">Eight ripe bananas are mixed in with the apples, and ripe bananas make nearby apples turn, and the bananas themselves spot and darken while they wait. Drag every banana up to the plate on the cabinet — fastest time wins. Flies are the warning: if the bananas left in the bowl go fully black, it's game over. The clock starts on your first grab.</p>
+          <div class="legend" id="legend21">
+            <span><svg viewBox="0 0 150 96" aria-hidden="true"><path d="M25 14C18 38 28 62 52 74c24 12 56 10 82 0 4-2 4-9-2-11-28-1-54-9-72-25C46 26 38 15 36 10c-4-3-9-1-11 4Z" fill="#f4d35e" stroke="#8a6a3b" stroke-width="3" stroke-linejoin="round"/><path d="M24 15l3-11q1-4 6-3l5 3-1 10q-7 4-13 1Z" fill="#93a653" stroke="#77683c" stroke-width="2.5"/></svg>8 bananas</span>
+            <span><svg viewBox="0 0 110 110" aria-hidden="true"><path d="M55 28C48 18 30 16 20 30 8 47 14 78 32 91c10 7 18 3 23 1 5 2 13 6 23-1 18-13 24-44 12-61C80 16 62 18 55 28Z" fill="#cf554b" stroke="#7c4a3a" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="79" cy="48" rx="7" ry="12" fill="#f0a198" opacity=".75" transform="rotate(-18 79 48)"/><path d="M55 27c2-9 7-15 14-19" fill="none" stroke="#6f4a32" stroke-width="6" stroke-linecap="round"/></svg>Fruit browns nearby</span>
+            <span><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="31" r="20" fill="none" stroke="#2c4257" stroke-width="3.4"/><path d="M28 19v12l9 6" fill="none" stroke="#c0734a" stroke-width="3.4" stroke-linecap="round"/><path d="M22 5h12" stroke="#2c4257" stroke-width="3.4" stroke-linecap="round"/></svg>Fastest wins</span>
+          </div>
+          <div class="lesson" id="lesson21" hidden>Correlation: what sits close together changes together.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard21" hidden href="https://www.instagram.com/reel/DhR6-tJzbNA/" target="_blank" rel="noopener" aria-label="Chapter 21 flat illustration Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter21-qr.jpg" alt="Instagram QR code for the Chapter 21 flat illustration Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 21 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn21" type="button">Start</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner21" hidden>Level 22 unlocked — Calendar Liquidity is open.</div>
+          <div class="panel-secondary" id="panelSecondary21">
+            <button class="secbtn next" id="nextBtn21" type="button" hidden>Next level · 22</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls">
+      <button class="movebtn" id="restart21" type="button" aria-label="Restart Level 21"><small style="display:inline">Restart</small></button>
+      <button class="primarybtn" id="primary21" type="button">Start</button>
+      <button class="movebtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu"><small style="display:inline">Menu</small></button>
+    </div>
+    <p class="hint">Drag each banana up to the plate on the cabinet. Flies mean the fruit is turning — black bananas end the run.</p>
+    <p class="sr" aria-live="polite" id="live21"></p>
+  </section>
+  <section class="screen" id="screen22" aria-label="Level 22, Calendar Liquidity">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 22 · Liquidity</div>
+    </div>
+    <h1>A Calendar with No <span class="accent">White Space</span></h1>
+    <p class="sub">The week is packed solid. Slide meetings around and ease the ad hoc task out on the right.</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Board</div><div class="value"><span id="board22">1</span><small>/3</small></div></div>
+      <div class="stat"><div class="label">Moves</div><div class="value" id="moves22">0</div></div>
+      <div class="stat"><div class="label">Time</div><div class="value" id="time22">0.00<small>s</small></div></div>
+      <div class="stat"><div class="label">Best</div><div class="value" id="best22">—</div></div>
+    </section>
+    <section class="stage22" id="stage22" aria-label="Wall calendar sliding puzzle. Drag each meeting block along its direction to free the ad hoc task block.">
+      <img loading="lazy" decoding="async" class="cal-photo" src="./assets/chapter22-scene.jpg" alt="" aria-hidden="true" />
+      <div class="cal-sheet" aria-hidden="false">
+        <div class="cal-head" aria-hidden="true">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span class="out">out →</span>
+        </div>
+        <div class="cal-grid" id="calGrid">
+          <div class="cal-exit" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="overlay" id="overlay22">
+        <div class="panel" id="panel22">
+          <div class="newbest" id="newBest22" hidden>New best</div>
+          <h2 id="overlayTitle22">Get the ad hoc task out.</h2>
+          <div class="endscore" id="endScore22" hidden><span id="endScoreLabel22">Moves</span> <b id="endMoves22">0</b></div>
+          <p id="overlayText22">Three packed weeks, one after another. Meeting blocks slide only along their own direction — sideways blocks left and right, upright blocks up and down. Drag them out of the way and slide the ad hoc task out on the right. Fewest moves wins; the clock starts on your first slide.</p>
+          <div class="lesson" id="lesson22" hidden>Liquidity: a calendar with no slack cannot absorb a surprise.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard22" hidden href="https://www.instagram.com/reel/DhVQt6EhOUQ/" target="_blank" rel="noopener" aria-label="Chapter 22 flat illustration Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter22-qr.jpg" alt="Instagram QR code for the Chapter 22 flat illustration Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 22 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn22" type="button">Start · Board 1</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner22" hidden>Level 25 unlocked — Winter Always Arrives is open.</div>
+          <div class="panel-secondary" id="panelSecondary22">
+            <button class="secbtn next" id="nextBtn22" type="button" hidden>Next level · 25</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls controls22">
+      <button class="movebtn" id="undo22" type="button" aria-label="Undo last slide"><small>Undo</small></button>
+      <button class="movebtn" id="hint22" type="button" aria-label="Show a hint"><small>Hint</small></button>
+      <button class="movebtn" id="reset22" type="button" aria-label="Reset this board"><small>Reset</small></button>
+      <button class="primarybtn" id="primary22" type="button">Start</button>
+    </div>
+    <p class="hint">Drag a block along its direction. Undo, reset or take a hint whenever the week feels stuck.</p>
+    <p class="sr" aria-live="polite" id="live22"></p>
+  </section>
+  <section class="screen" id="screen49" aria-label="Level 49, Safety Net Bounce">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 49 · Moral hazard</div>
+    </div>
+    <h1 class="h1-mid">When Safety Nets Change <span class="accent">How We Act</span></h1>
+    <p class="sub">Drag back, release, jump the gap. He's clipped to a safety rope — and each round the net grows. Notice what that does to your nerve.</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Round</div><div class="value"><span id="round49">1</span><small>/3</small></div></div>
+      <div class="stat"><div class="label">Attempts</div><div class="value" id="attempts49">3</div></div>
+      <div class="stat"><div class="label">Score</div><div class="value" id="score49">0</div></div>
+      <div class="stat"><div class="label">Best</div><div class="value" id="best49">—</div></div>
+    </section>
+    <section class="stage49" id="stage49" aria-label="Cliff jump. He wears a harness clipped to a safety rope anchored to a post by the jump board. Drag back to aim, release to launch onto the trampoline across the gap. A miss ends dangling on the rope, above the sea.">
+      <svg class="cliff-scene" id="cliffScene" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <filter id="soft49" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="3.2"/>
+          </filter>
+          <filter id="soft49s" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="1.6"/>
+          </filter>
+          <!-- One atmosphere over every layer: warm peach light off
+               the sea at top-right cooling to pale blue below, plus
+               a whisper of painterly grain, so figure, board and
+               backdrop share the same air and texture. -->
+          <linearGradient id="haze49" x1="1" y1="0" x2="0.15" y2="1">
+            <stop offset="0" stop-color="#f6ddba" stop-opacity=".55"/>
+            <stop offset=".45" stop-color="#e9e2cc" stop-opacity=".18"/>
+            <stop offset="1" stop-color="#a9c6d4" stop-opacity=".30"/>
+          </linearGradient>
+          <filter id="grain49" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" result="n"/>
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.40  0 0 0 0 0.34  0 0 0 0.5 0"/>
+          </filter>
+          <!-- Safety-rope body: warm cream catching the sea light,
+               cooling to a honeyed tan where it leaves the post. -->
+          <linearGradient id="ropeGrad49" x1="0" y1="0" x2="1" y2="0.35">
+            <stop offset="0" stop-color="#e6c491"/>
+            <stop offset=".35" stop-color="#f7e8c8"/>
+            <stop offset=".72" stop-color="#efd9ae"/>
+            <stop offset="1" stop-color="#e2bd85"/>
+          </linearGradient>
+          <linearGradient id="metalGrad49" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e8eef0"/>
+            <stop offset=".5" stop-color="#9fb0b8"/>
+            <stop offset="1" stop-color="#6e7f89"/>
+          </linearGradient>
+        </defs>
+        <image href="./assets/chapter49-bg.webp" x="0" y="0" width="400" height="600" preserveAspectRatio="xMidYMid slice"/>
+        <image id="rightCliffImg" href="./assets/chapter49-cliff.webp" x="229" y="200" width="230" height="472"/>
+        <ellipse id="trampShadow" cx="301" cy="352" rx="38" ry="6" fill="#3f5240" opacity=".22" filter="url(#soft49)"/>
+        <image id="trampolineImg" href="./assets/chapter49-trampoline.webp" x="266" y="291" width="70" height="60"/>
+        <ellipse id="matDipShade" cx="301" cy="318" rx="14" ry="4.4" fill="#1d2b33" opacity="0" filter="url(#soft49s)"/>
+        <ellipse id="boardShadow" cx="130" cy="324" rx="54" ry="5.4" fill="#3f5240" opacity=".18" filter="url(#soft49)"/>
+        <image id="boardImg" href="./assets/chapter49-board.webp" x="76" y="250" width="112" height="100"/>
+        <!-- Safety rope: clipped to his harness, anchored to a
+             stout post beside the jump board. It sags when there
+             is slack and pulls taut to catch a miss above the
+             sea — nobody is jumping into the water here. -->
+        <g id="ropeAnchor49">
+          <ellipse cx="66" cy="355" rx="17" ry="4.2" fill="#3f5240" opacity=".20" filter="url(#soft49s)"/>
+          <rect x="60" y="312" width="11.5" height="43" rx="3" fill="#8a6844"/>
+          <rect x="67.5" y="314" width="4" height="39" rx="2" fill="#75552f" opacity=".65"/>
+          <path d="M63.4 316c-.7 8 .6 16-.3 24M65.6 338c-.4 5 .3 9-.2 14" fill="none" stroke="#75552f" stroke-width=".9" stroke-linecap="round" opacity=".45"/>
+          <ellipse cx="65.8" cy="312" rx="8.2" ry="3.6" fill="#a37c52"/>
+          <ellipse cx="63.6" cy="311.2" rx="3.4" ry="1.3" fill="#c39a6b" opacity=".8"/>
+          <!-- The rope itself, wrapped three turns round the post
+               below the ring, flecks matching the line it feeds. -->
+          <path d="M59.3 336.5h13.4M59.3 341.3h13.4M59.3 346.1h13.4" fill="none" stroke="#8a5a33" stroke-width="4.1" stroke-linecap="round" opacity=".5"/>
+          <path d="M59.3 336.5h13.4M59.3 341.3h13.4M59.3 346.1h13.4" fill="none" stroke="url(#ropeGrad49)" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M59.3 336.5h13.4M59.3 341.3h13.4M59.3 346.1h13.4" fill="none" stroke="#c96f3f" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="3.4 3.6" opacity=".9"/>
+          <path d="M59.3 336.5h13.4M59.3 341.3h13.4M59.3 346.1h13.4" fill="none" stroke="#3f7d74" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="3.4 3.6" stroke-dashoffset="3.5" opacity=".85"/>
+          <circle cx="66" cy="320" r="5" fill="none" stroke="url(#metalGrad49)" stroke-width="2.3"/>
+          <path d="M62.6 316.8a5 5 0 0 1 3-1.7" fill="none" stroke="#f4f8f9" stroke-width="1.1" stroke-linecap="round" opacity=".9"/>
+        </g>
+        <!-- Braided climbing rope: a soft cast shadow, a warm
+             edge for definition against sea and grass, the cream
+             body, then two offset strands — rust and teal, the
+             colours of his top and the trampoline — dashed in
+             opposite phase so they read as a woven twist. -->
+        <path id="rope49shadow" d="M66 320 Q104 299 141 250" fill="none" stroke="#2f4038" stroke-width="4.4" stroke-linecap="round" opacity=".16" filter="url(#soft49s)" transform="translate(1.1 1.8)"/>
+        <path id="rope49under" d="M66 320 Q104 299 141 250" fill="none" stroke="#8a5a33" stroke-width="4.5" stroke-linecap="round" opacity=".45"/>
+        <path id="rope49main" d="M66 320 Q104 299 141 250" fill="none" stroke="url(#ropeGrad49)" stroke-width="3.5" stroke-linecap="round"/>
+        <path id="rope49strandA" d="M66 319 Q104 298 141 249" fill="none" stroke="#c96f3f" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5.4 4.1" opacity=".92"/>
+        <path id="rope49strandB" d="M66 321 Q104 300 141 251" fill="none" stroke="#3f7d74" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5.4 4.1" stroke-dashoffset="4.75" opacity=".88"/>
+        <!-- Steel carabiners clipping the rope to the post ring
+             and to his harness; drawRope turns each to lie along
+             the line. -->
+        <g id="ropeClipAnchor49">
+          <ellipse rx="5.4" ry="3.5" fill="#ffffff" fill-opacity=".14" stroke="url(#metalGrad49)" stroke-width="1.9"/>
+          <path d="M-3.6 -2.4L3.8 2.2" stroke="#7d8f99" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="-3.6" cy="-2.4" r="1.15" fill="#5f707b"/>
+          <path d="M-4.4 -1.8a5.4 3.5 0 0 1 3.2-1.6" fill="none" stroke="#f7fbfc" stroke-width="1" stroke-linecap="round" opacity=".95"/>
+        </g>
+        <g id="ropeClipEnd49">
+          <ellipse rx="5.4" ry="3.5" fill="#ffffff" fill-opacity=".14" stroke="url(#metalGrad49)" stroke-width="1.9"/>
+          <path d="M-3.6 -2.4L3.8 2.2" stroke="#7d8f99" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="-3.6" cy="-2.4" r="1.15" fill="#5f707b"/>
+          <path d="M-4.4 -1.8a5.4 3.5 0 0 1 3.2-1.6" fill="none" stroke="#f7fbfc" stroke-width="1" stroke-linecap="round" opacity=".95"/>
+        </g>
+        <ellipse id="jumperShadow" cx="136" cy="290" rx="16" ry="4.4" fill="#332b20" opacity=".50" filter="url(#soft49s)"/>
+        <g id="trajectory" fill="#fff6e0"></g>
+        <!-- Figure sprites carry no outline: the silhouette edge
+             is the clothing colour itself. Colours match the
+             cliff-path reference figure — muted terracotta top,
+             very dark teal-navy trousers, dark brown hair and
+             shoes, soft flat colour shapes with subtle shading —
+             so no extra grade is applied here. -->
+        <g id="jumper">
+          <image id="jumperImg" href="./assets/chapter49-person-idle.webp" x="-15.9" y="-56.7" width="29.5" height="85"/>
+          <!-- Harness: waist belt, leg straps and the back ring
+               the safety rope clips to. Repositioned per pose. -->
+          <g id="harness49">
+            <path id="harnessLegs" d="M-7 -9.8 L-8 -3 M5 -9.8 L6 -3" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linecap="round"/>
+            <rect id="harnessBelt" x="-11.5" y="-15" width="21" height="5.2" rx="2.6" fill="#37474f"/>
+            <rect id="harnessStripe" x="-11.5" y="-13.2" width="21" height="1.6" fill="#d98a4b"/>
+            <line id="harnessStitch" x1="-10" y1="-10.9" x2="8" y2="-10.9" stroke="#f3e3c2" stroke-width=".8" stroke-linecap="round" stroke-dasharray="2.2 1.8" opacity=".85"/>
+            <circle id="harnessRing" cx="-1" cy="-12.4" r="3.1" fill="none" stroke="url(#metalGrad49)" stroke-width="1.7"/>
+          </g>
+        </g>
+        <rect x="0" y="0" width="400" height="600" fill="url(#haze49)" opacity=".16" pointer-events="none"/>
+        <rect x="0" y="0" width="400" height="600" filter="url(#grain49)" opacity=".07" pointer-events="none"/>
+      </svg>
+      <div class="roundnote" id="roundNote49" hidden></div>
+      <div class="powerwrap" id="powerWrap49" hidden>Power<div class="powerbar"><i id="powerFill49"></i></div></div>
+      <div class="overlay" id="overlay49">
+        <div class="panel" id="panel49">
+          <div class="newbest" id="newBest49" hidden>New best score</div>
+          <h2 id="overlayTitle49">Mind the gap.</h2>
+          <div class="endscore" id="endScore49" hidden>Score <b id="endScoreVal49">0</b></div>
+          <p id="overlayText49">Three jumps across the cliff gap, three attempts each — harness on, safety rope clipped to the anchor post, so a miss ends in a dangle, not the sea. Round one: a small net, close by — a cautious hop. Then the trampoline grows, the far side drifts further away, and somehow full power starts to feel reasonable. Drag back to aim; the dotted line shows the arc. Land on the trampoline, near the middle, for the best score.</p>
+          <div class="lesson" id="lesson49" hidden>Moral hazard: the bigger the safety net, the bigger the jump we dare.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard49" hidden href="https://www.instagram.com/reel/Dhmv9a1hARD/" target="_blank" rel="noopener" aria-label="Chapter 49 flat illustration Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter49-qr.jpg" alt="Instagram QR code for the Chapter 49 flat illustration Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 49 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn49" type="button">Start · Round 1</button>
+          </div>
+          <div class="panel-secondary" id="panelSecondary49">
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls">
+      <button class="movebtn" id="restart49" type="button" aria-label="Restart Level 49"><small style="display:inline">Restart</small></button>
+      <button class="primarybtn" id="primary49" type="button">Start</button>
+      <button class="movebtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu"><small style="display:inline">Menu</small></button>
+    </div>
+    <p class="hint">Drag back and release to jump. Arrow keys aim, space launches.</p>
+    <p class="sr" aria-live="polite" id="live49"></p>
+  </section>
+  <section class="screen" id="screen30" aria-label="Level 30, Drifting from Balance">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 30 · Rebalancing</div>
+    </div>
+    <h1>Drifting from <span class="accent">Balance</span></h1>
+    <p class="sub">The mobile has drifted out of balance. Tap a shape to add weight — the heavier side sinks.</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Round</div><div class="value"><span id="round30">1</span><small>/8</small></div></div>
+      <div class="stat"><div class="label">Score</div><div class="value" id="score30">0</div></div>
+      <div class="stat"><div class="label">Taps</div><div class="value" id="taps30">0</div></div>
+      <div class="stat"><div class="label">Best</div><div class="value" id="best30">—</div></div>
+    </section>
+    <section class="stage30" id="stage30" aria-label="A hanging mobile by a tall window, with a terracotta circle, a sage leaf, a mustard moon and a small cream-and-blue ball. Tap a shape to add weight to that side and bring the mobile level.">
+      <svg class="mobile30" id="svg30" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" aria-hidden="false" role="group" aria-label="Tap a shape to add weight">
+        <defs>
+          <linearGradient id="wall30" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e9dec9"/>
+            <stop offset=".55" stop-color="#e0d2b9"/>
+            <stop offset="1" stop-color="#d5c3a5"/>
+          </linearGradient>
+          <linearGradient id="corner30" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#d8c7a9"/>
+            <stop offset="1" stop-color="#cdb894"/>
+          </linearGradient>
+          <linearGradient id="glass30" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#faf2df"/>
+            <stop offset=".6" stop-color="#f3ecd4"/>
+            <stop offset="1" stop-color="#e7e2c6"/>
+          </linearGradient>
+          <radialGradient id="circle30" cx=".36" cy=".32" r=".85">
+            <stop offset="0" stop-color="#d98a63"/>
+            <stop offset=".65" stop-color="#c96f4a"/>
+            <stop offset="1" stop-color="#b95f3d"/>
+          </radialGradient>
+          <linearGradient id="leaf30" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#a8c2ae"/>
+            <stop offset=".6" stop-color="#93b3a0"/>
+            <stop offset="1" stop-color="#7e9f8d"/>
+          </linearGradient>
+          <linearGradient id="moon30" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e3b96e"/>
+            <stop offset=".6" stop-color="#d9a856"/>
+            <stop offset="1" stop-color="#c79343"/>
+          </linearGradient>
+          <radialGradient id="bead30" cx=".38" cy=".3" r=".9">
+            <stop offset="0" stop-color="#f8f0dc"/>
+            <stop offset=".7" stop-color="#e7d8ba"/>
+            <stop offset="1" stop-color="#d3bf9c"/>
+          </radialGradient>
+          <!-- the small ball's one outer circle: the cream and the
+               blue are clipped to it, so they read as a single ball -->
+          <clipPath id="beadClip30"><circle cx="318" cy="308" r="26"/></clipPath>
+          <linearGradient id="pot30" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#6a7465"/>
+            <stop offset=".55" stop-color="#5d6659"/>
+            <stop offset="1" stop-color="#4c554b"/>
+          </linearGradient>
+          <!-- one small oval leaflet, reused all over the plant -->
+          <path id="leaflet30" d="M0 0 Q13 -7 30 -1 Q14 7 0 0 Z"/>
+          <clipPath id="winClip30"><rect x="248" y="26" width="140" height="420"/></clipPath>
+        </defs>
+        <rect x="0" y="0" width="400" height="560" fill="url(#wall30)"/>
+        <!-- ceiling wedge and the corner where the two walls meet,
+             as in the illustration: darker corner band, then the
+             bright window reveal catching the light -->
+        <polygon points="144,0 400,0 400,34 236,58 144,26" fill="#d9c9ab" opacity=".65"/>
+        <rect x="144" y="0" width="58" height="560" fill="url(#corner30)"/>
+        <rect x="144" y="0" width="5" height="560" fill="#bfa87f" opacity=".5"/>
+        <rect x="202" y="34" width="38" height="526" fill="#f0e4cb"/>
+        <polygon points="202,34 240,52 240,560 202,560" fill="#e9dcbf" opacity=".7"/>
+        <!-- sunlight falling in pale diagonals, with the soft
+             shadow stripes the window frame throws across it -->
+        <polygon points="0,302 94,206 94,478 0,560" fill="#f7ecd2" opacity=".62"/>
+        <polygon points="0,392 94,312 94,348 0,436" fill="#dcc9a6" opacity=".45"/>
+        <polygon points="144,428 240,348 240,386 144,472" fill="#e2d0ac" opacity=".5"/>
+        <polygon points="202,300 240,268 240,300 202,336" fill="#dcc9a6" opacity=".4"/>
+        <polygon points="0,512 144,448 240,512 240,560 0,560" fill="#efe0c2" opacity=".32"/>
+        <!-- tall window at right -->
+        <rect x="236" y="14" width="164" height="446" fill="#cdbb98"/>
+        <rect x="242" y="20" width="152" height="434" fill="#e3d5b8"/>
+        <rect x="248" y="26" width="140" height="420" fill="url(#glass30)"/>
+        <g clip-path="url(#winClip30)">
+          <!-- soft trees beyond the glass: scalloped clusters of
+             pale foliage over thin branch silhouettes, denser
+             toward the lower panes as in the illustration -->
+          <g fill="#ccd2ae" opacity=".8">
+            <circle cx="272" cy="318" r="30"/><circle cx="300" cy="296" r="34"/>
+            <circle cx="332" cy="312" r="30"/><circle cx="362" cy="288" r="36"/>
+            <circle cx="386" cy="320" r="28"/><circle cx="382" cy="196" r="30" opacity=".55"/>
+            <circle cx="266" cy="386" r="34"/><circle cx="304" cy="404" r="40"/>
+            <circle cx="348" cy="392" r="38"/><circle cx="384" cy="416" r="34"/>
+          </g>
+          <g fill="#b3bd97" opacity=".75">
+            <circle cx="258" cy="424" r="30"/><circle cx="292" cy="436" r="34"/>
+            <circle cx="336" cy="430" r="36"/><circle cx="376" cy="440" r="30"/>
+            <circle cx="318" cy="356" r="26"/><circle cx="368" cy="348" r="24"/>
+          </g>
+          <g fill="none" stroke="#a3a982" stroke-width="3" stroke-linecap="round" opacity=".75">
+            <path d="M292 446 C290 402 286 366 274 334"/>
+            <path d="M288 392 C276 376 264 368 252 366"/>
+            <path d="M289 366 C300 350 314 342 328 340"/>
+            <path d="M356 446 C358 408 362 378 372 352"/>
+            <path d="M360 398 C350 384 340 378 330 377"/>
+          </g>
+          <polygon points="248,26 330,26 262,446 248,446" fill="#fff8e6" opacity=".32"/>
+        </g>
+        <rect x="248" y="26" width="140" height="420" fill="none" stroke="#bda982" stroke-width="5"/>
+        <line x1="318" y1="26" x2="318" y2="446" stroke="#c3af8a" stroke-width="7"/>
+        <line x1="248" y1="166" x2="388" y2="166" stroke="#c3af8a" stroke-width="7"/>
+        <line x1="248" y1="306" x2="388" y2="306" stroke="#c3af8a" stroke-width="7"/>
+        <!-- windowsill in perspective, sunlit top, shaded front -->
+        <polygon points="222,460 400,460 400,480 206,484" fill="#f0e4c8"/>
+        <polygon points="252,462 400,462 400,470 286,472" fill="#e2d0ac" opacity=".65"/>
+        <polygon points="206,484 400,480 400,496 206,498" fill="#c9b48d"/>
+        <!-- floor -->
+        <rect x="0" y="520" width="400" height="40" fill="#c4ae87" opacity=".5"/>
+        <!-- potted plant, lower left: branching stems with many
+             small oval leaflets, its soft shadow thrown on the
+             sunlit wall behind, as in the illustration -->
+        <g fill="#cdbb9c" opacity=".55">
+            <use href="#leaflet30" transform="translate(60 506) rotate(-94) scale(0.76)"/>
+            <use href="#leaflet30" transform="translate(47 492) rotate(-178) scale(0.68)"/>
+            <use href="#leaflet30" transform="translate(47 492) rotate(-94) scale(0.68)"/>
+            <use href="#leaflet30" transform="translate(34 479) rotate(-178) scale(0.59)"/>
+            <use href="#leaflet30" transform="translate(34 479) rotate(-94) scale(0.59)"/>
+            <use href="#leaflet30" transform="translate(20 466) rotate(-178) scale(0.50)"/>
+            <use href="#leaflet30" transform="translate(20 466) rotate(-94) scale(0.50)"/>
+            <use href="#leaflet30" transform="translate(64 496) rotate(-71) scale(0.76)"/>
+            <use href="#leaflet30" transform="translate(55 474) rotate(-155) scale(0.68)"/>
+            <use href="#leaflet30" transform="translate(55 474) rotate(-71) scale(0.68)"/>
+            <use href="#leaflet30" transform="translate(46 451) rotate(-155) scale(0.59)"/>
+            <use href="#leaflet30" transform="translate(46 451) rotate(-71) scale(0.59)"/>
+            <use href="#leaflet30" transform="translate(36 428) rotate(-155) scale(0.50)"/>
+            <use href="#leaflet30" transform="translate(36 428) rotate(-71) scale(0.50)"/>
+            <use href="#leaflet30" transform="translate(73 491) rotate(-50) scale(0.76)"/>
+            <use href="#leaflet30" transform="translate(72 462) rotate(-134) scale(0.68)"/>
+            <use href="#leaflet30" transform="translate(72 462) rotate(-50) scale(0.68)"/>
+            <use href="#leaflet30" transform="translate(71 434) rotate(-134) scale(0.59)"/>
+            <use href="#leaflet30" transform="translate(71 434) rotate(-50) scale(0.59)"/>
+            <use href="#leaflet30" transform="translate(70 406) rotate(-134) scale(0.50)"/>
+            <use href="#leaflet30" transform="translate(70 406) rotate(-50) scale(0.50)"/>
+        </g>
+        <g id="plant30">
+          <g fill="none" stroke="#5d6d55" stroke-width="2.2" stroke-linecap="round">
+            <path d="M100 505 L46 452"/><path d="M100 505 L62 414"/>
+            <path d="M100 505 L96 392"/><path d="M100 505 L124 406"/>
+            <path d="M100 505 L154 448"/><path d="M100 505 L140 476"/>
+            <path d="M100 505 L38 482"/>
+          </g>
+          <g fill="#67765e">
+            <use href="#leaflet30" transform="translate(86 492) rotate(-94) scale(0.76)"/>
+            <use href="#leaflet30" transform="translate(80 485) rotate(-178) scale(0.72)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(80 485) rotate(-94) scale(0.72)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(73 478) rotate(-178) scale(0.68)"/>
+            <use href="#leaflet30" transform="translate(73 478) rotate(-94) scale(0.68)"/>
+            <use href="#leaflet30" transform="translate(66 472) rotate(-178) scale(0.63)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(66 472) rotate(-94) scale(0.63)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(60 465) rotate(-178) scale(0.59)"/>
+            <use href="#leaflet30" transform="translate(60 465) rotate(-94) scale(0.59)"/>
+            <use href="#leaflet30" transform="translate(53 459) rotate(-178) scale(0.54)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(53 459) rotate(-94) scale(0.54)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(46 452) rotate(-178) scale(0.50)"/>
+            <use href="#leaflet30" transform="translate(46 452) rotate(-94) scale(0.50)"/>
+            <use href="#leaflet30" transform="translate(90 482) rotate(-71) scale(0.76)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(86 471) rotate(-155) scale(0.72)"/>
+            <use href="#leaflet30" transform="translate(86 471) rotate(-71) scale(0.72)"/>
+            <use href="#leaflet30" transform="translate(81 460) rotate(-155) scale(0.68)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(81 460) rotate(-71) scale(0.68)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(76 448) rotate(-155) scale(0.63)"/>
+            <use href="#leaflet30" transform="translate(76 448) rotate(-71) scale(0.63)"/>
+            <use href="#leaflet30" transform="translate(72 437) rotate(-155) scale(0.59)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(72 437) rotate(-71) scale(0.59)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(67 425) rotate(-155) scale(0.54)"/>
+            <use href="#leaflet30" transform="translate(67 425) rotate(-71) scale(0.54)"/>
+            <use href="#leaflet30" transform="translate(62 414) rotate(-155) scale(0.50)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(62 414) rotate(-71) scale(0.50)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(99 477) rotate(-50) scale(0.76)"/>
+            <use href="#leaflet30" transform="translate(98 463) rotate(-134) scale(0.72)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(98 463) rotate(-50) scale(0.72)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(98 448) rotate(-134) scale(0.68)"/>
+            <use href="#leaflet30" transform="translate(98 448) rotate(-50) scale(0.68)"/>
+            <use href="#leaflet30" transform="translate(98 434) rotate(-134) scale(0.63)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(98 434) rotate(-50) scale(0.63)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(97 420) rotate(-134) scale(0.59)"/>
+            <use href="#leaflet30" transform="translate(97 420) rotate(-50) scale(0.59)"/>
+            <use href="#leaflet30" transform="translate(96 406) rotate(-134) scale(0.54)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(96 406) rotate(-50) scale(0.54)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(96 392) rotate(-134) scale(0.50)"/>
+            <use href="#leaflet30" transform="translate(96 392) rotate(-50) scale(0.50)"/>
+            <use href="#leaflet30" transform="translate(106 480) rotate(-34) scale(0.76)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(109 468) rotate(-118) scale(0.72)"/>
+            <use href="#leaflet30" transform="translate(109 468) rotate(-34) scale(0.72)"/>
+            <use href="#leaflet30" transform="translate(112 456) rotate(-118) scale(0.68)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(112 456) rotate(-34) scale(0.68)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(115 443) rotate(-118) scale(0.63)"/>
+            <use href="#leaflet30" transform="translate(115 443) rotate(-34) scale(0.63)"/>
+            <use href="#leaflet30" transform="translate(118 431) rotate(-118) scale(0.59)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(118 431) rotate(-34) scale(0.59)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(121 418) rotate(-118) scale(0.54)"/>
+            <use href="#leaflet30" transform="translate(121 418) rotate(-34) scale(0.54)"/>
+            <use href="#leaflet30" transform="translate(124 406) rotate(-118) scale(0.50)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(124 406) rotate(-34) scale(0.50)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(114 491) rotate(-5) scale(0.76)"/>
+            <use href="#leaflet30" transform="translate(120 484) rotate(-89) scale(0.72)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(120 484) rotate(-5) scale(0.72)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(127 476) rotate(-89) scale(0.68)"/>
+            <use href="#leaflet30" transform="translate(127 476) rotate(-5) scale(0.68)"/>
+            <use href="#leaflet30" transform="translate(134 469) rotate(-89) scale(0.63)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(134 469) rotate(-5) scale(0.63)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(140 462) rotate(-89) scale(0.59)"/>
+            <use href="#leaflet30" transform="translate(140 462) rotate(-5) scale(0.59)"/>
+            <use href="#leaflet30" transform="translate(147 455) rotate(-89) scale(0.54)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(147 455) rotate(-5) scale(0.54)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(154 448) rotate(-89) scale(0.50)"/>
+            <use href="#leaflet30" transform="translate(154 448) rotate(-5) scale(0.50)"/>
+            <use href="#leaflet30" transform="translate(110 498) rotate(6) scale(0.76)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(115 494) rotate(-78) scale(0.72)"/>
+            <use href="#leaflet30" transform="translate(115 494) rotate(6) scale(0.72)"/>
+            <use href="#leaflet30" transform="translate(120 490) rotate(-78) scale(0.68)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(120 490) rotate(6) scale(0.68)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(125 487) rotate(-78) scale(0.63)"/>
+            <use href="#leaflet30" transform="translate(125 487) rotate(6) scale(0.63)"/>
+            <use href="#leaflet30" transform="translate(130 483) rotate(-78) scale(0.59)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(130 483) rotate(6) scale(0.59)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(135 480) rotate(-78) scale(0.54)"/>
+            <use href="#leaflet30" transform="translate(135 480) rotate(6) scale(0.54)"/>
+            <use href="#leaflet30" transform="translate(140 476) rotate(-78) scale(0.50)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(140 476) rotate(6) scale(0.50)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(84 499) rotate(-118) scale(0.76)"/>
+            <use href="#leaflet30" transform="translate(77 496) rotate(-202) scale(0.72)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(77 496) rotate(-118) scale(0.72)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(69 494) rotate(-202) scale(0.68)"/>
+            <use href="#leaflet30" transform="translate(69 494) rotate(-118) scale(0.68)"/>
+            <use href="#leaflet30" transform="translate(61 491) rotate(-202) scale(0.63)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(61 491) rotate(-118) scale(0.63)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(54 488) rotate(-202) scale(0.59)"/>
+            <use href="#leaflet30" transform="translate(54 488) rotate(-118) scale(0.59)"/>
+            <use href="#leaflet30" transform="translate(46 485) rotate(-202) scale(0.54)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(46 485) rotate(-118) scale(0.54)" fill="#7c8c6e"/>
+            <use href="#leaflet30" transform="translate(38 482) rotate(-202) scale(0.50)"/>
+            <use href="#leaflet30" transform="translate(38 482) rotate(-118) scale(0.50)"/>
+          </g>
+          <path d="M56 506 L148 506 L140 560 L64 560 Z" fill="url(#pot30)"/>
+          <path d="M118 506 L148 506 L140 560 L122 560 Z" fill="#46503f" opacity=".45"/>
+          <ellipse cx="102" cy="506" rx="47" ry="7" fill="#4e574c"/>
+          <ellipse cx="102" cy="504" rx="42" ry="5" fill="#3f473d"/>
+        </g>
+        <!-- the mobile: rotates as one around its ceiling pivot -->
+        <g id="mobile30">
+          <line x1="200" y1="-6" x2="200" y2="34" stroke="#6b6259" stroke-width="1.4"/>
+          <path d="M200 34 L92 82 M200 34 L308 82" stroke="#6b6259" stroke-width="1.3" fill="none"/>
+          <circle cx="200" cy="34" r="3" fill="none" stroke="#6b6259" stroke-width="1.4"/>
+          <line x1="64" y1="84" x2="336" y2="84" stroke="#5d564e" stroke-width="3" stroke-linecap="round"/>
+          <!-- delicate arcs, strings and little rings, as in the
+               illustration: each shape hangs from its own fine
+               string, the arcs bow gently upward -->
+          <g stroke="#6b6259" stroke-width="1.2">
+            <line x1="88" y1="88" x2="88" y2="196"/>
+            <line x1="158" y1="88" x2="158" y2="124"/>
+            <line x1="158" y1="130" x2="158" y2="226"/>
+            <line x1="262" y1="88" x2="262" y2="190"/>
+            <line x1="318" y1="88" x2="318" y2="142"/>
+            <line x1="318" y1="148" x2="318" y2="282"/>
+            <line x1="296" y1="152" x2="296" y2="196"/>
+          </g>
+          <path d="M116 134 Q158 118 200 134" fill="none" stroke="#5d564e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M290 152 Q318 140 346 152" fill="none" stroke="#5d564e" stroke-width="2" stroke-linecap="round"/>
+          <!-- the tiny teardrop counterweight beside the bead -->
+          <path d="M296 196 C301 204 301 213 296 217 C291 213 291 204 296 196 Z" fill="#c9b48d"/>
+          <g fill="none" stroke="#6b6259" stroke-width="1.3">
+            <circle cx="88" cy="84" r="3.2"/><circle cx="158" cy="84" r="3.2"/>
+            <circle cx="262" cy="84" r="3.2"/><circle cx="318" cy="84" r="3.2"/>
+            <circle cx="158" cy="127" r="3"/><circle cx="318" cy="145" r="3"/>
+            <circle cx="118" cy="133" r="2.6"/><circle cx="198" cy="133" r="2.6"/>
+            <circle cx="292" cy="151" r="2.6"/><circle cx="344" cy="151" r="2.6"/>
+          </g>
+          <circle cx="64" cy="84" r="2.6" fill="#5d564e"/>
+          <circle cx="336" cy="84" r="2.6" fill="#5d564e"/>
+          <!-- terracotta circle -->
+          <g class="shape30" data-shape="0" tabindex="0" role="button" aria-label="Terracotta circle: tap to add weight to the left">
+            <circle class="halo30" cx="88" cy="238" r="56" fill="none" stroke="#b96f45" stroke-width="3" stroke-dasharray="5 6"/>
+            <g class="shapeInner30">
+              <circle cx="88" cy="238" r="42" fill="url(#circle30)"/>
+              <path d="M118 208 A42 42 0 0 1 118 268 A48 48 0 0 0 118 208 Z" fill="#a8542f" opacity=".55"/>
+              <ellipse cx="71" cy="219" rx="13" ry="7" fill="#e2a078" opacity=".45"/>
+            </g>
+            <g class="pips30"></g>
+          </g>
+          <!-- sage leaf -->
+          <g class="shape30" data-shape="1" tabindex="0" role="button" aria-label="Sage leaf: tap to add weight near the middle left">
+            <circle class="halo30" cx="158" cy="292" r="58" fill="none" stroke="#7d9b84" stroke-width="3" stroke-dasharray="5 6"/>
+            <g class="shapeInner30">
+              <path d="M158 226 C188 260 190 316 158 362 C126 316 128 260 158 226 Z" fill="url(#leaf30)"/>
+              <path d="M158 226 C188 260 190 316 158 362 C176 318 176 262 158 226 Z" fill="#6f8f7c" opacity=".38"/>
+              <path d="M158 238 C154 282 154 322 158 350" fill="none" stroke="#5f7f6c" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <g class="pips30"></g>
+          </g>
+          <!-- mustard moon -->
+          <g class="shape30" data-shape="2" tabindex="0" role="button" aria-label="Mustard moon: tap to add weight to the right">
+            <circle class="halo30" cx="262" cy="246" r="60" fill="none" stroke="#c99a4a" stroke-width="3" stroke-dasharray="5 6"/>
+            <g class="shapeInner30">
+              <!-- crescent opening to the left, tips up and
+                   left, as in the illustration -->
+              <path d="M238 188 C276 196 302 230 300 272 C298 308 272 330 232 332 C262 318 278 292 276 254 C274 220 260 200 238 188 Z" fill="url(#moon30)"/>
+              <path d="M238 188 C260 200 274 220 276 254 C278 292 262 318 232 332 C256 314 268 288 266 252 C264 220 254 202 238 188 Z" fill="#b9853c" opacity=".45"/>
+              <path d="M286 224 C294 244 294 272 284 296" fill="none" stroke="#eec987" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+            </g>
+            <g class="pips30"></g>
+          </g>
+          <!-- small two-tone ball: the cream-white and the blue are
+               one ball, sharing a single circular outline — blue
+               fills the whole ball, the cream circle sits up and to
+               the right inside it, clipped to that same outline, so
+               the blue remains only as the crescent along the lower
+               left, as in the illustration -->
+          <g class="shape30" data-shape="3" tabindex="0" role="button" aria-label="Small cream-and-blue ball: tap to add weight to the far right">
+            <circle class="halo30" cx="318" cy="308" r="40" fill="none" stroke="#7d97ad" stroke-width="3" stroke-dasharray="5 6"/>
+            <g class="shapeInner30">
+              <circle cx="318" cy="308" r="26" fill="#6e8ca3"/>
+              <g clip-path="url(#beadClip30)">
+                <circle cx="326" cy="300" r="24" fill="url(#bead30)"/>
+                <ellipse cx="331" cy="295" rx="6" ry="5" fill="#fffaf0" opacity=".75"/>
+              </g>
+            </g>
+            <g class="pips30"></g>
+          </g>
+        </g>
+      </svg>
+      <div class="roundnote" id="roundNote30" hidden></div>
+      <div class="balancewrap30" aria-hidden="true">Balance
+        <div class="balancetrack30">
+          <div class="balancezone30" id="balanceZone30"></div>
+          <div class="balanceneedle30" id="balanceNeedle30"></div>
+        </div>
+      </div>
+      <div class="overlay" id="overlay30">
+        <div class="panel" id="panel30">
+          <div class="newbest" id="newBest30" hidden>New best score</div>
+          <h2 id="overlayTitle30">Bring it level.</h2>
+          <div class="endscore" id="endScore30" hidden>Score <b id="endScoreVal30">0</b></div>
+          <p id="overlayText30">Eight rounds by the window. The mobile starts tilted — tap a shape to add weight to it, and the heavier side sinks. Shapes far from the middle pull harder than the leaf near the centre. Get the needle into the green and hold it level. Later rounds drift further, and a soft breeze joins in.</p>
+          <div class="lesson" id="lesson30" hidden>Rebalancing: balance is not a state, it is a practice — small adjustments, made gently, again and again.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard30" hidden href="https://www.instagram.com/reel/DhaaQTYhV7S/" target="_blank" rel="noopener" aria-label="Chapter 30 animated Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter30-qr.jpg" alt="Instagram QR code for the Chapter 30 animated Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 30 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn30" type="button">Start · Round 1</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner30" hidden>Level 31 unlocked — Find the Red Cup is open.</div>
+          <div class="panel-secondary">
+            <button class="secbtn next" id="nextBtn30" type="button" hidden>Next level · 31</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls controls30">
+      <button class="movebtn" id="remove30" type="button" aria-label="Toggle remove-weight mode" aria-pressed="false"><small>− Remove</small></button>
+      <button class="primarybtn" id="primary30" type="button">Start</button>
+      <button class="movebtn" id="undo30" type="button" aria-label="Undo last tap"><small>Undo</small></button>
+    </div>
+    <p class="hint">Tap a shape to add weight. Overshot? Use − Remove or Undo. Keys 1–4 work too.</p>
+    <p class="sr" aria-live="polite" id="live30"></p>
+  </section>
+  <section class="screen" id="screen31" aria-label="Level 31, Find the Red Cup">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 31 · Alpha / beta</div>
+    </div>
+    <h1 class="h1-long">Beta to Belong, <span class="accent">Alpha</span> to Be Yourself</h1>
+    <p class="sub">Five grey-blue mugs, one terracotta. Watch the red one — can you still find the Alpha?</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Score</div><div class="value" id="score31">0</div></div>
+      <div class="stat"><div class="label">Streak</div><div class="value" id="streak31">0</div></div>
+      <div class="stat"><div class="label">Lives</div><div class="pips" id="lifePips31" aria-label="3 of 3 lives left"></div></div>
+      <div class="stat"><div class="label">Best</div><div class="value" id="best31">—</div></div>
+    </section>
+    <section class="stage31" id="stage31" aria-label="Kitchen shelf with six mugs. After the shuffle, tap the mug you think is the terracotta one.">
+      <img loading="lazy" decoding="async" class="shelf-photo" src="./assets/chapter31-scene.webp" alt="" aria-hidden="true" />
+      <div class="sun31" aria-hidden="true"></div>
+      <div class="roundnote" id="roundNote31" hidden></div>
+      <div class="overlay" id="overlay31">
+        <div class="panel" id="panel31">
+          <div class="newbest" id="newBest31" hidden>New best score</div>
+          <h2 id="overlayTitle31">Spot the Alpha.</h2>
+          <div class="endscore" id="endScore31" hidden>Score <b id="endScoreVal31">0</b></div>
+          <p id="overlayText31">Ten rounds on the kitchen shelf. Each round the terracotta mug shows itself, turns grey-blue to belong, then the mugs swap places — more swaps, faster every round. Tap the one you tracked. Three lives; streaks earn bonus points.</p>
+          <div class="lesson" id="lesson31" hidden>Beta to belong, alpha to be yourself — the red cup was itself all along.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard31" hidden href="https://www.instagram.com/reel/DheRgcPhp3F/" target="_blank" rel="noopener" aria-label="Chapter 31 animated Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter31-qr.jpg" alt="Instagram QR code for the Chapter 31 animated Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 31 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn31" type="button">Start · Round 1</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner31" hidden>Level 32 unlocked — Not the Loudest Milestone is open.</div>
+          <div class="panel-secondary">
+            <button class="secbtn next" id="nextBtn31" type="button" hidden>Next level · 32</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls">
+      <button class="movebtn" id="restart31" type="button" aria-label="Restart Level 31"><small style="display:inline">Restart</small></button>
+      <button class="primarybtn" id="primary31" type="button">Start</button>
+      <button class="movebtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu"><small style="display:inline">Menu</small></button>
+    </div>
+    <p class="hint">Tap a mug to guess — or press 1–6. P pauses.</p>
+    <p class="sr" aria-live="polite" id="live31"></p>
+  </section>
+  <section class="screen" id="screen5" aria-label="Level 5, Peaks, Valleys and the Way Back">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 5 · Regression to the mean</div>
+    </div>
+    <h1 class="h1-mid">Peaks, Valleys and the <span class="accent">Way Back</span></h1>
+    <p class="sub">Peaks pass. Valleys pass. Thirty seconds on a winding road — keep finding your way back to the middle.</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Time</div><div class="value"><span id="time5">30</span><small>s</small></div><div class="timebar" aria-hidden="true"><i id="timeFill5"></i></div></div>
+      <div class="stat"><div class="label">Score</div><div class="value" id="score5">0</div></div>
+      <div class="stat"><div class="label">On road</div><div class="value"><span id="onRoad5">100</span><small>%</small></div></div>
+      <div class="stat"><div class="label">Steadiness</div><div class="value"><span id="steadiness5">—</span><small>%</small></div></div>
+    </section>
+    <section class="stage5" id="stage5" aria-label="A small car on a winding road through green hills under a low sun. Drag left and right, or use the arrow keys, to steer and stay on the road for thirty seconds.">
+      <canvas class="road5" id="canvas5" aria-hidden="true"></canvas>
+      <div class="roundnote" id="roundNote5" hidden></div>
+      <div class="overlay" id="overlay5">
+        <div class="panel" id="panel5">
+          <div class="newbest" id="newBest5" hidden>New best score</div>
+          <h2 id="overlayTitle5">Peaks and valleys. Neither one lasts.</h2>
+          <div class="endscore" id="endScore5" hidden>Score <b id="endScoreVal5">0</b></div>
+          <p id="overlayText5">Thirty seconds driving a winding mountain road. Drag, hold ◀ ▶, or use the arrow keys to steer. The road bends away, then back — the closer you stay to its middle, your baseline, and the smoother your steering, the more you score. Leave the road and the grass slows you down and costs points.</p>
+          <div class="lesson" id="lesson5" hidden>Regression to the mean: peaks pass, valleys pass. Honour the return to your baseline.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard5" hidden href="https://www.instagram.com/reel/Dhg2O3chIPK/" target="_blank" rel="noopener" aria-label="Chapter 5 animated Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter5-qr.jpg" alt="Instagram QR code for the Chapter 5 animated Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 5 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn5" type="button">Start · 30 seconds</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner5" hidden>Level 9 unlocked — The Shoe Cabinet is open.</div>
+          <div class="panel-secondary">
+            <button class="secbtn next" id="nextBtn5" type="button" hidden>Next level · 9</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls controls5">
+      <button class="movebtn" id="left5" type="button" aria-label="Steer left">◀<small>Left</small></button>
+      <button class="primarybtn" id="primary5" type="button">Start</button>
+      <button class="movebtn" id="right5" type="button" aria-label="Steer right"><small>Right</small>▶</button>
+    </div>
+    <p class="hint">Drag on the hills, hold ◀ ▶, or steer with ← →. P pauses.</p>
+    <p class="sr" aria-live="polite" id="live5"></p>
+  </section>
+  <section class="screen" id="screen9" aria-label="Level 9, The Shoe Cabinet">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 9 · Diversification</div>
+    </div>
+    <h1 class="h1-long">One Statement Pair, or a <span class="accent">Variety Pack?</span></h1>
+    <p class="sub">The leather pair lasts and lasts. The twelve budget pairs get wet — tap a damaged pair to replace it.</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Time</div><div class="value"><span id="time9">45</span><small>s</small></div><div class="timebar" aria-hidden="true"><i id="timeFill9"></i></div></div>
+      <div class="stat"><div class="label">Score</div><div class="value" id="score9">0</div></div>
+      <div class="stat"><div class="label">Replaced</div><div class="value" id="replaced9">0</div></div>
+      <div class="stat"><div class="label">Lives</div><div class="pips lives9" id="lives9" aria-label="3 of 3 lives left"></div></div>
+    </section>
+    <section class="stage9" id="stage9" aria-label="A wooden five-tier shoe rack by the front door. The burgundy statement loafers sit alone on the top shelf; twelve budget pairs fill the four shelves below. Pairs get wet and worn over time — tap a damaged pair to replace it with a new one. If three pairs are damaged at once, you lose a life. Survive forty-five seconds.">
+      <img loading="lazy" decoding="async" class="room9" src="./assets/chapter9-scene.jpg" alt="" aria-hidden="true" />
+      <div class="note9" id="note9">A quiet morning by the door.</div>
+      <div id="rack9" role="group" aria-label="Shoe pairs"></div>
+      <div class="overlay" id="overlay9">
+        <div class="panel" id="panel9">
+          <div class="newbest" id="newBest9" hidden>New best score</div>
+          <h2 id="overlayTitle9">One pair, or many?</h2>
+          <div class="endscore" id="endScore9" hidden>Score <b id="endScoreVal9">0</b></div>
+          <p id="overlayText9">Forty-five seconds of mornings. The burgundy statement pair on top is built to last — it will be the last to wear out. The twelve budget pairs below get wet and damaged one by one: tap a damaged pair to replace it with a fresh one. But if three pairs are soaked at the same time, replace one quickly — or one is ruined and you lose a life.</p>
+          <div class="lesson" id="lesson9" hidden>Diversification: one statement pair is lovely, but a variety pack means one wet pair never ruins the week.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard9" hidden href="https://www.instagram.com/reel/Dg0H_kiTWFX/" target="_blank" rel="noopener" aria-label="Chapter 9 animated Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter9-qr.jpg" alt="Instagram QR code for the Chapter 9 animated Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 9 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn9" type="button">Start · 45 seconds</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner9" hidden>Level 11 unlocked — The First Bite, the Fifth Bite is open.</div>
+          <div class="panel-secondary">
+            <button class="secbtn next" id="nextBtn9" type="button" hidden>Next level · 11</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls controls9">
+      <button class="movebtn" id="restart9" type="button" aria-label="Restart Level 9"><small style="display:inline">Restart</small></button>
+      <button class="primarybtn" id="primary9" type="button">Start</button>
+      <button class="movebtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu"><small style="display:inline">Menu</small></button>
+    </div>
+    <p class="hint">Tap a soaked pair to replace it. Three damaged at once — replace one, quick. P pauses.</p>
+    <p class="sr" aria-live="polite" id="live9"></p>
+  </section>
+  <section class="screen" id="screen11" aria-label="Level 11, The First Bite, the Fifth Bite">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 11 · Diminishing marginal utility</div>
+    </div>
+    <h1>The First Bite, the <span class="accent">Fifth Bite</span></h1>
+    <p class="sub">Tap the ramen, bite after bite. Each bite adds less happiness — fill the bar before it goes cold.</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Time</div><div class="value"><span id="time11">30</span><small>s</small></div><div class="timebar" aria-hidden="true"><i id="timeFill11"></i></div></div>
+      <div class="stat"><div class="label">Happiness</div><div class="value"><span id="happyVal11">0</span><small>%</small></div></div>
+      <div class="stat"><div class="label">Bites</div><div class="value" id="bites11">0</div></div>
+      <div class="stat"><div class="label">Best time</div><div class="value" id="best11" style="font-size:15px;padding-top:3px">—</div></div>
+    </section>
+    <section class="stage11" id="stage11" aria-label="A steaming bowl of ramen on a wooden table by a big window at dusk, a pendant lamp glowing above. Tap the bowl to take a bite: each bite adds less happiness than the one before, and the happiness bar drains faster and faster. Fill the bar within thirty seconds.">
+      <img loading="lazy" decoding="async" class="room11" src="./assets/chapter11-scene.jpg" alt="" aria-hidden="true" />
+      <div class="happy11" id="happyBar11" aria-hidden="true">
+        <div class="hrow"><span>Happiness</span><b id="happyPct11">0%</b></div>
+        <div class="htrack"><i class="hfill" id="happyFill11"></i></div>
+      </div>
+      <div class="note11" id="note11">Dusk, and the first bite is waiting.</div>
+      <svg class="steam11" viewBox="0 0 200 120" aria-hidden="true">
+        <path d="M62 112q-10-22 0-42q10-20 0-42"/>
+        <path d="M100 114q-11-24 0-45q11-21 0-44"/>
+        <path d="M138 112q-10-22 0-42q10-20 0-42"/>
+      </svg>
+      <button class="bowl11" id="bowl11" type="button" aria-label="Take a bite of ramen"></button>
+      <div class="overlay" id="overlay11">
+        <div class="panel" id="panel11">
+          <div class="newbest" id="newBest11" hidden>New best time</div>
+          <h2 id="overlayTitle11">The first bite is the best.</h2>
+          <div class="endscore" id="endScore11" hidden><span id="endScoreLabel11">Full in</span> <b id="endScoreVal11">0</b></div>
+          <p id="overlayText11">Thirty seconds before the bowl goes cold. Tap the ramen to eat: the first bite adds the most happiness, and every bite after adds a little less — while the bar drains faster and faster. Tap faster and faster to fill it.</p>
+          <div class="lesson" id="lesson11" hidden>Diminishing marginal utility: the fifth bite is never the first. Chasing the first bite's happiness takes ever more bites.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard11" hidden href="https://www.instagram.com/reel/DhJxcG4TP6P/" target="_blank" rel="noopener" aria-label="Chapter 11 animated Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter11-qr.jpg" alt="Instagram QR code for the Chapter 11 animated Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 11 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn11" type="button">Start · 30 seconds</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner11" hidden>Level 16 unlocked — Oranges, for Someone Who Eats Apples is open.</div>
+          <div class="panel-secondary">
+            <button class="secbtn next" id="nextBtn11" type="button" hidden>Next level · 16</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls controls11">
+      <button class="movebtn" id="restart11" type="button" aria-label="Restart Level 11"><small style="display:inline">Restart</small></button>
+      <button class="primarybtn" id="primary11" type="button">Start</button>
+      <button class="movebtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu"><small style="display:inline">Menu</small></button>
+    </div>
+    <p class="hint">Tap the bowl — faster and faster. Space takes a bite too. P pauses.</p>
+    <p class="sr" aria-live="polite" id="live11"></p>
+  </section>
+  <section class="screen" id="screen16" aria-label="Level 16, Oranges, for Someone Who Eats Apples">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 16 · FX hedging</div>
+    </div>
+    <h1 class="h1-long">Oranges, for Someone Who <span class="accent">Eats Apples</span></h1>
+    <p class="sub">Drag that many oranges and apples onto the scale to balance it — then the rate moves.</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Time</div><div class="value"><span id="time16">60</span><small>s</small></div><div class="timebar" aria-hidden="true"><i id="timeFill16"></i></div></div>
+      <div class="stat"><div class="label">Balanced</div><div class="value"><span id="balanced16">0</span><small>/6</small></div></div>
+      <div class="stat"><div class="label">Score</div><div class="value" id="score16">0</div></div>
+      <div class="stat"><div class="label">Best</div><div class="value" id="best16">0</div></div>
+    </section>
+    <section class="stage16" id="stage16" aria-label="A market fruit stall with a striped awning, a brass balance scale in the centre, a crate of oranges on the left and a crate of apples on the right. The board shows today's exchange rate: drag that many oranges onto the left pan and that many apples onto the right pan to balance the scale. Tap a fruit to place it, tap a fruit on the pan to take it back. Balance six rates in sixty seconds.">
+      <img loading="lazy" decoding="async" class="room16" src="./assets/chapter16-scene.jpg" alt="" aria-hidden="true" />
+      <div class="board16" id="board16" aria-hidden="true">
+        <div class="bhead">Today's rate</div>
+        <div class="brate"><b id="rateO16">3</b><img loading="lazy" decoding="async" src="./assets/chapter16-orange.webp" alt="" /><span>oranges =</span><b id="rateA16">2</b><img loading="lazy" decoding="async" src="./assets/chapter16-apple.webp" alt="" /><span>apples</span></div>
+      </div>
+      <div class="badge16" id="badgeO16" style="left:37.5%;top:67.5%" aria-hidden="true">0 / 3</div>
+      <div class="badge16" id="badgeA16" style="left:62.5%;top:67.5%" aria-hidden="true">0 / 2</div>
+      <div id="fruitLayer16"></div>
+      <div class="note16" id="note16">The market opens — read the board.</div>
+      <div class="overlay" id="overlay16">
+        <div class="panel" id="panel16">
+          <div class="newbest" id="newBest16" hidden>New best score</div>
+          <h2 id="overlayTitle16">Today's rate is on the board.</h2>
+          <div class="endscore" id="endScore16" hidden><span id="endScoreLabel16">Score</span> <b id="endScoreVal16">0</b></div>
+          <p id="overlayText16">Sixty seconds before the market closes. The board shows the rate — say 3 oranges = 2 apples. Drag 3 oranges onto the left pan and 2 apples onto the right to balance the scale. Then the rate moves. Balance six rates. Tap a fruit to place it; tap one on the pan to take it back.</p>
+          <div class="lesson" id="lesson16" hidden>FX hedging: lock in today's rate, and tomorrow's move cannot hurt you. You hold oranges; you eat apples — the rate between them is the risk.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard16" hidden href="https://www.instagram.com/reel/DhokmiUBZ2K/" target="_blank" rel="noopener" aria-label="Chapter 16 flat illustration Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter16-qr.jpg" alt="Instagram QR code for the Chapter 16 flat illustration Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 16 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn16" type="button">Start · 60 seconds</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner16" hidden>Level 18 unlocked — Catch the Umbrella is open.</div>
+          <div class="panel-secondary">
+            <button class="secbtn next" id="nextBtn16" type="button" hidden>Next level · 18</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls controls16">
+      <button class="movebtn" id="restart16" type="button" aria-label="Restart Level 16"><small style="display:inline">Restart</small></button>
+      <button class="primarybtn" id="primary16" type="button">Start</button>
+      <button class="movebtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu"><small style="display:inline">Menu</small></button>
+    </div>
+    <p class="hint">Drag fruit onto the pans — or tap to place, tap again to take back. P pauses.</p>
+    <p class="sr" aria-live="polite" id="live16"></p>
+  </section>
+  <section class="screen" id="screen25" aria-label="Level 25, Winter Always Arrives">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 25 · Stress testing</div>
+    </div>
+    <h1>Winter Always <span class="accent">Arrives</span></h1>
+    <p class="sub">45 seconds · tap to throw snowballs · hit the snowman 10 times</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Winter</div><div class="value"><span id="time25">45</span><small>s left</small></div></div>
+      <div class="stat"><div class="label">Hits</div><div class="value"><span id="hits25">0</span><small>/10</small></div></div>
+      <div class="stat"><div class="label">Score</div><div class="value" id="score25">0</div></div>
+      <div class="stat"><div class="label">Best</div><div class="value" id="best25">—</div></div>
+    </section>
+    <section class="stage25" id="stage25" aria-label="A snow-covered cabin under a grey winter sky, snow falling, smoke curling from the chimney. A snowman in a teal beanie and a rust scarf waddles back and forth across the snowfield in front of the cabin. Tap anywhere to throw a snowball at that spot — lead him a little, because the snowball takes a moment to arrive. A hit scores 100 points, a head hit 150. As the forty-five seconds pass the snow thickens and he moves faster and darts about. Hit him ten times before winter is fully here to finish.">
+      <img loading="lazy" decoding="async" class="scene25" id="scene25" src="./assets/chapter25-scene.jpg" alt="" aria-hidden="true" />
+      <canvas class="fx25" id="fx25" aria-hidden="true"></canvas>
+      <div class="note25" id="note25" hidden></div>
+      <div class="winterbar25" aria-hidden="true">
+        <span class="w-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg>Winter</span>
+        <span class="w-track"><span class="w-fill" id="winterFill25" style="display:block"></span></span>
+        <span class="w-val" id="winterVal25">First snow</span>
+      </div>
+      <div class="overlay" id="overlay25">
+        <div class="panel" id="panel25">
+          <div class="newbest" id="newBest25" hidden>New best score</div>
+          <h2 id="overlayTitle25">Winter always arrives.</h2>
+          <div class="endscore" id="endScore25" hidden>Score <b id="endScoreVal25">0</b></div>
+          <p id="overlayText25">Tap to throw a snowball — lead him a little, it takes a moment to land. Hit: +100. Head hit: +150. Ten hits in forty-five seconds, while the snow thickens and he speeds up.</p>
+          <div class="lesson" id="lesson25" hidden>Stress testing: you do not prepare for winter by hoping it stays mild. You ask what breaks when the snow thickens — and you find out before the real storm does.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard25" hidden href="https://www.instagram.com/reel/DhjbFMKhjNg/" target="_blank" rel="noopener" aria-label="Chapter 25 animated Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter25-qr.jpg" alt="Instagram QR code for the Chapter 25 animated Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 25 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn25" type="button">First snowball</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner25" hidden>Level 28 unlocked — Host Like a Bank is open.</div>
+          <div class="panel-secondary">
+            <button class="secbtn next" id="nextBtn25" type="button" hidden>Next level · 28</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls controls25">
+      <button class="movebtn" id="restart25" type="button" aria-label="Restart Level 25"><small style="display:inline">Restart</small></button>
+      <button class="primarybtn" id="primary25" type="button">Start</button>
+      <button class="movebtn" id="pause25" type="button" aria-label="Pause Level 25"><small style="display:inline">Pause</small></button>
+    </div>
+    <p class="hint">Tap to throw · arrow keys aim, Space throws · P pause</p>
+    <p class="sr" aria-live="polite" id="live25"></p>
+  </section>
+  <section class="screen" id="screen28" aria-label="Level 28, Host Like a Bank">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 28 · ALM</div>
+    </div>
+    <h1>Host Like a <span class="accent">Bank</span></h1>
+    <p class="sub">8 guests · 5 burners · 60 seconds</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Time</div><div class="value"><span id="time28">60</span><small>s</small></div><div class="timebar" aria-hidden="true"><i id="timeFill28"></i></div></div>
+      <div class="stat"><div class="label">Served</div><div class="value"><span id="served28">0</span><small>/8</small></div></div>
+      <div class="stat"><div class="label">Score</div><div class="value" id="score28">0</div></div>
+      <div class="stat"><div class="label">Best</div><div class="value" id="best28">0</div></div>
+    </section>
+    <section class="stage28" id="stage28" aria-label="Dinner table at dusk. Guest orders along the top are display only. Five burner icons and three large food buttons along the bottom: tap a food to cook it on a free burner; tap the same food again to cook another portion on another burner at the same time. Orders do not have to be served in order: when a portion finishes cooking it serves itself to any open order for that food and scores at once, even if an earlier order is still not cooked. A portion that finishes with no matching open order is marked with a red cross on its burner and loses 50 points. You have 60 seconds, and if a penalty takes your score below zero the game ends at once. Serve at least five of eight guests before time runs out.">
+      <img loading="lazy" decoding="async" class="room28" src="./assets/chapter28-scene.jpg" alt="" aria-hidden="true" />
+      <div class="tickets28" id="tickets28"></div>
+      <div class="note28" id="note28">Table set</div>
+      <div class="cookbar28">
+        <div class="burners28" aria-hidden="true">
+          <div class="burner28" id="burner28-0"></div>
+          <div class="burner28" id="burner28-1"></div>
+          <div class="burner28" id="burner28-2"></div>
+          <div class="burner28" id="burner28-3"></div>
+          <div class="burner28" id="burner28-4"></div>
+        </div>
+        <div class="foods28">
+          <button class="foodbtn28 none" type="button" data-dish="soup" aria-label="Cook soup"><span class="f-go" aria-hidden="true">&#9654;</span><span class="f-count" aria-hidden="true" hidden>0</span><span class="f-food" aria-hidden="true"></span><span class="f-sec" aria-hidden="true"></span></button>
+          <button class="foodbtn28 none" type="button" data-dish="roast" aria-label="Cook roast"><span class="f-go" aria-hidden="true">&#9654;</span><span class="f-count" aria-hidden="true" hidden>0</span><span class="f-food" aria-hidden="true"></span><span class="f-sec" aria-hidden="true"></span></button>
+          <button class="foodbtn28 none" type="button" data-dish="stew" aria-label="Cook stew"><span class="f-go" aria-hidden="true">&#9654;</span><span class="f-count" aria-hidden="true" hidden>0</span><span class="f-food" aria-hidden="true"></span><span class="f-sec" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="overlay" id="overlay28">
+        <div class="panel" id="panel28">
+          <div class="newbest" id="newBest28" hidden>New best score</div>
+          <h2 id="overlayTitle28">Any order, any time.</h2>
+          <div class="endscore" id="endScore28" hidden><span id="endScoreLabel28">Score</span> <b id="endScoreVal28">0</b></div>
+          <div class="dishkey28" id="dishKey28" aria-hidden="true"></div>
+          <p id="overlayText28">60 seconds · tap food ▶ · ✓ any order · no order ✕ −50 · score below 0 = game over · serve 5/8</p>
+          <div class="lesson" id="lesson28" hidden>ALM: match what matures to what's due — not early, not late.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard28" hidden href="https://www.instagram.com/reel/Dg1eIdCTIn6/" target="_blank" rel="noopener" aria-label="Chapter 28 animated Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter28-qr.jpg" alt="Instagram QR code for the Chapter 28 animated Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 28 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn28" type="button">Start · 60 seconds</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner28" hidden>Level 30 unlocked — Drifting from Balance is open.</div>
+          <div class="panel-secondary">
+            <button class="secbtn next" id="nextBtn28" type="button" hidden>Next level · 30</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls controls28">
+      <button class="movebtn" id="restart28" type="button" aria-label="Restart Level 28"><small style="display:inline">Restart</small></button>
+      <button class="primarybtn" id="primary28" type="button">Start</button>
+      <button class="movebtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu"><small style="display:inline">Menu</small></button>
+    </div>
+    <p class="hint">Tap food below · P pause</p>
+    <p class="sr" aria-live="polite" id="live28"></p>
+  </section>
+  <section class="screen" id="screen32" aria-label="Level 32, Not the Loudest Milestone">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 32 · Sharpe ratio</div>
+    </div>
+    <h1>Not the <span class="accent">Loudest Milestone</span></h1>
+    <p class="sub">30 seconds of fireworks · shield the flame · keep it steady</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Fireworks</div><div class="value"><span id="time32">30</span><small>s left</small></div></div>
+      <div class="stat"><div class="label">Flame</div><div class="value"><span id="flame32">100</span><small>%</small></div></div>
+      <div class="stat"><div class="label">Score</div><div class="value" id="score32">0</div></div>
+      <div class="stat"><div class="label">Best</div><div class="value" id="best32">—</div></div>
+    </section>
+    <section class="stage32" id="stage32" aria-label="A lit candle on a windowsill at night, fireworks bursting over the rooftops outside the window. Gusts of wind sweep in from the left or the right — a note warns you which way. Press and hold, or drag, on the windward side of the flame to cup your hand around it and shield it. Touch the flame itself, even with a fingertip, and your hand recoils, burnt — too hot — shielding nothing until you move clear. An unshielded gust bends the flame and drains it; between gusts it steadies and recovers. If the flame reaches zero it goes out — game over. Keep it lit until the fireworks end, thirty seconds.">
+      <img loading="lazy" decoding="async" class="scene32" id="scene32" src="./assets/chapter32-scene.jpg" alt="" aria-hidden="true" />
+      <canvas class="fx32" id="fx32" aria-hidden="true"></canvas>
+      <div class="note32" id="note32" hidden></div>
+      <div class="flamebar32" aria-hidden="true">
+        <span class="f-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.8 2.6 4.5 4.8 4.5 8.2a4.5 4.5 0 0 1-9 0C7.5 7.8 10.2 5.6 12 3Z"/><path d="M12 21a2.6 2.6 0 0 1-2.6-2.6c0-1.7 1.4-2.7 2.6-4.4 1.2 1.7 2.6 2.7 2.6 4.4A2.6 2.6 0 0 1 12 21Z"/></svg>Flame</span>
+        <span class="f-track"><span class="f-fill" id="flameFill32" style="display:block"></span></span>
+        <span class="f-val" id="flameVal32">100%</span>
+      </div>
+      <div class="overlay" id="overlay32">
+        <div class="panel" id="panel32">
+          <div class="newbest" id="newBest32" hidden>New best score</div>
+          <h2 id="overlayTitle32">Keep the small flame.</h2>
+          <div class="endscore" id="endScore32" hidden>Score <b id="endScoreVal32">0</b></div>
+          <p id="overlayText32">Wind gusts sweep in from the left or right. Hold or drag beside the flame on that side to shield it — not on it, fingertips included, or you'll get burnt. Survive the fireworks — thirty seconds.</p>
+          <div class="lesson" id="lesson32" hidden>Sharpe ratio: what matters is not how loud the milestone is, but how much return you keep for each unit of wobble. A small flame, held steady, beats a bright one blown out.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard32" hidden href="https://www.instagram.com/reel/DhktgEZh2IE/" target="_blank" rel="noopener" aria-label="Chapter 32 animated Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter32-qr.jpg" alt="Instagram QR code for the Chapter 32 animated Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 32 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn32" type="button">Light the candle</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner32" hidden>Level 37 unlocked — Guessing What They Need is open.</div>
+          <div class="panel-secondary">
+            <button class="secbtn next" id="nextBtn32" type="button" hidden>Next level · 37</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls controls32">
+      <button class="movebtn" id="restart32" type="button" aria-label="Restart Level 32"><small style="display:inline">Restart</small></button>
+      <button class="primarybtn" id="primary32" type="button">Start</button>
+      <button class="movebtn" id="pause32" type="button" aria-label="Pause Level 32"><small style="display:inline">Pause</small></button>
+    </div>
+    <p class="hint">Hold beside the flame — fingertips on it burn too · ← → shield · P pause</p>
+    <p class="sr" aria-live="polite" id="live32"></p>
+  </section>
+  <section class="screen" id="screen37" aria-label="Level 37, Guessing What They Need">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 37 · Basis risk</div>
+    </div>
+    <h1>Guessing What <span class="accent">They Need</span></h1>
+    <p class="sub">10 rounds · read the bubble · guess right for hearts</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Round</div><div class="value"><span id="round37">–</span><small>/10</small></div></div>
+      <div class="stat"><div class="label">Hearts</div><div class="value" id="hearts37">0</div></div>
+      <div class="stat"><div class="label">Score</div><div class="value" id="score37">0</div></div>
+      <div class="stat"><div class="label">Best</div><div class="value" id="best37">—</div></div>
+    </section>
+    <section class="stage37" id="stage37" aria-label="A tabby cat curled in a cardboard box beside a wrapped gift. Each round a thought bubble over the cat shows what she is dreaming of: herself blissful means pet her, a bowl of fish means feed her, the gift means open it. Tap one of the three large buttons along the bottom to guess. A right guess earns hearts and 100 points; a wrong guess loses 50 points and shows what she wanted. Ten rounds.">
+      <img loading="lazy" decoding="async" class="room37" src="./assets/chapter37-scene.jpg" alt="" aria-hidden="true" />
+      <div class="note37" id="note37" hidden></div>
+      <div class="bubble37" id="bubble37" hidden aria-hidden="true"></div>
+      <div class="cue37" id="cuePet37" aria-hidden="true"></div>
+      <div class="cue37" id="cueFeed37" aria-hidden="true"></div>
+      <div class="cue37" id="cueGift37" aria-hidden="true"></div>
+      <div class="hearts37" id="heartsLayer37" aria-hidden="true"></div>
+      <div class="actions37">
+        <button class="actbtn37" type="button" data-want="pet" aria-label="Guess: pet the cat"><span class="a-icon" aria-hidden="true"></span><span class="a-label">Pet</span></button>
+        <button class="actbtn37" type="button" data-want="feed" aria-label="Guess: feed the cat"><span class="a-icon" aria-hidden="true"></span><span class="a-label">Feed</span></button>
+        <button class="actbtn37" type="button" data-want="gift" aria-label="Guess: open the gift"><span class="a-icon" aria-hidden="true"></span><span class="a-label">Gift</span></button>
+      </div>
+      <div class="overlay" id="overlay37">
+        <div class="panel" id="panel37">
+          <div class="newbest" id="newBest37" hidden>New best score</div>
+          <h2 id="overlayTitle37">What does she want?</h2>
+          <div class="endscore" id="endScore37" hidden>Score <b id="endScoreVal37">0</b></div>
+          <p id="overlayText37">Read the thought bubble, then tap Pet, Feed or Gift. Right: hearts, +100. Wrong: −50.</p>
+          <div class="lesson" id="lesson37" hidden>Basis risk: a hint can point close to what someone needs — but close is not the same thing.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard37" hidden href="https://www.instagram.com/reel/DhZH6iDBupQ/" target="_blank" rel="noopener" aria-label="Chapter 37 animated Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter37-qr.jpg" alt="Instagram QR code for the Chapter 37 animated Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 37 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn37" type="button">Start · Round 1</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner37" hidden>Level 38 unlocked — Speedometer and Dashboard Lights is open.</div>
+          <div class="panel-secondary">
+            <button class="secbtn next" id="nextBtn37" type="button" hidden>Next level · 38</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls controls37">
+      <button class="movebtn" id="restart37" type="button" aria-label="Restart Level 37"><small style="display:inline">Restart</small></button>
+      <button class="primarybtn" id="primary37" type="button">Start</button>
+      <button class="movebtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu"><small style="display:inline">Menu</small></button>
+    </div>
+    <p class="hint">Tap Pet, Feed or Gift — or press 1, 2, 3.</p>
+    <p class="sr" aria-live="polite" id="live37"></p>
+  </section>
+  <section class="screen" id="screen38" aria-label="Level 38, Speedometer and Dashboard Lights">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 38 · KPIs / KRIs</div>
+    </div>
+    <h1 class="h1-long">Speedometer and <span class="accent">Dashboard Lights</span></h1>
+    <p class="sub">Drive 60 km · watch the dashboard lights · stop before it breaks</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Distance</div><div class="value"><span id="dist38">0</span><small> / 60 km</small></div></div>
+      <div class="stat"><div class="label">Time</div><div class="value" id="time38">0:00</div></div>
+      <div class="stat"><div class="label">Score</div><div class="value" id="score38">0</div></div>
+      <div class="stat"><div class="label">Best</div><div class="value" id="best38">—</div></div>
+    </section>
+    <section class="stage38" id="stage38" aria-label="Driving at dusk, seen from the driver's seat: a quiet road ahead through the windscreen, the speedometer and a small amber dashboard light below. The car drives itself; hold the Drive button to go faster. The fuel gauge falls as you drive and the car wears down over bumps. When the fuel light flashes, tap Petrol Station to pull in and refuel. When the breakdown light flashes, tap Repair Shop to pull in and have the car fixed. Ignore a flashing light for too long and the tank runs dry or the car breaks down and stops — game over. Reach sixty kilometres to finish.">
+      <img loading="lazy" decoding="async" class="scene38" id="scene38" src="./assets/chapter38-scene.jpg" alt="" aria-hidden="true" />
+      <canvas class="road38" id="road38" aria-hidden="true"></canvas>
+      <div class="note38" id="note38" hidden></div>
+      <div class="cluster38" aria-hidden="true">
+        <div class="gauge38">
+          <div class="g-head"><span class="lamp38 fuel" id="fuelLamp38"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M3.5 21h13"/><path d="M7.5 7.5h5v4h-5z"/><path d="M15 10l2.6 2.6a2 2 0 0 1 .6 1.4v3.5a1.8 1.8 0 0 0 3.6 0V9.8a2 2 0 0 0-.6-1.4L19 6"/></svg></span>Fuel</div>
+          <div class="g-track"><div class="g-fill" id="fuelFill38"></div></div>
+        </div>
+        <div class="speed38"><b id="speed38">0</b><span>km/h</span></div>
+        <div class="gauge38 cond">
+          <div class="g-head"><span class="lamp38 cond" id="condLamp38"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.3 6.7a5.2 5.2 0 0 1-6.9 4.9L6 19a2.1 2.1 0 0 1-3-3l7.4-7.4A5.2 5.2 0 0 1 15.3 1.7l-2.8 2.8 2.4 2.4 2.8-2.8a5.2 5.2 0 0 1 2.6 2.6Z"/></svg></span>Condition</div>
+          <div class="g-track"><div class="g-fill" id="condFill38"></div></div>
+        </div>
+      </div>
+      <div class="actions38">
+        <button class="actbtn38" id="petrolBtn38" type="button" aria-label="Pull in at a petrol station to refuel"><span class="a-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M3.5 21h13"/><path d="M7.5 7.5h5v4h-5z"/><path d="M15 10l2.6 2.6a2 2 0 0 1 .6 1.4v3.5a1.8 1.8 0 0 0 3.6 0V9.8a2 2 0 0 0-.6-1.4L19 6"/></svg></span><span class="a-label">Petrol Station</span></button>
+        <button class="actbtn38" id="driveBtn38" type="button" aria-label="Drive faster — press and hold"><span class="a-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M3.4 10.5h6M14.6 10.5h6M12 14.6V21"/></svg></span><span class="a-label">Hold to Drive</span></button>
+        <button class="actbtn38" id="repairBtn38" type="button" aria-label="Pull in at a repair shop to fix the car"><span class="a-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.3 6.7a5.2 5.2 0 0 1-6.9 4.9L6 19a2.1 2.1 0 0 1-3-3l7.4-7.4A5.2 5.2 0 0 1 15.3 1.7l-2.8 2.8 2.4 2.4 2.8-2.8a5.2 5.2 0 0 1 2.6 2.6Z"/></svg></span><span class="a-label">Repair Shop</span></button>
+      </div>
+      <div class="overlay" id="overlay38">
+        <div class="panel" id="panel38">
+          <div class="newbest" id="newBest38" hidden>New best score</div>
+          <h2 id="overlayTitle38">Watch the lights.</h2>
+          <div class="endscore" id="endScore38" hidden>Score <b id="endScoreVal38">0</b></div>
+          <p id="overlayText38">Hold Drive to speed up. Fuel light flashing? Pull in for petrol. Breakdown light flashing? Pull in for repairs. Ignore them, and the car stops.</p>
+          <div class="lesson" id="lesson38" hidden>KPIs / KRIs: the speedometer tells you how fast you are going; the dashboard lights warn you before you break down. A warning only helps if you act on it.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard38" hidden href="https://www.instagram.com/reel/Dhp3EoGBo2T/" target="_blank" rel="noopener" aria-label="Chapter 38 flat illustration Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter38-qr.jpg" alt="Instagram QR code for the Chapter 38 flat illustration Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 38 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn38" type="button">Start driving</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner38" hidden>Level 43 unlocked — Before Ruin, a Quiet Downgrade is open.</div>
+          <div class="panel-secondary">
+            <button class="secbtn next" id="nextBtn38" type="button" hidden>Next level · 43</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls controls38">
+      <button class="movebtn" id="restart38" type="button" aria-label="Restart Level 38"><small style="display:inline">Restart</small></button>
+      <button class="primarybtn" id="primary38" type="button">Start</button>
+      <button class="movebtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu"><small style="display:inline">Menu</small></button>
+    </div>
+    <p class="hint">Hold Drive or Space · 1 petrol · 2 repair · P pause</p>
+    <p class="sr" aria-live="polite" id="live38"></p>
+  </section>
+  <section class="screen" id="screen43" aria-label="Level 43, Before Ruin, a Quiet Downgrade">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 43 · Credit downgrade</div>
+    </div>
+    <h1>Before Ruin, a <span class="accent">Quiet Downgrade</span></h1>
+    <p class="sub">Send cars across the bridge · watch it crack · leave before it breaks</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Crossed</div><div class="value" id="crossed43">0</div></div>
+      <div class="stat"><div class="label">Rating</div><div class="value" id="ratingHud43">AAA</div></div>
+      <div class="stat"><div class="label">At risk</div><div class="value" id="score43">0</div></div>
+      <div class="stat"><div class="label">Best banked</div><div class="value" id="best43">—</div></div>
+    </section>
+    <section class="stage43" id="stage43" aria-label="A wooden bridge over a quiet stream, cars queueing on the near bank. Each tap sends one car across. Every crossing cracks the planks a little more and quietly downgrades the bridge, from AAA down through BBB to CCC and below — and one crossing, sooner or later, breaks it. Points pile up with each car across, worth more each time, but they are only yours if you leave and bank them. If the bridge breaks, the car falls in the stream, the points are lost — game over. Leave in time.">
+      <img loading="lazy" decoding="async" class="scene43" id="scene43" src="./assets/chapter43-scene.jpg" alt="" aria-hidden="true" />
+      <canvas class="fx43" id="fx43" aria-hidden="true"></canvas>
+      <div class="rating43" id="rating43" aria-hidden="true">
+        <span class="r-label">Bridge rating</span>
+        <span class="r-val" id="ratingVal43">AAA</span>
+      </div>
+      <div class="note43" id="note43" hidden></div>
+      <div class="actions43">
+        <button class="actbtn43" id="sendBtn43" type="button" aria-label="Send one car across the bridge"><span class="a-label">Send a car across</span><span class="a-sub" id="sendSub43">next crossing +100</span></button>
+        <button class="actbtn43" id="leaveBtn43" type="button" aria-label="Leave now and bank the score"><span class="a-label">Leave</span><span class="a-sub" id="leaveSub43">bank 0 points</span></button>
+      </div>
+      <div class="overlay" id="overlay43">
+        <div class="panel" id="panel43">
+          <div class="newbest" id="newBest43" hidden>New best score</div>
+          <h2 id="overlayTitle43">The bridge looks fine.</h2>
+          <div class="endscore" id="endScore43" hidden>Score <b id="endScoreVal43">0</b></div>
+          <p id="overlayText43">Each tap sends one car across, for more points every time. But every crossing cracks the planks and downgrades the bridge — and one day it breaks. Leave and bank your points before that day.</p>
+          <div class="lesson" id="lesson43" hidden>Credit downgrade: ruin rarely arrives unannounced. The rating slips quietly, crack by crack — AAA, BBB, CCC — and the time to leave is while leaving is still a choice.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard43" hidden href="https://www.instagram.com/reel/DhxlaqzBo2z/" target="_blank" rel="noopener" aria-label="Chapter 43 flat illustration Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter43-qr.jpg" alt="Instagram QR code for the Chapter 43 flat illustration Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 43 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn43" type="button">Start crossing</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner43" hidden>Level 46 unlocked — Thousands of Possible Paths is open.</div>
+          <div class="panel-secondary">
+            <button class="secbtn next" id="nextBtn43" type="button" hidden>Next level · 46</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls controls43">
+      <button class="movebtn" id="restart43" type="button" aria-label="Restart Level 43"><small style="display:inline">Restart</small></button>
+      <button class="primarybtn" id="primary43" type="button">Start</button>
+      <button class="movebtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu"><small style="display:inline">Menu</small></button>
+    </div>
+    <p class="hint">Space send a car across · L leave and bank</p>
+    <p class="sr" aria-live="polite" id="live43"></p>
+  </section>
+  <section class="screen" id="screen46" aria-label="Level 46, Thousands of Possible Paths">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 46 · Monte Carlo</div>
+    </div>
+    <h1>Thousands of <span class="accent">Possible Paths</span></h1>
+    <p class="sub">10 boats · guess the exit · watch the pattern form</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Round</div><div class="value"><span id="round46">–</span><small>/10</small></div></div>
+      <div class="stat"><div class="label">Correct</div><div class="value" id="correct46">0</div></div>
+      <div class="stat"><div class="label">Streak</div><div class="value" id="streak46">0</div></div>
+      <div class="stat"><div class="label">Score</div><div class="value" id="score46">0</div></div>
+    </section>
+    <section class="stage46" id="stage46" aria-label="A wide river splitting into branching channels between soft green islands, flowing toward a calm sea at the top. A small wooden boat waits in the main channel at the bottom. Each round, tap Left, Centre or Right on the sea to guess which exit the boat will reach, then watch it follow the winding channels, forking this way and that, bow turning with each bend and a wake rippling behind it. A right guess scores 100 points, a wrong guess loses 50. Ten rounds; the little boats tallied under each exit show where the boats have ended up so far.">
+      <div class="world46" id="world46">
+        <img loading="lazy" decoding="async" class="delta46" src="./assets/chapter46-scene.jpg" alt="" aria-hidden="true" />
+        <div class="note46" id="note46" hidden></div>
+        <button class="exit46" type="button" data-exit="left" style="left:30%;top:20.5%" aria-label="Guess: the boat ends at the left exit"><span class="e-label">Left</span><span class="e-tally" data-tally></span></button>
+        <button class="exit46" type="button" data-exit="centre" style="left:52%;top:20.5%" aria-label="Guess: the boat ends at the centre exit"><span class="e-label">Centre</span><span class="e-tally" data-tally></span></button>
+        <button class="exit46" type="button" data-exit="right" style="left:74%;top:20.5%" aria-label="Guess: the boat ends at the right exit"><span class="e-label">Right</span><span class="e-tally" data-tally></span></button>
+        <div class="boat46" id="boat46" hidden aria-hidden="true"></div>
+      </div>
+      <div class="overlay" id="overlay46">
+        <div class="panel" id="panel46">
+          <h2 id="overlayTitle46">Where will it end?</h2>
+          <div class="endscore" id="endScore46" hidden>Score <b id="endScoreVal46">0</b></div>
+          <p id="overlayText46">Tap Left, Centre or Right, then watch the boat follow the river to the sea. Right: +100. Wrong: −50.</p>
+          <div class="lesson" id="lesson46" hidden>Monte Carlo: one path is anyone's guess — run it a thousand times, and the pattern of endings is the answer.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard46" hidden href="https://www.instagram.com/reel/Dhl_2D0BVni/" target="_blank" rel="noopener" aria-label="Chapter 46 flat illustration Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter46-qr.jpg" alt="Instagram QR code for the Chapter 46 flat illustration Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 46 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn46" type="button">Start · Round 1</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner46" hidden>Level 49 unlocked — Safety Net Bounce is open.</div>
+          <div class="panel-secondary">
+            <button class="secbtn next" id="nextBtn46" type="button" hidden>Next level · 49</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls controls46">
+      <button class="movebtn" id="restart46" type="button" aria-label="Restart Level 46"><small style="display:inline">Restart</small></button>
+      <button class="primarybtn" id="primary46" type="button">Start</button>
+      <button class="movebtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu"><small style="display:inline">Menu</small></button>
+    </div>
+    <p class="hint">Tap an exit on the sea — or press 1, 2, 3.</p>
+    <p class="sr" aria-live="polite" id="live46"></p>
+  </section>
+  <section class="screen" id="screen3" aria-label="Level 3, A Hundred Dollars Today">
+    <div class="brandrow">
+      <button class="menubtn" type="button" data-menu aria-label="Back to the Small Things Arcade menu">← Menu</button>
+      <div class="chip">Level 3 · Time value</div>
+    </div>
+    <h1>A Hundred Dollars <span class="accent">Today</span></h1>
+    <p class="sub">Water a little, often · grow it to a flower</p>
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><div class="label">Growth</div><div class="value"><span id="growth3">0</span><small>%</small></div></div>
+      <div class="stat"><div class="label">Health</div><div class="value" id="health3">100</div></div>
+      <div class="stat"><div class="label">Score</div><div class="value" id="score3">0</div></div>
+      <div class="stat"><div class="label">Best</div><div class="value" id="best3">—</div></div>
+    </section>
+    <section class="stage3" id="stage3" aria-label="A seedling in a terracotta pot on a sunny windowsill, jug beside it. The soil slowly dries in the sun. Press and hold the large Water button to pour. Keep the moisture needle in the green band and the plant grows and scores; too much water drowns it and too little dries it out — either way its health falls, and at zero it dies. Grow it to one hundred percent to bloom.">
+      <img loading="lazy" decoding="async" class="room3" src="./assets/chapter3-scene.jpg" alt="" aria-hidden="true" />
+      <img loading="lazy" decoding="async" class="room3 layer3" id="grow3" src="./assets/chapter3-grow.webp" alt="" aria-hidden="true" />
+      <img loading="lazy" decoding="async" class="room3 layer3" id="bloom3" src="./assets/chapter3-bloom.webp" alt="" aria-hidden="true" />
+      <img loading="lazy" decoding="async" class="room3 layer3" id="wilt3" src="./assets/chapter3-wilt.webp" alt="" aria-hidden="true" />
+      <div class="meter3" id="meter3" aria-hidden="true">
+        <div class="m-head"><span>Dry</span><span id="meterLabel3">Soil</span><span>Soaked</span></div>
+        <div class="m-track"><div class="m-needle" id="needle3"></div></div>
+      </div>
+      <div class="note3" id="note3" hidden></div>
+      <div class="moisture3" id="moisture3" aria-hidden="true"></div>
+      <div class="drops3" id="drops3" aria-hidden="true"></div>
+      <div class="waterbar3">
+        <button class="waterbtn3" id="waterBtn3" type="button" aria-label="Water the plant — press and hold to pour">
+          <span class="w-icon" aria-hidden="true"></span><span class="w-label">Water</span>
+        </button>
+      </div>
+      <div class="overlay" id="overlay3">
+        <div class="panel" id="panel3">
+          <div class="newbest" id="newBest3" hidden>New best score</div>
+          <h2 id="overlayTitle3">A little, often.</h2>
+          <div class="endscore" id="endScore3" hidden>Score <b id="endScoreVal3">0</b></div>
+          <p id="overlayText3">Hold Water to pour. Keep the needle in the green — too much drowns it, too little dries it out.</p>
+          <div class="lesson" id="lesson3" hidden>Time value: a hundred today, tended a little each day, grows into more than a hundred tomorrow.</div>
+          <div class="panel-actions">
+            <a class="qrcard" id="qrCard3" hidden href="https://www.instagram.com/reel/DhNk9vqzdpD/" target="_blank" rel="noopener" aria-label="Chapter 3 animated Reel on Instagram — scan the QR code or tap to watch">
+              <img loading="lazy" decoding="async" src="./assets/chapter3-qr.jpg" alt="Instagram QR code for the Chapter 3 animated Reel by @csee_theworld" />
+              <span class="qrtext">
+                <span class="qrtitle">Chapter 3 Reel</span>
+                <span class="qrsub" style="display:block">Scan to watch the Reel</span>
+              </span>
+            </a>
+            <button class="bigbtn" id="overlayBtn3" type="button">Start growing</button>
+          </div>
+          <div class="unlockbanner" id="unlockBanner3" hidden>Level 5 unlocked — Peaks, Valleys and the Way Back is open.</div>
+          <div class="panel-secondary">
+            <button class="secbtn next" id="nextBtn3" type="button" hidden>Next level · 5</button>
+            <button class="secbtn" type="button" data-menu>Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls controls3">
+      <button class="movebtn" id="restart3" type="button" aria-label="Restart Level 3"><small style="display:inline">Restart</small></button>
+      <button class="primarybtn" id="primary3" type="button">Start</button>
+      <button class="movebtn" id="pause3" type="button" aria-label="Pause Level 3"><small style="display:inline">Pause</small></button>
+    </div>
+    <p class="hint">Hold Water — or hold Space. P pauses.</p>
+    <p class="sr" aria-live="polite" id="live3"></p>
+  </section>
+</main>
+
+<!-- Portrait lock cover: shown by CSS only on a phone held
+     sideways. Tablet landscape gets the desktop layout. -->
+<div class="rotate-lock" id="rotateLock" role="alertdialog"
+     aria-label="Please turn your device upright to play">
+  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor"
+       stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+       aria-hidden="true">
+    <rect x="20" y="7" width="24" height="50" rx="5"/>
+    <line x1="28" y1="50" x2="36" y2="50"/>
+    <path d="M11 22a23 23 0 0 1 7-8"/>
+    <path d="M18 8v7h-7"/>
+  </svg>
+  <div class="rl-title">Turn <b>upright</b> to play</div>
+  <p>Small Things Arcade is made for portrait. Please rotate
+     your device upright to continue.</p>
+  <div class="rl-brand">Small Things Arcade · @csee_theworld</div>
+</div>
+
+<!-- Loading gate cover: shown while a chapter's images download.
+     The level opens only when every image is ready; if one
+     fails, this stays up with a retry and the game never
+     starts half-loaded. -->
+<div class="load-lock" id="loadLock" role="dialog" aria-modal="true"
+     aria-labelledby="loadTitle" hidden>
+  <div class="ll-brand">Small Things Arcade · @csee_theworld</div>
+  <div class="ll-title" id="loadTitle" tabindex="-1">Loading…</div>
+  <div class="ll-bar" id="loadBar" role="progressbar"
+       aria-label="Images loaded" aria-valuemin="0"
+       aria-valuemax="100" aria-valuenow="0"><i id="loadFill"></i></div>
+  <p class="ll-count" id="loadCount">0 of 0 images loaded</p>
+  <p class="ll-note" id="loadNote">The game starts when every image is ready.</p>
+  <div class="ll-actions">
+    <button class="ll-btn primary" id="loadRetry" type="button" hidden>Try again</button>
+    <button class="ll-btn" id="loadCancel" type="button">Back to menu</button>
+  </div>
+</div>
+
+<script src="./game.js"></script>
+</body>
+
+</html>
